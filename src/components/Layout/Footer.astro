@@ -1,0 +1,251 @@
+---
+import { useTranslations, getLocaleFromUrl, getLocalizedPath } from '../../i18n/utils';
+
+// Get locale from URL
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+interface FooterLink {
+  labelKey: string;
+  href: string;
+  isExternal?: boolean;
+}
+
+const legalLinks: FooterLink[] = [
+  { labelKey: "footer.links.impressum", href: "/impressum" },
+  { labelKey: "footer.links.datenschutz", href: "/datenschutz" }
+];
+
+const externalLinks: FooterLink[] = [
+  { labelKey: "footer.links.discord", href: "https://discord.gg/J2NxATBS8z", isExternal: true },
+  { labelKey: "footer.links.codeberg", href: "https://codeberg.org/Cascoin", isExternal: true },
+  { labelKey: "footer.links.github", href: "https://github.com/Casraw/Cascoin/releases", isExternal: true },
+  { labelKey: "footer.links.explorer", href: "https://casplorer.com", isExternal: true },
+  { labelKey: "footer.links.pool", href: "https://mining-pool.io", isExternal: true }
+];
+
+const currentYear = new Date().getFullYear();
+
+// Get localized home path
+const homePath = getLocalizedPath('/', locale);
+---
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-content">
+      <!-- Logo & Description -->
+      <div class="footer-brand">
+        <a href={homePath} class="footer-logo">
+          <span class="logo-icon">🐱</span>
+          <span class="logo-text">Cascoin</span>
+        </a>
+        <p class="footer-description">
+          {t('footer.description')}
+        </p>
+      </div>
+
+      <!-- Links -->
+      <div class="footer-links">
+        <div class="footer-section">
+          <h4 class="footer-heading">{t('footer.legal')}</h4>
+          <ul class="footer-list">
+            {legalLinks.map((link) => (
+              <li>
+                <a href={getLocalizedPath(link.href, locale)} class="footer-link">
+                  {t(link.labelKey)}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4 class="footer-heading">{t('footer.community')}</h4>
+          <ul class="footer-list">
+            {externalLinks.map((link) => (
+              <li>
+                <a 
+                  href={link.href} 
+                  class="footer-link"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {t(link.labelKey)}
+                  <span class="external-icon" aria-hidden="true">↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="footer-bottom">
+      <p class="copyright">
+        {t('footer.copyright', { year: currentYear.toString() })}
+      </p>
+      <p class="disclaimer">
+        {t('footer.disclaimer')}
+      </p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background-color: var(--bg-secondary);
+    border-top: 1px solid var(--border-color);
+    padding: var(--space-12) 0 var(--space-6);
+    margin-top: auto;
+  }
+
+  .footer-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .footer-content {
+      grid-template-columns: 1fr 2fr;
+      gap: var(--space-12);
+    }
+  }
+
+  /* Brand Section */
+  .footer-brand {
+    max-width: 300px;
+  }
+
+  .footer-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    font-family: var(--font-heading);
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    text-decoration: none;
+    margin-bottom: var(--space-4);
+  }
+
+  .footer-logo:hover {
+    color: var(--cheese-yellow);
+  }
+
+  .footer-logo .logo-icon {
+    font-size: var(--text-2xl);
+  }
+
+  .footer-logo .logo-text {
+    background: linear-gradient(135deg, var(--cheese-yellow), var(--coin-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .footer-description {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+  }
+
+  /* Links Section */
+  .footer-links {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
+  }
+
+  @media (min-width: 768px) {
+    .footer-links {
+      justify-content: end;
+    }
+  }
+
+  .footer-section {
+    min-width: 140px;
+  }
+
+  .footer-heading {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .footer-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    color: var(--text-secondary);
+    font-size: var(--text-sm);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+    /* Touch-friendly: minimum 44px height for WCAG 2.1 AAA compliance */
+    min-height: 44px;
+    padding: var(--space-2) var(--space-1);
+    margin: 0 calc(var(--space-1) * -1);
+    border-radius: var(--radius-sm);
+  }
+  
+  .footer-link:focus-visible {
+    outline: 2px solid var(--coin-gold);
+    outline-offset: 2px;
+  }
+
+  .footer-link:hover {
+    color: var(--cheese-yellow);
+  }
+
+  .external-icon {
+    font-size: var(--text-xs);
+    opacity: 0.7;
+  }
+
+  /* Bottom Bar */
+  .footer-bottom {
+    margin-top: var(--space-8);
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    text-align: center;
+  }
+
+  @media (min-width: 768px) {
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  .copyright {
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  .disclaimer {
+    color: var(--text-muted);
+    font-size: var(--text-xs);
+    margin: 0;
+    opacity: 0.8;
+  }
+</style>

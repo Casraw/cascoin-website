@@ -1,0 +1,470 @@
+---
+/**
+ * EcoAdvantages Component
+ * Explains why Labyrinth Mining is more ecological and offers higher rewards
+ * Requirements: 14.4, 14.5
+ */
+import { useTranslations, getLocaleFromUrl } from '../../i18n/utils';
+
+// Get locale from URL
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+interface AdvantageKey {
+  icon: string;
+  titleKey: string;
+  descriptionKey: string;
+  highlightKey?: string;
+}
+
+const ecoAdvantageKeys: AdvantageKey[] = [
+  {
+    icon: '🌱',
+    titleKey: 'ecoAdvantages.eco.minimalEnergy.title',
+    descriptionKey: 'ecoAdvantages.eco.minimalEnergy.description',
+    highlightKey: 'ecoAdvantages.eco.minimalEnergy.highlight'
+  },
+  {
+    icon: '🌍',
+    titleKey: 'ecoAdvantages.eco.environmentFriendly.title',
+    descriptionKey: 'ecoAdvantages.eco.environmentFriendly.description',
+    highlightKey: 'ecoAdvantages.eco.environmentFriendly.highlight'
+  },
+  {
+    icon: '💻',
+    titleKey: 'ecoAdvantages.eco.noSpecialHardware.title',
+    descriptionKey: 'ecoAdvantages.eco.noSpecialHardware.description',
+    highlightKey: 'ecoAdvantages.eco.noSpecialHardware.highlight'
+  },
+  {
+    icon: '🔇',
+    titleKey: 'ecoAdvantages.eco.quietCool.title',
+    descriptionKey: 'ecoAdvantages.eco.quietCool.description',
+    highlightKey: 'ecoAdvantages.eco.quietCool.highlight'
+  }
+];
+
+const rewardAdvantageKeys: AdvantageKey[] = [
+  {
+    icon: '💰',
+    titleKey: 'ecoAdvantages.rewards.higherRewards.title',
+    descriptionKey: 'ecoAdvantages.rewards.higherRewards.description',
+    highlightKey: 'ecoAdvantages.rewards.higherRewards.highlight'
+  },
+  {
+    icon: '📈',
+    titleKey: 'ecoAdvantages.rewards.betterRatio.title',
+    descriptionKey: 'ecoAdvantages.rewards.betterRatio.description',
+    highlightKey: 'ecoAdvantages.rewards.betterRatio.highlight'
+  },
+  {
+    icon: '🎯',
+    titleKey: 'ecoAdvantages.rewards.fairDistribution.title',
+    descriptionKey: 'ecoAdvantages.rewards.fairDistribution.description',
+    highlightKey: 'ecoAdvantages.rewards.fairDistribution.highlight'
+  },
+  {
+    icon: '🚀',
+    titleKey: 'ecoAdvantages.rewards.futureProof.title',
+    descriptionKey: 'ecoAdvantages.rewards.futureProof.description',
+    highlightKey: 'ecoAdvantages.rewards.futureProof.highlight'
+  }
+];
+---
+
+<section class="eco-advantages">
+  <div class="eco-advantages__header">
+    <h2 class="eco-advantages__title">
+      <span class="eco-advantages__title-icon">🌿</span>
+      {t('ecoAdvantages.title')}
+    </h2>
+    <p class="eco-advantages__subtitle">
+      {t('ecoAdvantages.subtitle')}
+    </p>
+  </div>
+
+  <!-- Comparison Visual -->
+  <div class="eco-comparison">
+    <div class="eco-comparison__item eco-comparison__item--traditional">
+      <div class="eco-comparison__header">
+        <span class="eco-comparison__icon">⚡</span>
+        <h3 class="eco-comparison__title">SHA-256 ASIC</h3>
+      </div>
+      <div class="eco-comparison__bar">
+        <div class="eco-comparison__bar-fill eco-comparison__bar-fill--high"></div>
+      </div>
+      <span class="eco-comparison__label">{t('ecoAdvantages.comparison.highEnergy')}</span>
+    </div>
+    
+    <div class="eco-comparison__vs">VS</div>
+    
+    <div class="eco-comparison__item eco-comparison__item--labyrinth">
+      <div class="eco-comparison__header">
+        <span class="eco-comparison__icon">🐭</span>
+        <h3 class="eco-comparison__title">Labyrinth</h3>
+      </div>
+      <div class="eco-comparison__bar">
+        <div class="eco-comparison__bar-fill eco-comparison__bar-fill--low"></div>
+      </div>
+      <span class="eco-comparison__label">{t('ecoAdvantages.comparison.minimalEnergy')}</span>
+    </div>
+  </div>
+
+  <!-- Eco Advantages Grid -->
+  <div class="eco-section">
+    <h3 class="eco-section__title">
+      <span class="eco-section__title-badge eco-section__title-badge--eco">🌱 {t('ecoAdvantages.ecoSection.badge')}</span>
+      {t('ecoAdvantages.ecoSection.title')}
+    </h3>
+    <div class="eco-grid">
+      {ecoAdvantageKeys.map((advantage) => (
+        <div class="eco-card">
+          <div class="eco-card__icon">{advantage.icon}</div>
+          <div class="eco-card__content">
+            <div class="eco-card__header">
+              <h4 class="eco-card__title">{t(advantage.titleKey)}</h4>
+              {advantage.highlightKey && (
+                <span class="eco-card__highlight eco-card__highlight--eco">{t(advantage.highlightKey)}</span>
+              )}
+            </div>
+            <p class="eco-card__description">{t(advantage.descriptionKey)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Reward Advantages Grid -->
+  <div class="eco-section">
+    <h3 class="eco-section__title">
+      <span class="eco-section__title-badge eco-section__title-badge--reward">💰 {t('ecoAdvantages.rewardsSection.badge')}</span>
+      {t('ecoAdvantages.rewardsSection.title')}
+    </h3>
+    <div class="eco-grid">
+      {rewardAdvantageKeys.map((advantage) => (
+        <div class="eco-card">
+          <div class="eco-card__icon">{advantage.icon}</div>
+          <div class="eco-card__content">
+            <div class="eco-card__header">
+              <h4 class="eco-card__title">{t(advantage.titleKey)}</h4>
+              {advantage.highlightKey && (
+                <span class="eco-card__highlight eco-card__highlight--reward">{t(advantage.highlightKey)}</span>
+              )}
+            </div>
+            <p class="eco-card__description">{t(advantage.descriptionKey)}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <!-- Bottom Stats -->
+  <div class="eco-stats">
+    <div class="eco-stats__item">
+      <span class="eco-stats__value eco-stats__value--reward">75</span>
+      <span class="eco-stats__label">{t('ecoAdvantages.stats.labyrinth')}</span>
+    </div>
+    <div class="eco-stats__divider"></div>
+    <div class="eco-stats__item">
+      <span class="eco-stats__value eco-stats__value--neutral">25</span>
+      <span class="eco-stats__label">{t('ecoAdvantages.stats.sha256')}</span>
+    </div>
+    <div class="eco-stats__divider"></div>
+    <div class="eco-stats__item">
+      <span class="eco-stats__value eco-stats__value--eco">3x</span>
+      <span class="eco-stats__label">{t('ecoAdvantages.stats.moreRewards')}</span>
+    </div>
+  </div>
+</section>
+
+<style>
+  .eco-advantages {
+    padding: var(--space-8) 0;
+  }
+
+  .eco-advantages__header {
+    text-align: center;
+    margin-bottom: var(--space-12);
+  }
+
+  .eco-advantages__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .eco-advantages__title-icon {
+    font-size: 1.1em;
+  }
+
+  .eco-advantages__subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Comparison Visual */
+  .eco-comparison {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    margin-bottom: var(--space-12);
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+
+  .eco-comparison__item {
+    flex: 1;
+    min-width: 200px;
+    max-width: 300px;
+    text-align: center;
+  }
+
+  .eco-comparison__header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
+  .eco-comparison__icon {
+    font-size: 1.5rem;
+  }
+
+  .eco-comparison__title {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .eco-comparison__bar {
+    height: 12px;
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+    margin-bottom: var(--space-2);
+  }
+
+  .eco-comparison__bar-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 1s ease-out;
+  }
+
+  .eco-comparison__bar-fill--high {
+    width: 90%;
+    background: linear-gradient(90deg, var(--error-red), var(--warning-amber));
+  }
+
+  .eco-comparison__bar-fill--low {
+    width: 15%;
+    background: linear-gradient(90deg, var(--eco-green), #34D399);
+  }
+
+  .eco-comparison__label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .eco-comparison__vs {
+    font-size: var(--text-xl);
+    font-weight: var(--font-bold);
+    color: var(--text-muted);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-secondary);
+    border-radius: var(--radius-full);
+  }
+
+  /* Sections */
+  .eco-section {
+    margin-bottom: var(--space-10);
+  }
+
+  .eco-section__title {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-2xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-6);
+  }
+
+  .eco-section__title-badge {
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    border-radius: var(--radius-full);
+  }
+
+  .eco-section__title-badge--eco {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--eco-green);
+  }
+
+  .eco-section__title-badge--reward {
+    background: rgba(245, 166, 35, 0.15);
+    color: var(--coin-gold);
+  }
+
+  /* Grid */
+  .eco-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+
+  /* Cards */
+  .eco-card {
+    display: flex;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+  }
+
+  .eco-card:hover {
+    border-color: var(--eco-green);
+    transform: translateY(-2px);
+  }
+
+  .eco-card__icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+  }
+
+  .eco-card__content {
+    flex: 1;
+  }
+
+  .eco-card__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .eco-card__title {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .eco-card__highlight {
+    padding: var(--space-1) var(--space-2);
+    font-size: var(--text-xs);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-full);
+  }
+
+  .eco-card__highlight--eco {
+    background: rgba(16, 185, 129, 0.2);
+    color: var(--eco-green);
+  }
+
+  .eco-card__highlight--reward {
+    background: rgba(245, 166, 35, 0.2);
+    color: var(--coin-gold);
+  }
+
+  .eco-card__description {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin: 0;
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Stats */
+  .eco-stats {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-6);
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--border-color);
+    flex-wrap: wrap;
+  }
+
+  .eco-stats__item {
+    text-align: center;
+    min-width: 120px;
+  }
+
+  .eco-stats__value {
+    display: block;
+    font-size: var(--text-4xl);
+    font-weight: var(--font-bold);
+    font-family: var(--font-heading);
+    line-height: 1;
+    margin-bottom: var(--space-1);
+  }
+
+  .eco-stats__value--eco {
+    color: var(--eco-green);
+  }
+
+  .eco-stats__value--reward {
+    color: var(--coin-gold);
+  }
+
+  .eco-stats__value--neutral {
+    color: var(--info-blue);
+  }
+
+  .eco-stats__label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .eco-stats__divider {
+    width: 1px;
+    height: 50px;
+    background: var(--border-color);
+  }
+
+  /* Responsive */
+  @media (min-width: 640px) {
+    .eco-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 768px) {
+    .eco-advantages__title {
+      font-size: var(--text-4xl);
+    }
+
+    .eco-stats__value {
+      font-size: var(--text-5xl);
+    }
+  }
+
+  @media (max-width: 640px) {
+    .eco-comparison {
+      flex-direction: column;
+    }
+
+    .eco-comparison__vs {
+      margin: var(--space-2) 0;
+    }
+
+    .eco-stats__divider {
+      width: 50px;
+      height: 1px;
+    }
+  }
+</style>

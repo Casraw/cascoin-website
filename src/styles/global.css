@@ -1,0 +1,569 @@
+/* ===== Import Variables and Animations ===== */
+@import './variables.css';
+@import './animations.css';
+
+/* ===== Google Fonts ===== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+
+/* ===== CSS Reset ===== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  color: var(--text-primary);
+  background-color: var(--bg-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100vh;
+}
+
+/* ===== Typography ===== */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  font-weight: var(--font-bold);
+  line-height: var(--leading-tight);
+  color: var(--text-primary);
+}
+
+h1 {
+  font-size: var(--text-5xl);
+}
+
+h2 {
+  font-size: var(--text-4xl);
+}
+
+h3 {
+  font-size: var(--text-3xl);
+}
+
+h4 {
+  font-size: var(--text-2xl);
+}
+
+h5 {
+  font-size: var(--text-xl);
+}
+
+h6 {
+  font-size: var(--text-lg);
+}
+
+p {
+  color: var(--text-secondary);
+  margin-bottom: var(--space-4);
+}
+
+a {
+  color: var(--coin-gold);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--cheese-yellow);
+}
+
+/* Enhanced link hover with underline animation */
+a:not([class]) {
+  position: relative;
+}
+
+a:not([class])::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--transition-normal);
+}
+
+a:not([class]):hover::after {
+  width: 100%;
+}
+
+/* ===== Images ===== */
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Responsive image utilities */
+/* Requirements: 8.4 - Responsive Bilder mit srcset */
+.img-responsive {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.img-cover {
+  object-fit: cover;
+  width: 100%;
+  height: 100%;
+}
+
+.img-contain {
+  object-fit: contain;
+  width: 100%;
+  height: 100%;
+}
+
+/* Aspect ratio containers for responsive images */
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.aspect-video {
+  aspect-ratio: 16 / 9;
+}
+
+.aspect-portrait {
+  aspect-ratio: 3 / 4;
+}
+
+/* Image loading states */
+img[loading="lazy"] {
+  background-color: var(--bg-card);
+}
+
+/* Prevent layout shift with explicit dimensions */
+img[width][height] {
+  aspect-ratio: attr(width) / attr(height);
+}
+
+/* High-DPI image optimization */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  /* Images will use 2x versions when available via srcset */
+  img {
+    image-rendering: -webkit-optimize-contrast;
+    image-rendering: crisp-edges;
+  }
+}
+
+/* Responsive image breakpoints */
+@media (max-width: 480px) {
+  .img-mobile-full {
+    width: 100%;
+    max-width: none;
+  }
+}
+
+@media (min-width: 481px) and (max-width: 768px) {
+  .img-tablet-half {
+    width: 50%;
+  }
+}
+
+@media (min-width: 769px) {
+  .img-desktop-third {
+    width: 33.333%;
+  }
+}
+
+/* ===== Forms ===== */
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* ===== Lists ===== */
+ul,
+ol {
+  list-style: none;
+}
+
+/* ===== Container ===== */
+.container {
+  width: 100%;
+  max-width: var(--container-xl);
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: var(--space-4);
+  padding-right: var(--space-4);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+}
+
+@media (min-width: 1024px) {
+  .container {
+    padding-left: var(--space-8);
+    padding-right: var(--space-8);
+  }
+}
+
+/* ===== Section ===== */
+.section {
+  padding-top: var(--space-16);
+  padding-bottom: var(--space-16);
+}
+
+@media (min-width: 768px) {
+  .section {
+    padding-top: var(--space-20);
+    padding-bottom: var(--space-20);
+  }
+}
+
+/* ===== Utility Classes ===== */
+.text-center { text-align: center; }
+.text-left { text-align: left; }
+.text-right { text-align: right; }
+
+.text-primary { color: var(--text-primary); }
+.text-secondary { color: var(--text-secondary); }
+.text-muted { color: var(--text-muted); }
+.text-gold { color: var(--coin-gold); }
+.text-cheese { color: var(--cheese-yellow); }
+.text-eco { color: var(--eco-green); }
+
+.bg-primary { background-color: var(--bg-primary); }
+.bg-secondary { background-color: var(--bg-secondary); }
+.bg-card { background-color: var(--bg-card); }
+
+.font-heading { font-family: var(--font-heading); }
+.font-body { font-family: var(--font-body); }
+.font-mono { font-family: var(--font-mono); }
+
+/* ===== Flex Utilities ===== */
+.flex { display: flex; }
+.flex-col { flex-direction: column; }
+.flex-wrap { flex-wrap: wrap; }
+.items-center { align-items: center; }
+.items-start { align-items: flex-start; }
+.items-end { align-items: flex-end; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.justify-start { justify-content: flex-start; }
+.justify-end { justify-content: flex-end; }
+.gap-2 { gap: var(--space-2); }
+.gap-4 { gap: var(--space-4); }
+.gap-6 { gap: var(--space-6); }
+.gap-8 { gap: var(--space-8); }
+
+/* ===== Grid Utilities ===== */
+.grid { display: grid; }
+.grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+@media (min-width: 768px) {
+  .md\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .md\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Tablet-specific breakpoint (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .tablet\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tablet\:gap-4 { gap: var(--space-4); }
+  .tablet\:gap-6 { gap: var(--space-6); }
+  .tablet\:px-6 { padding-left: var(--space-6); padding-right: var(--space-6); }
+}
+
+@media (min-width: 1024px) {
+  .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lg\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ===== Spacing Utilities ===== */
+.mt-4 { margin-top: var(--space-4); }
+.mt-6 { margin-top: var(--space-6); }
+.mt-8 { margin-top: var(--space-8); }
+.mb-4 { margin-bottom: var(--space-4); }
+.mb-6 { margin-bottom: var(--space-6); }
+.mb-8 { margin-bottom: var(--space-8); }
+.my-4 { margin-top: var(--space-4); margin-bottom: var(--space-4); }
+.my-8 { margin-top: var(--space-8); margin-bottom: var(--space-8); }
+
+.p-4 { padding: var(--space-4); }
+.p-6 { padding: var(--space-6); }
+.p-8 { padding: var(--space-8); }
+.px-4 { padding-left: var(--space-4); padding-right: var(--space-4); }
+.py-4 { padding-top: var(--space-4); padding-bottom: var(--space-4); }
+
+/* ===== Border Utilities ===== */
+.rounded { border-radius: var(--radius-md); }
+.rounded-lg { border-radius: var(--radius-lg); }
+.rounded-xl { border-radius: var(--radius-xl); }
+.rounded-full { border-radius: var(--radius-full); }
+
+/* ===== Shadow Utilities ===== */
+.shadow { box-shadow: var(--shadow-md); }
+.shadow-lg { box-shadow: var(--shadow-lg); }
+.shadow-xl { box-shadow: var(--shadow-xl); }
+
+/* ===== Visibility ===== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+/* ===== Selection ===== */
+::selection {
+  background-color: var(--coin-gold);
+  color: var(--bg-primary);
+}
+
+/* ===== Scrollbar ===== */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-color-light);
+}
+
+/* ===== Focus Styles ===== */
+:focus-visible {
+  outline: 2px solid var(--coin-gold);
+  outline-offset: 2px;
+}
+
+
+/* ===== Page Content (accounts for fixed header) ===== */
+.page-content {
+  padding-top: 72px; /* Height of the navigation header */
+  min-height: 100vh;
+}
+
+/* ===== Touch-Friendly Elements ===== */
+/* Ensure minimum touch target size of 44x44px for accessibility (WCAG 2.1 AAA) */
+/* Requirements: 8.3 - Touch-freundliche Interaktionselemente */
+
+.touch-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+.touch-target-comfortable {
+  min-width: var(--touch-target-comfortable);
+  min-height: var(--touch-target-comfortable);
+}
+
+/* Base touch-friendly styles for all interactive elements */
+button,
+[role="button"],
+a.btn,
+.btn,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+/* Ensure clickable links have adequate touch area */
+a {
+  /* Use padding to increase touch area without affecting visual layout */
+  position: relative;
+}
+
+/* Touch-friendly link pseudo-element for increased tap area */
+a::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  /* Transparent hit area */
+}
+
+/* Apply touch-friendly sizing to interactive elements on all devices */
+/* Buttons and form elements */
+button,
+[role="button"],
+a.btn,
+.btn,
+input[type="submit"],
+input[type="button"],
+input[type="reset"],
+select {
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+}
+
+/* Form inputs should have comfortable touch targets */
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="search"],
+input[type="tel"],
+input[type="url"],
+input[type="number"],
+textarea {
+  min-height: var(--touch-target-min);
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Checkbox and radio button containers */
+input[type="checkbox"],
+input[type="radio"] {
+  min-width: 20px;
+  min-height: 20px;
+}
+
+/* Labels for checkboxes and radios need adequate touch area */
+label {
+  min-height: var(--touch-target-min);
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  gap: var(--space-2);
+}
+
+/* Details/Summary elements (collapsible sections) */
+summary {
+  min-height: var(--touch-target-min);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  padding: var(--space-3) var(--space-4);
+}
+
+/* Apply touch-friendly sizing to interactive elements on touch devices */
+@media (pointer: coarse) {
+  /* Buttons and form elements - slightly larger on touch */
+  button,
+  [role="button"],
+  a.btn,
+  .btn,
+  input[type="submit"],
+  input[type="button"],
+  input[type="reset"],
+  select {
+    min-height: var(--touch-target-comfortable);
+    min-width: var(--touch-target-min);
+  }
+  
+  /* Increase tap area for links in navigation and lists */
+  nav a,
+  .nav-link,
+  .footer-link,
+  .feature-card__link,
+  .resources__link,
+  .guide-card__link,
+  .step__action,
+  .pool-info__link {
+    min-height: var(--touch-target-min);
+    padding: var(--space-3) var(--space-4);
+    display: inline-flex;
+    align-items: center;
+  }
+  
+  /* Card links and action buttons */
+  .hero__cta,
+  .mining-card a,
+  .milestone-card a {
+    min-height: var(--touch-target-min);
+  }
+  
+  /* Icon buttons (like hamburger menu) */
+  .nav-toggle,
+  [aria-label] button,
+  button[aria-label] {
+    min-width: var(--touch-target-min);
+    min-height: var(--touch-target-min);
+  }
+  
+  /* Ensure adequate spacing between touch targets */
+  .footer-list,
+  .nav-links {
+    gap: var(--space-2);
+  }
+  
+  /* Increase spacing between list items for easier tapping */
+  ul li,
+  ol li {
+    margin-bottom: var(--space-2);
+  }
+  
+  /* Larger touch targets for badges and small interactive elements */
+  .hero__badge,
+  .feature-card__badge,
+  .mining-card__badge,
+  .milestone-card__badge,
+  .mice-nft__feature {
+    min-height: 32px;
+    padding: var(--space-2) var(--space-3);
+  }
+}
+
+/* ===== Tablet-Specific Optimizations (768px - 1023px) ===== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  /* Adjust container padding for tablet */
+  .container {
+    padding-left: var(--space-6);
+    padding-right: var(--space-6);
+  }
+  
+  /* Optimize section spacing for tablet */
+  .section {
+    padding-top: var(--space-12);
+    padding-bottom: var(--space-12);
+  }
+  
+  /* Typography adjustments for tablet */
+  h1 {
+    font-size: var(--text-4xl);
+  }
+  
+  h2 {
+    font-size: var(--text-3xl);
+  }
+  
+  h3 {
+    font-size: var(--text-2xl);
+  }
+}

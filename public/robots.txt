@@ -1,0 +1,19 @@
+# Robots.txt for cascoin.net
+# https://www.robotstxt.org/
+
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://cascoin.net/sitemap-index.xml
+
+# Crawl-delay for polite bots
+Crawl-delay: 1
+
+# Block common bot traps and non-content paths
+Disallow: /404
+Disallow: /*/404
+
+# Security.txt location
+# https://securitytxt.org/
+# /.well-known/security.txt

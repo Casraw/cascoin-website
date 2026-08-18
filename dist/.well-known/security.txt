@@ -1,0 +1,24 @@
+# Security Policy for cascoin.net
+# This file follows RFC 9116 (https://www.rfc-editor.org/rfc/rfc9116)
+
+# Contact information for security researchers
+Contact: mailto:security@cascoin.net
+Contact: https://cascoin.net/impressum
+
+# Preferred languages for security reports
+Preferred-Languages: en, de
+
+# Link to security policy
+Policy: https://cascoin.net/datenschutz
+
+# Canonical URL for this file
+Canonical: https://cascoin.net/.well-known/security.txt
+
+# Expiration date (update annually)
+Expires: 2027-01-20T00:00:00.000Z
+
+# Acknowledgments page (optional - uncomment when available)
+# Acknowledgments: https://cascoin.net/security/hall-of-fame
+
+# Hiring page (optional - uncomment when available)
+# Hiring: https://cascoin.net/careers

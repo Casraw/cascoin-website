@@ -1,0 +1,110 @@
+---
+/**
+ * Blog Post Detail Page (Default Locale - English)
+ * 
+ * Each post is statically rendered at build time with full HTML content.
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAllPosts, formatPostDate } from '../../lib/ghost';
+import type { GhostPost } from '../../lib/ghost';
+
+export async function getStaticPaths() {
+  const posts = await getAllPosts();
+  return posts.map(post => ({
+    params: { slug: post.slug },
+    props: { post },
+  }));
+}
+
+interface Props {
+  post: GhostPost;
+}
+
+const { post } = Astro.props;
+const description = post.meta_description || post.excerpt || '';
+const ogImage = post.feature_image || '/logo.png';
+---
+
+<BaseLayout 
+  title={`${post.title} - Cascoin Blog`}
+  description={description}
+  ogImage={ogImage}
+>
+  <main class="blog-post">
+    <article>
+      <header class="post-header">
+        <div class="container">
+          <div class="post-meta">
+            <time datetime={post.published_at} class="post-date">
+              {formatPostDate(post.published_at, 'en')}
+            </time>
+            {post.reading_time && (
+              <span class="post-reading-time">{post.reading_time} min read</span>
+            )}
+          </div>
+          <h1 class="post-title">{post.title}</h1>
+          {post.tags?.length > 0 && (
+            <div class="post-tags">
+              {post.tags.map(tag => (
+                <span class="post-tag">{tag.name}</span>
+              ))}
+            </div>
+          )}
+        </div>
+      </header>
+
+      {post.feature_image && (
+        <div class="post-feature-image">
+          <div class="container">
+            <img src={post.feature_image} alt={post.title} loading="eager" />
+          </div>
+        </div>
+      )}
+
+      <div class="post-content">
+        <div class="container container--narrow">
+          <Fragment set:html={post.html} />
+        </div>
+      </div>
+
+      <footer class="post-footer">
+        <div class="container container--narrow">
+          <a href="/blog" class="back-link">← Back to Blog</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+</BaseLayout>
+
+<style>
+  .blog-post { min-height: 100vh; }
+  .post-header { padding: 6rem 0 2rem; text-align: center; }
+  .post-meta { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--color-text-muted, #888); }
+  .post-date { color: var(--color-primary, #FFD700); }
+  .post-title { font-size: clamp(2rem, 4vw, 3.5rem); font-weight: 800; color: var(--color-text, #fff); margin: 0 0 1.5rem 0; line-height: 1.2; max-width: 900px; margin-left: auto; margin-right: auto; }
+  .post-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; }
+  .post-tag { font-size: 0.8rem; padding: 0.3rem 0.8rem; background: rgba(255, 215, 0, 0.1); color: var(--color-primary, #FFD700); border-radius: 20px; border: 1px solid rgba(255, 215, 0, 0.2); }
+  .post-feature-image { margin-bottom: 3rem; }
+  .post-feature-image img { width: 100%; max-height: 500px; object-fit: cover; border-radius: 12px; }
+  .post-content { padding-bottom: 4rem; }
+  .post-footer { padding: 2rem 0 4rem; border-top: 1px solid var(--color-border, #2a2a4a); }
+  .back-link { color: var(--color-primary, #FFD700); text-decoration: none; font-weight: 500; }
+  .back-link:hover { opacity: 0.8; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 0 1.5rem; }
+  .container--narrow { max-width: 760px; }
+</style>
+
+<style is:global>
+  .post-content h2 { font-size: 1.75rem; font-weight: 700; color: var(--color-text, #fff); margin: 2.5rem 0 1rem; }
+  .post-content h3 { font-size: 1.4rem; font-weight: 600; color: var(--color-text, #fff); margin: 2rem 0 0.75rem; }
+  .post-content p { font-size: 1.05rem; line-height: 1.8; color: var(--color-text-muted, #ccc); margin: 0 0 1.5rem; }
+  .post-content a { color: var(--color-primary, #FFD700); text-decoration: underline; text-underline-offset: 3px; }
+  .post-content a:hover { opacity: 0.8; }
+  .post-content img { max-width: 100%; height: auto; border-radius: 8px; margin: 2rem 0; }
+  .post-content blockquote { border-left: 4px solid var(--color-primary, #FFD700); padding: 1rem 1.5rem; margin: 2rem 0; background: rgba(255, 215, 0, 0.05); border-radius: 0 8px 8px 0; }
+  .post-content blockquote p { margin-bottom: 0; font-style: italic; }
+  .post-content pre { background: #0d0d1a; border: 1px solid var(--color-border, #2a2a4a); border-radius: 8px; padding: 1.5rem; overflow-x: auto; margin: 2rem 0; }
+  .post-content code { font-family: 'JetBrains Mono', monospace; font-size: 0.9rem; }
+  .post-content ul, .post-content ol { color: var(--color-text-muted, #ccc); line-height: 1.8; margin: 1rem 0 1.5rem; padding-left: 1.5rem; }
+  .post-content li { margin-bottom: 0.5rem; }
+</style>

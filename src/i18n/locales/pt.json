@@ -1,0 +1,776 @@
+{
+  "tokenomics": {
+    "title": "Tokenomics",
+    "subtitle": "Os principais parâmetros econômicos da blockchain Cascoin",
+    "maxSupply": "Fornecimento Máximo",
+    "blockReward": "Recompensa Base por Bloco",
+    "blockTime": "Tempo de Bloco",
+    "halving": "Intervalo de Halving",
+    "labyrinthReward": "Recompensa Labirinto",
+    "powReward": "Recompensa PoW",
+    "retarget": "Reajuste de Dificuldade",
+    "launch": "Lançamento Mainnet",
+    "minutes": "Minutos",
+    "blocks": "Blocos (~4 anos)",
+    "days": "Dias",
+    "perBlock": "A cada bloco (janela de 90 blocos)",
+    "launchDate": "13 de abril",
+    "consensusTitle": "Consenso Híbrido",
+    "consensusText": "A Cascoin combina Prova de Trabalho (SHA-256d e MinotaurX) com o algoritmo ecológico Labirinto. Blocos minerados por Labirinto ganham 75 CAS enquanto blocos PoW ganham 25 CAS, recompensando a mineração eficiente. Sem pré-mineração."
+  },
+  "meta": {
+    "title": "Cascoin - Gatos, Moedas, Queijo e Ratos no Labirinto",
+    "description": "Cascoin: Criptomoeda de código aberto com tema de gatos-queijo-ratos-labirinto. Mineração ecológica com 3x mais recompensas."
+  },
+  "nav": {
+    "home": "Início",
+    "mining": "Mineração",
+    "roadmap": "Roteiro",
+    "labyrinth": "Labirinto",
+    "blog": "Blog",
+    "impressum": "Aviso Legal",
+    "datenschutz": "Privacidade",
+    "menuOpen": "Abrir menu",
+    "menuClose": "Fechar menu",
+    "homeAriaLabel": "Página inicial do Cascoin",
+    "discordAriaLabel": "Entrar na comunidade Discord"
+  },
+  "hero": {
+    "title": "Cascoin",
+    "subtitle": "Gatos, Moedas, Queijo e Ratos no Labirinto",
+    "cta": "Baixar Carteira",
+    "startMining": "Começar Mineração",
+    "joinDiscord": "Entrar no Discord",
+    "logoAlt": "Logo Cascoin",
+    "badges": {
+      "ecological": "Ecológico",
+      "openSource": "Código Aberto",
+      "labyrinthMining": "Mineração Labirinto"
+    },
+    "scrollMore": "Descobrir mais"
+  },
+  "home": {
+    "mazeDemoTitle": "Ratos no Labirinto",
+    "mazeDemoSubtitle": "Observe como os ratos navegam pelo labirinto e coletam queijo – exatamente como a Mineração Labirinto!",
+    "mazeDemoCta": "Saiba mais sobre Mineração Labirinto"
+  },
+  "features": {
+    "miningOptions": {
+      "title": "Opções de Mineração",
+      "subtitle": "Escolha seu algoritmo de mineração e faça parte da rede Cascoin"
+    },
+    "labyrinth": {
+      "title": "Mineração Labirinto",
+      "description": "Mineração ecológica com recompensas maiores. Os ratos navegam pelo labirinto e ganham moedas.",
+      "badge": "Recomendado",
+      "link": "Saiba mais"
+    },
+    "minotaurx": {
+      "title": "Mineração MinotaurX",
+      "description": "Mineração amigável para CPU com baixo consumo de energia. Perfeito para iniciantes.",
+      "link": "Começar Mineração"
+    },
+    "sha256": {
+      "title": "Mineração SHA-256",
+      "description": "Mineração ASIC com alto hashpower para mineradores experientes.",
+      "link": "Começar Mineração"
+    },
+    "community": {
+      "title": "Comunidade e Código Aberto",
+      "subtitle": "Um projeto transparente que vive da comunidade"
+    },
+    "openSource": {
+      "title": "Código Aberto",
+      "description": "Cascoin é totalmente de código aberto. Todo o código é publicamente visível e verificável.",
+      "link": "Ver Código"
+    },
+    "soloDeveloper": {
+      "title": "Projeto de Desenvolvedor Solo",
+      "description": "Cascoin é mantido por um único desenvolvedor. A ajuda da comunidade é sempre bem-vinda!",
+      "link": "Contribuir"
+    },
+    "blockExplorer": {
+      "title": "Explorador de Blocos",
+      "description": "Rastreie transações e explore a blockchain com o Casplorer.",
+      "link": "Abrir Explorador"
+    },
+    "disclaimer": "Nota: Criptomoedas são voláteis e envolvem riscos. Cascoin não faz promessas de preço ou recomendações de investimento. Invista apenas o que você está disposto a perder."
+  },
+  "mining": {
+    "hero": {
+      "title": "Mineração Cascoin",
+      "subtitle": "Faça parte da rede Cascoin e ganhe moedas. Escolha entre três algoritmos de mineração – da mineração ASIC clássica à inovadora e ecológica Mineração Labirinto.",
+      "badges": {
+        "ecological": "Opções Ecológicas",
+        "labyrinth": "Mineração Labirinto",
+        "rewards": "Recompensas Maiores"
+      }
+    },
+    "comparison": {
+      "title": "Comparação de Algoritmos de Mineração",
+      "subtitle": "Escolha o algoritmo de mineração que melhor se adapta a você. Recomendamos Mineração Labirinto para as maiores recompensas e menor impacto ambiental.",
+      "legend": {
+        "eco": "Eco",
+        "ecoDescription": "Algoritmo ecológico",
+        "recommended": "Recomendado",
+        "recommendedDescription": "Melhor escolha para novos mineradores"
+      }
+    },
+    "algorithms": {
+      "sha256": {
+        "name": "SHA-256",
+        "description": "Mineração ASIC com alto hashpower para máxima eficiência com hardware dedicado.",
+        "pros": ["Alto hashrate possível", "Hardware estabelecido disponível", "Tecnologia comprovada"],
+        "cons": ["Alto consumo de energia", "Hardware ASIC caro necessário", "Não ecológico"],
+        "rewards": "25 CAS/Bloco"
+      },
+      "minotaurx": {
+        "name": "MinotaurX",
+        "description": "Mineração amigável para CPU com baixo consumo de energia. Ideal para iniciantes.",
+        "pros": ["Baixa barreira de entrada", "Baixo consumo de energia", "Qualquer PC pode minerar"],
+        "cons": ["Hashrate menor", "Menos lucrativo que ASIC"],
+        "rewards": "25 CAS/Bloco"
+      },
+      "labyrinth": {
+        "name": "Labirinto",
+        "description": "Mineração ecológica de ratos com 3x mais recompensas. O futuro da mineração Cascoin.",
+        "pros": ["75 CAS por bloco (3x mais!)", "Muito ecológico", "Conceito único", "Menor consumo de energia"],
+        "cons": ["Configuração mais complexa", "Requer entendimento de BCT"],
+        "rewards": "75 CAS/Bloco"
+      }
+    },
+    "guides": {
+      "title": "Guias de Mineração",
+      "subtitle": "Guias passo a passo para cada tipo de mineração. Comece a minerar Cascoin hoje!",
+      "steps": "Passos:",
+      "downloadWallet": "Baixar Carteira",
+      "miningPool": "Pool de Mineração",
+      "learnMore": "Saiba mais",
+      "difficulty": {
+        "easy": "Fácil",
+        "medium": "Médio",
+        "advanced": "Avançado"
+      },
+      "labyrinth": {
+        "title": "Mineração Labirinto",
+        "description": "Mineração ecológica com recompensas maiores através do sistema de ratos no labirinto.",
+        "steps": [
+          "Baixar e instalar Cascoin Core Wallet",
+          "Deixar a carteira sincronizar completamente",
+          "Ativar 'Mineração Labirinto' na carteira",
+          "Criar BCT (Bee Creation Transaction)",
+          "Deixar os ratos navegarem pelo labirinto",
+          "Receber recompensas após o tempo de maturidade"
+        ]
+      },
+      "minotaurx": {
+        "title": "Mineração CPU MinotaurX",
+        "description": "Mineração amigável para CPU para qualquer computador. Ideal para iniciantes.",
+        "steps": [
+          "Baixar e instalar Cascoin Core Wallet",
+          "Instalar software de mineração (ex. cpuminer)",
+          "Configurar endereço do pool e worker",
+          "Começar mineração com algoritmo MinotaurX",
+          "Receber recompensas na carteira"
+        ]
+      },
+      "sha256": {
+        "title": "Mineração ASIC SHA-256",
+        "description": "Mineração de alto desempenho com hardware ASIC especializado.",
+        "steps": [
+          "Adquirir minerador ASIC (compatível SHA-256)",
+          "Criar endereço de carteira Cascoin",
+          "Conectar minerador ASIC ao pool",
+          "Configurar ajustes do pool",
+          "Começar mineração e monitorar hashrate",
+          "Configurar pagamentos regulares"
+        ]
+      },
+      "poolInfo": {
+        "title": "Estatísticas de Pools de Mineração",
+        "description": "Encontre os melhores pools de mineração para SHA-256 e MinotaurX em miningpoolstats.stream.",
+        "minotaurxPools": "Pools MinotaurX",
+        "sha256Pools": "Pools SHA-256"
+      }
+    },
+    "cta": {
+      "title": "Pronto para Minerar?",
+      "subtitle": "Baixe a Carteira Cascoin e comece a minerar hoje. Para as maiores recompensas, recomendamos Mineração Labirinto.",
+      "downloadWallet": "Baixar Carteira",
+      "exploreLabyrinth": "Explorar Mineração Labirinto"
+    }
+  },
+  "labyrinth": {
+    "hero": {
+      "badge": "Mineração Ecológica",
+      "title": "Mineração Labirinto",
+      "subtitle": "O futuro da mineração Cascoin: Ecológico, inovador e com recompensas maiores. Deixe seus ratos navegarem pelo labirinto e colete queijo para recompensas em moedas.",
+      "stats": {
+        "labyrinthReward": "Recompensa Labirinto",
+        "asicReward": "Recompensa ASIC",
+        "moreReward": "Mais Recompensa"
+      }
+    },
+    "concept": {
+      "title": "O Conceito do Labirinto",
+      "subtitle": "Observe como os ratos navegam pelo labirinto e coletam queijo (recompensas). Cada rato representa sua atividade de mineração na rede.",
+      "mice": {
+        "title": "Ratos",
+        "description": "Suas unidades de mineração. Cada rato navega independentemente pelo labirinto."
+      },
+      "cheese": {
+        "title": "Queijo",
+        "description": "As recompensas no labirinto. Quando um rato encontra queijo, você recebe moedas."
+      },
+      "rewards": {
+        "title": "Recompensas",
+        "description": "Recompensas maiores que a mineração tradicional – e mais ecológico!"
+      }
+    },
+    "cta": {
+      "title": "Pronto para Mineração Labirinto?",
+      "subtitle": "Comece agora com o algoritmo de mineração mais ecológico e gratificante do Cascoin.",
+      "downloadWallet": "Baixar Carteira",
+      "allMiningOptions": "Todas as Opções de Mineração"
+    }
+  },
+  "roadmap": {
+    "hero": {
+      "title": "Roteiro Cascoin",
+      "subtitle": "Siga a jornada dos ratos através do labirinto do desenvolvimento. De marcos concluídos a recursos futuros empolgantes.",
+      "legend": {
+        "completed": "Concluído",
+        "inProgress": "Em Desenvolvimento",
+        "testnet": "Testnet",
+        "planned": "Planejado"
+      }
+    },
+    "cta": {
+      "title": "Ajude os Ratos!",
+      "subtitle": "Cascoin é um projeto de código aberto mantido por um único desenvolvedor. A ajuda da comunidade é sempre bem-vinda! Confira o código e contribua para o desenvolvimento.",
+      "codeberg": "Repositório Codeberg",
+      "github": "Releases GitHub"
+    }
+  },
+  "footer": {
+    "description": "Criptomoeda de código aberto com um tema único de gatos-queijo-ratos-labirinto.",
+    "legal": "Legal",
+    "community": "Comunidade",
+    "copyright": "© {year} Projeto Cascoin. Código Aberto sob Licença MIT.",
+    "disclaimer": "Criptomoedas envolvem riscos. Não é aconselhamento de investimento.",
+    "links": {
+      "impressum": "Aviso Legal",
+      "datenschutz": "Privacidade",
+      "discord": "Discord",
+      "codeberg": "Codeberg",
+      "github": "Releases GitHub",
+      "explorer": "Explorador de Blocos",
+      "pool": "Pool de Mineração"
+    }
+  },
+  "cookie": {
+    "title": "Configurações de Cookies",
+    "description": "Usamos cookies para melhorar sua experiência em nosso site. Alguns cookies são necessários para funções básicas, enquanto outros nos ajudam a analisar e melhorar o site.",
+    "acceptAll": "Aceitar Todos",
+    "acceptNecessary": "Apenas Necessários",
+    "settings": "Configurações",
+    "savePreferences": "Salvar Preferências",
+    "close": "Fechar",
+    "learnMore": "Saiba mais",
+    "footer": {
+      "privacy": "Política de Privacidade",
+      "impressum": "Aviso Legal"
+    },
+    "sections": {
+      "usage": {
+        "title": "Uso de Cookies",
+        "description": "Usamos cookies para garantir as funções básicas do site e melhorar sua experiência de navegação. Você pode escolher habilitar ou desabilitar cada categoria."
+      },
+      "necessary": {
+        "title": "Cookies Necessários",
+        "description": "Estes cookies são necessários para as funções básicas do site e não podem ser desativados. Eles não armazenam informações de identificação pessoal."
+      },
+      "analytics": {
+        "title": "Cookies de Análise",
+        "description": "Estes cookies nos ajudam a entender como os visitantes interagem com o site. Todos os dados são coletados anonimamente. Usamos Google Analytics com anonimização de IP."
+      },
+      "moreInfo": {
+        "title": "Mais Informações",
+        "description": "Se você tiver dúvidas sobre nossa política de cookies, pode entrar em contato conosco através dos dados de contato no Aviso Legal."
+      }
+    }
+  },
+  "impressum": {
+    "title": "Aviso Legal",
+    "subtitle": "Informações legais de acordo com § 5 TMG",
+    "openSourceProject": {
+      "title": "🐱 Projeto de Código Aberto",
+      "content": "Cascoin é um projeto independente de código aberto mantido por um único desenvolvedor. É um projeto comunitário sem intenções comerciais. Todo o código fonte é publicamente visível e todos são convidados a contribuir para o projeto."
+    },
+    "contact": {
+      "title": "Contato",
+      "description": "O contato é preferido através de plataformas de código aberto:",
+      "codeberg": "Repositório Codeberg (Issues e Discussões)",
+      "github": "Repositório GitHub"
+    },
+    "liability": {
+      "title": "Isenção de Responsabilidade",
+      "contentTitle": "Responsabilidade pelo Conteúdo",
+      "contentText": "Os conteúdos de nossas páginas foram criados com o maior cuidado. No entanto, não podemos garantir a precisão, integridade e atualidade do conteúdo.",
+      "linksTitle": "Responsabilidade por Links",
+      "linksText": "Nossa oferta contém links para sites externos de terceiros, sobre cujo conteúdo não temos influência. Portanto, não podemos assumir qualquer responsabilidade por esses conteúdos externos."
+    },
+    "copyright": {
+      "title": "Direitos Autorais",
+      "text": "O conteúdo e as obras criadas pelos operadores do site nestas páginas estão sujeitos à lei alemã de direitos autorais."
+    },
+    "sourceCode": {
+      "title": "Código Fonte e Comunidade",
+      "description": "Como projeto de código aberto, todo o código fonte está disponível publicamente. Contribuições da comunidade são bem-vindas!"
+    },
+    "riskWarning": {
+      "title": "⚠️ Aviso de Risco",
+      "content": "Criptomoedas são altamente voláteis e envolvem riscos significativos. A negociação de criptomoedas pode levar à perda total do capital investido. Este site não constitui aconselhamento de investimento e não fornece recomendações para comprar ou vender criptomoedas. Invista apenas dinheiro que você pode se dar ao luxo de perder."
+    }
+  },
+  "datenschutz": {
+    "title": "Política de Privacidade",
+    "subtitle": "Informações sobre o processamento de seus dados pessoais de acordo com o GDPR",
+    "overview": {
+      "title": "1. Privacidade em um Relance",
+      "generalInfo": "Informações Gerais",
+      "generalInfoText": "As seguintes informações fornecem uma visão geral simples do que acontece com seus dados pessoais quando você visita este site.",
+      "dataCollection": "Coleta de Dados neste Site",
+      "responsible": "Quem é responsável pela coleta de dados neste site?",
+      "responsibleText": "O processamento de dados neste site é realizado pelo operador do site.",
+      "howCollected": "Como coletamos seus dados?",
+      "howCollectedText": "Seus dados são coletados quando você os fornece. Outros dados são coletados automaticamente por nossos sistemas de TI quando você visita o site.",
+      "purpose": "Para que usamos seus dados?",
+      "purposeText": "Parte dos dados é coletada para garantir o fornecimento sem erros do site."
+    },
+    "hosting": {
+      "title": "2. Hospedagem",
+      "text": "Este site é operado em nosso próprio servidor. O processamento de dados ocorre exclusivamente na Alemanha/UE."
+    },
+    "rights": {
+      "title": "6. Seus Direitos",
+      "description": "Você tem os seguintes direitos em relação aos seus dados pessoais:",
+      "access": "Direito de acesso",
+      "rectification": "Direito de retificação",
+      "erasure": "Direito de apagamento",
+      "restriction": "Direito à restrição do processamento",
+      "portability": "Direito à portabilidade de dados",
+      "objection": "Direito de objeção"
+    },
+    "cookieSettings": {
+      "title": "7. Alterar Configurações de Cookies",
+      "description": "Você pode alterar suas configurações de cookies a qualquer momento clicando no seguinte botão:",
+      "button": "🍪 Abrir Configurações de Cookies"
+    },
+    "cryptoWarning": {
+      "title": "⚠️ Nota sobre Criptomoedas",
+      "content": "Este site fornece informações sobre o projeto de código aberto Cascoin. Criptomoedas são altamente voláteis e envolvem riscos significativos. Este site não constitui aconselhamento de investimento."
+    }
+  },
+  "miningCard": {
+    "energyConsumption": "Consumo de Energia",
+    "energy": {
+      "high": "Alto",
+      "medium": "Médio",
+      "low": "Baixo"
+    },
+    "rewards": "Recompensas",
+    "pros": "Vantagens",
+    "cons": "Desvantagens"
+  },
+  "milestoneCard": {
+    "features": "Recursos"
+  },
+  "roadmapData": {
+    "miceUpdate": {
+      "title": "Mice Update",
+      "description": "Migração Qt6, Terminologia Bees→Mice/Cheese",
+      "features": {
+        "qt6": "Qt6 GUI",
+        "terminology": "Terminologia Mice/Cheese",
+        "buildSystem": "Atualização do Sistema de Build"
+      }
+    },
+    "miceNft": {
+      "title": "Sistema NFT de Ratos",
+      "description": "Tokenização de ratos no labirinto",
+      "features": {
+        "tokenization": "Tokenização NFT",
+        "transactions": "Transações CASTOK/CASXFR"
+      }
+    },
+    "bctDatabase": {
+      "title": "Banco de Dados BCT Persistente",
+      "description": "Persistência de banco de dados baseada em SQLite",
+      "features": {
+        "sqlite": "Integração SQLite",
+        "startup": "Inicialização mais rápida",
+        "reorg": "Tratamento de Reorg"
+      }
+    },
+    "cvm": {
+      "title": "Máquina Virtual Cascoin",
+      "description": "Plataforma de Contratos Inteligentes",
+      "features": {
+        "opcodes": "40+ Opcodes",
+        "gas": "Medição de Gas",
+        "leveldb": "Estado LevelDB"
+      }
+    },
+    "wot": {
+      "title": "Web-of-Trust",
+      "description": "Sistema de Reputação Descentralizado",
+      "features": {
+        "trustGraph": "Grafo de Confiança",
+        "reputation": "Reputação Personalizada",
+        "dao": "Governança DAO"
+      }
+    },
+    "l2": {
+      "title": "Escalabilidade Layer 2",
+      "description": "Soluções de Escalabilidade Off-Chain",
+      "features": {
+        "stateChannels": "Canais de Estado",
+        "transactions": "Transações mais rápidas"
+      }
+    },
+    "ecosystem": {
+      "title": "Ecossistema",
+      "description": "SDK e dApps",
+      "features": {
+        "jsSdk": "JavaScript SDK",
+        "pythonSdk": "Python SDK",
+        "dapps": "dApps de exemplo"
+      }
+    },
+    "quantum": {
+      "title": "Resistência Quântica",
+      "description": "Criptografia Pós-Quântica",
+      "features": {
+        "postQuantum": "Algoritmos Pós-Quânticos",
+        "hybridSignatures": "Assinaturas Híbridas",
+        "migration": "Caminho de Migração"
+      }
+    }
+  },
+  "common": {
+    "learnMore": "Saiba mais",
+    "downloadWallet": "Baixar Carteira",
+    "viewCode": "Ver Código",
+    "contribute": "Contribuir",
+    "openExplorer": "Abrir Explorador",
+    "recommended": "Recomendado",
+    "eco": "Eco",
+    "new": "Novo",
+    "beta": "Beta"
+  },
+  "labyrinthViz": {
+    "entry": "Entrada",
+    "reward": "Recompensa",
+    "yourMouse": "Seu Rato"
+  },
+  "bctExplainer": {
+    "title": "Como funciona o BCT?",
+    "subtitle": "BCT (Bee Creation Transaction) é o mecanismo que você usa para criar ratos no labirinto. Entenda o ciclo de vida dos seus ratos de mineração.",
+    "phases": {
+      "creation": {
+        "title": "Criar Rato",
+        "description": "Crie um novo rato através de uma BCT (Bee Creation Transaction).",
+        "details": {
+          "sendTransaction": "Envie uma transação especial para a rede",
+          "registered": "Seu rato é registrado no labirinto",
+          "uniqueId": "Cada rato tem um ID único"
+        },
+        "duration": "Instantâneo"
+      },
+      "maturity": {
+        "title": "Fase de Maturidade",
+        "description": "Seu rato deve amadurecer antes de poder coletar queijo.",
+        "details": {
+          "waitTime": "Tempo de espera até a ativação",
+          "learning": "O rato aprende o labirinto",
+          "ready": "Após a maturidade: Pronto para recompensas"
+        },
+        "duration": "~24-48 horas"
+      },
+      "active": {
+        "title": "Fase Ativa",
+        "description": "Seu rato navega pelo labirinto e coleta queijo.",
+        "details": {
+          "autoNavigation": "Navegação automática no labirinto",
+          "cheeseRewards": "Achados de queijo = Recompensas em moedas",
+          "higherRewards": "Recompensas maiores que a mineração tradicional"
+        },
+        "duration": "Variável"
+      },
+      "expiration": {
+        "title": "Expiração",
+        "description": "Após um certo tempo, seu rato expira.",
+        "details": {
+          "inactive": "O rato fica inativo após o tempo de expiração",
+          "rewardsKept": "As recompensas coletadas são mantidas",
+          "createNew": "Crie um novo rato para continuar minerando"
+        },
+        "duration": "Após ~30 dias"
+      }
+    },
+    "infoBox": {
+      "title": "Bom saber",
+      "text": "Você pode ter vários ratos no labirinto ao mesmo tempo. Quanto mais ratos, mais recompensas potenciais. Os dados BCT são armazenados de forma persistente em um banco de dados SQLite (desde v3.2.x)."
+    },
+    "technical": {
+      "title": "Detalhes Técnicos",
+      "transactionType": "Tipo de Transação",
+      "storage": "Armazenamento",
+      "storageValue": "Persistência baseada em SQLite",
+      "maturityTime": "Tempo de Maturidade",
+      "maturityTimeValue": "Configurável na carteira",
+      "expiration": "Expiração",
+      "expirationValue": "Automático após o tempo de expiração"
+    }
+  },
+  "ecoAdvantages": {
+    "title": "Por que Labyrinth Mining?",
+    "subtitle": "Labyrinth Mining combina ecologia e rentabilidade. Descubra as vantagens sobre a mineração tradicional.",
+    "comparison": {
+      "highEnergy": "Alto consumo de energia",
+      "minimalEnergy": "Consumo mínimo"
+    },
+    "ecoSection": {
+      "badge": "Ecologia",
+      "title": "Benefícios Ambientais"
+    },
+    "rewardsSection": {
+      "badge": "Recompensas",
+      "title": "Recompensas Maiores"
+    },
+    "eco": {
+      "minimalEnergy": {
+        "title": "Consumo Mínimo de Energia",
+        "description": "Labyrinth Mining requer apenas uma fração da energia da mineração SHA-256 ASIC. Não é necessário hardware que consome muita energia.",
+        "highlight": "-90% Energia"
+      },
+      "environmentFriendly": {
+        "title": "Ecológico",
+        "description": "Reduza sua pegada de CO₂ enquanto minera. Labyrinth Mining é a opção mais verde no ecossistema Cascoin.",
+        "highlight": "Mineração Verde"
+      },
+      "noSpecialHardware": {
+        "title": "Sem Hardware Especial",
+        "description": "Você não precisa de ASICs ou GPUs caros. Seu computador normal é perfeitamente suficiente.",
+        "highlight": "Qualquer PC"
+      },
+      "quietCool": {
+        "title": "Silencioso e Fresco",
+        "description": "Sem ventiladores barulhentos, sem geração de calor. Mineração que você nem vai notar.",
+        "highlight": "Mineração Silenciosa"
+      }
+    },
+    "rewards": {
+      "higherRewards": {
+        "title": "3x Maiores Recompensas",
+        "description": "Labyrinth Mining oferece 75 CAS por bloco, enquanto SHA-256 Mining traz apenas 25 CAS (antes do primeiro halving).",
+        "highlight": "75 vs 25 CAS"
+      },
+      "betterRatio": {
+        "title": "Melhor Relação Recompensa/Custo",
+        "description": "Menos custos de eletricidade + triplo de recompensas = lucro máximo para você.",
+        "highlight": "Máx. Eficiência"
+      },
+      "fairDistribution": {
+        "title": "Distribuição Justa",
+        "description": "O sistema de labirinto garante uma distribuição mais justa de recompensas para todos os participantes.",
+        "highlight": "Mineração Justa"
+      },
+      "futureProof": {
+        "title": "À Prova de Futuro",
+        "description": "Labyrinth Mining é o futuro do Cascoin. Os primeiros adotantes se beneficiam mais.",
+        "highlight": "Early Adopter"
+      }
+    },
+    "stats": {
+      "labyrinth": "CAS Labyrinth",
+      "sha256": "CAS SHA-256",
+      "moreRewards": "Mais Recompensas"
+    }
+  },
+  "gettingStarted": {
+    "title": "Começando com Labyrinth Mining",
+    "subtitle": "Em apenas alguns passos para a mineração ecológica. Siga este guia para enviar seus primeiros ratos para o labirinto.",
+    "steps": {
+      "download": {
+        "title": "Baixar Cascoin Wallet",
+        "description": "Baixe a versão mais recente do Cascoin Core Wallet. Disponível para Windows, macOS e Linux.",
+        "action": "Baixar"
+      },
+      "sync": {
+        "title": "Sincronizar Blockchain",
+        "description": "Inicie a carteira e aguarde até que a blockchain esteja totalmente sincronizada. Isso pode levar algum tempo na primeira inicialização."
+      },
+      "createMouse": {
+        "title": "Criar Rato (BCT)",
+        "description": "Vá para 'Labyrinth Mining' na carteira e crie seu primeiro rato através de uma BCT (Bee Creation Transaction)."
+      },
+      "maturity": {
+        "title": "Aguardar Fase de Maturidade",
+        "description": "Seu rato deve amadurecer antes de poder coletar recompensas. A fase de maturidade leva cerca de 24-48 horas."
+      },
+      "rewards": {
+        "title": "Coletar Recompensas",
+        "description": "Após a maturidade, seu rato navega automaticamente pelo labirinto e coleta queijo (recompensas em moedas) para você."
+      },
+      "repeat": {
+        "title": "Repetir",
+        "description": "Crie mais ratos para mais recompensas. Quanto mais ratos, mais recompensas potenciais!"
+      }
+    },
+    "miceNft": {
+      "title": "Sistema Mice NFT",
+      "description": "Novo em v3.1.x: Tokenize seus ratos como NFTs! O Sistema Mice NFT permite criar e negociar seus ratos de mineração como tokens únicos. Use transações CASTOK/CASXFR para operações NFT.",
+      "features": {
+        "uniqueTokens": "Tokens de Rato Únicos",
+        "tradeable": "Negociável",
+        "onChain": "On-Chain"
+      }
+    },
+    "tips": {
+      "title": "Dicas para Labyrinth Mining de Sucesso",
+      "startSmall": "Comece com 2-3 ratos e aumente gradualmente o número.",
+      "watchExpiration": "Fique de olho no tempo de expiração dos seus ratos.",
+      "backupWallet": "Faça backup regularmente da sua carteira (wallet.dat).",
+      "keepUpdated": "Mantenha sua carteira atualizada."
+    },
+    "resources": {
+      "title": "Recursos Adicionais",
+      "documentation": "Documentação no Codeberg",
+      "explorer": "Explorador de Blocos",
+      "miningPool": "Pool de Mineração"
+    }
+  },
+  "error404": {
+    "pageTitle": "Página não encontrada",
+    "pageDescription": "A página que você procura não foi encontrada. O rato se perdeu no labirinto!",
+    "title": "O rato se perdeu!",
+    "description": "A página que você procura não existe ou foi movida. Nosso rato se perdeu no labirinto e não consegue encontrá-la.",
+    "backHome": "Voltar ao Início",
+    "toLabyrinth": "Ir para Mineração Labirinto",
+    "helpfulLinks": "Ou visite uma destas páginas:"
+  },
+  "geo": {
+    "faq": {
+      "home": [
+        {
+          "question": "O que é CasCoin?",
+          "answer": "CasCoin é uma criptomoeda de código aberto com um tema único de gato-queijo-ratos-labirinto. Oferece mineração ecológica de Labirinto com recompensas 3 vezes maiores que a mineração tradicional."
+        },
+        {
+          "question": "Como posso obter CasCoin?",
+          "answer": "CasCoin pode ser obtido através de mineração. Existem três métodos: Mineração Labirinto (recomendado, 75 CAS/Bloco), Mineração CPU MinotaurX (25 CAS/Bloco) e Mineração ASIC SHA-256 (25 CAS/Bloco)."
+        },
+        {
+          "question": "CasCoin é ecológico?",
+          "answer": "Sim, especialmente a Mineração Labirinto é muito ecológica. Requer apenas uma fração da energia da mineração ASIC tradicional enquanto oferece recompensas maiores."
+        },
+        {
+          "question": "Onde posso baixar a carteira CasCoin?",
+          "answer": "A carteira Cascoin Core está disponível no GitHub. Existem versões para Windows, macOS e Linux. O link de download pode ser encontrado na página inicial."
+        }
+      ],
+      "labyrinth": [
+        {
+          "question": "O que é Mineração Labirinto?",
+          "answer": "Mineração Labirinto é um algoritmo de mineração ecológico onde ratos virtuais navegam por um labirinto e coletam queijo (recompensas). Oferece 75 CAS por bloco - 3 vezes mais que outros métodos."
+        },
+        {
+          "question": "O que é BCT (Bee Creation Transaction)?",
+          "answer": "BCT é o mecanismo usado para criar unidades de mineração (ratos) no labirinto. Você envia uma transação especial para a rede para registrar um novo rato."
+        },
+        {
+          "question": "Quanto tempo dura a fase de Maturidade?",
+          "answer": "A fase de Maturidade dura aproximadamente 24-48 horas. Durante este tempo, seu rato aprende o labirinto antes de poder coletar recompensas."
+        },
+        {
+          "question": "Posso ter múltiplos ratos ao mesmo tempo?",
+          "answer": "Sim, você pode ter múltiplos ratos no labirinto simultaneamente. Mais ratos significa mais recompensas potenciais. Os dados BCT são armazenados de forma persistente em um banco de dados SQLite."
+        },
+        {
+          "question": "Quando um rato expira?",
+          "answer": "Um rato expira após aproximadamente 30 dias e se torna inativo. As recompensas coletadas até então são mantidas. Você pode criar novos ratos a qualquer momento."
+        }
+      ],
+      "mining": [
+        {
+          "question": "Qual é o melhor método de mineração?",
+          "answer": "A Mineração Labirinto oferece 75 CAS por bloco (3 vezes mais que outros métodos) e é a mais ecológica. É o método de mineração recomendado para todos os usuários."
+        },
+        {
+          "question": "Preciso de hardware especial para minerar?",
+          "answer": "Para Mineração Labirinto e MinotaurX, um computador normal é suficiente. Apenas para Mineração SHA-256 você precisa de hardware ASIC especial."
+        },
+        {
+          "question": "Como começo a minerar?",
+          "answer": "Baixe a carteira Cascoin Core, sincronize a blockchain e escolha seu método de mineração. Para Mineração Labirinto, ative-a na carteira e crie um BCT."
+        },
+        {
+          "question": "Existem pools de mineração para CasCoin?",
+          "answer": "Sim, existem pools de mineração para SHA-256 e MinotaurX. As estatísticas atuais dos pools podem ser encontradas em miningpoolstats.stream."
+        }
+      ]
+    },
+    "summary": {
+      "home": "CasCoin é uma criptomoeda ecológica de código aberto com Mineração Labirinto única. Ratos navegam por um labirinto virtual e coletam queijo para recompensas 3 vezes maiores que a mineração tradicional.",
+      "labyrinth": "A Mineração Labirinto é o algoritmo de mineração mais ecológico e recompensador do CasCoin. Crie ratos via BCT e deixe-os coletar queijo por 75 CAS por bloco - 3 vezes mais que SHA-256 ou MinotaurX.",
+      "mining": "CasCoin oferece três métodos de mineração: Labirinto (75 CAS/Bloco, ecológico e recomendado), MinotaurX (25 CAS/Bloco, amigável para CPU) e SHA-256 (25 CAS/Bloco, baseado em ASIC).",
+      "roadmap": "O roteiro do CasCoin mostra recursos concluídos como Mice Update e BCT Database, CVM, Web-of-Trust, Layer 2 e Resistência Quântica em testnet, e expansões do ecossistema planejadas."
+    },
+    "glossary": {
+      "terms": [
+        {
+          "term": "CasCoin",
+          "definition": "Uma criptomoeda de código aberto com tema de gato-queijo-ratos-labirinto e abordagem de mineração ecológica."
+        },
+        {
+          "term": "Mineração Labirinto",
+          "definition": "Algoritmo de mineração ecológico com recompensas 3 vezes maiores (75 CAS/Bloco), onde ratos virtuais navegam por um labirinto e coletam queijo."
+        },
+        {
+          "term": "BCT",
+          "definition": "Bee Creation Transaction - O mecanismo para criar unidades de mineração (ratos) no labirinto através de uma transação especial."
+        },
+        {
+          "term": "Maturidade",
+          "definition": "Fase de maturação de um rato no labirinto (aprox. 24-48 horas) antes de poder coletar recompensas."
+        },
+        {
+          "term": "MinotaurX",
+          "definition": "Algoritmo de mineração amigável para CPU com baixo consumo de energia (25 CAS/Bloco), ideal para iniciantes sem hardware especial."
+        },
+        {
+          "term": "SHA-256",
+          "definition": "Algoritmo de mineração ASIC tradicional (25 CAS/Bloco) que requer hardware especial e tem maior consumo de energia."
+        },
+        {
+          "term": "CVM",
+          "definition": "Cascoin Virtual Machine - Plataforma de contratos inteligentes para CasCoin com mais de 40 opcodes e medição de gas."
+        },
+        {
+          "term": "Web-of-Trust",
+          "definition": "Sistema de reputação descentralizado para CasCoin com grafo de confiança, reputação personalizada e governança DAO."
+        },
+        {
+          "term": "Mice NFT",
+          "definition": "Sistema para tokenizar ratos de mineração como NFTs, permitindo comércio via transações CASTOK/CASXFR."
+        },
+        {
+          "term": "Expiração",
+          "definition": "Tempo de expiração de um rato no labirinto (aprox. 30 dias), após o qual se torna inativo e um novo deve ser criado."
+        }
+      ]
+    }
+  }
+}

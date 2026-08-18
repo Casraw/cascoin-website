@@ -1,0 +1,123 @@
+---
+/**
+ * FloatingMice Component
+ * Decorative floating mice elements for background decoration
+ * Requirements: 1.5, 11.2, 11.5
+ * 
+ * Features:
+ * - Lightweight decorative animation
+ * - prefers-reduced-motion support
+ * - Configurable count and positions
+ */
+
+interface Props {
+  /** Number of mice */
+  count?: number;
+  /** Include cheese particles */
+  withCheese?: boolean;
+}
+
+const { count = 5, withCheese = true } = Astro.props;
+
+// Generate random positions for mice
+const mice = Array.from({ length: count }, (_, i) => ({
+  id: i + 1,
+  top: Math.random() * 80 + 10, // 10-90%
+  left: Math.random() * 80 + 10, // 10-90%
+  delay: Math.random() * 3, // 0-3s delay
+  duration: 4 + Math.random() * 4, // 4-8s duration
+  size: 0.8 + Math.random() * 0.6 // 0.8-1.4rem
+}));
+
+const cheeses = withCheese ? Array.from({ length: Math.ceil(count / 2) }, (_, i) => ({
+  id: i + 1,
+  top: Math.random() * 70 + 15,
+  left: Math.random() * 70 + 15,
+  delay: Math.random() * 2,
+  size: 0.6 + Math.random() * 0.4
+})) : [];
+---
+
+<div class="floating-mice" aria-hidden="true">
+  {mice.map((mouse) => (
+    <span 
+      class="floating-mouse"
+      style={`
+        top: ${mouse.top}%;
+        left: ${mouse.left}%;
+        animation-delay: ${mouse.delay}s;
+        animation-duration: ${mouse.duration}s;
+        font-size: ${mouse.size}rem;
+      `}
+    >
+      🐭
+    </span>
+  ))}
+  
+  {cheeses.map((cheese) => (
+    <span 
+      class="floating-cheese"
+      style={`
+        top: ${cheese.top}%;
+        left: ${cheese.left}%;
+        animation-delay: ${cheese.delay}s;
+        font-size: ${cheese.size}rem;
+      `}
+    >
+      🧀
+    </span>
+  ))}
+</div>
+
+<style>
+  .floating-mice {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+
+  .floating-mouse {
+    position: absolute;
+    opacity: 0.2;
+    animation: floatMouse 6s ease-in-out infinite;
+    /* GPU acceleration */
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .floating-cheese {
+    position: absolute;
+    opacity: 0.15;
+    animation: floatCheese 4s ease-in-out infinite;
+    /* GPU acceleration */
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  @keyframes floatMouse {
+    0%, 100% {
+      transform: translate(0, 0) rotate(0deg);
+    }
+    25% {
+      transform: translate(10px, -15px) rotate(5deg);
+    }
+    50% {
+      transform: translate(20px, 0) rotate(-5deg);
+    }
+    75% {
+      transform: translate(10px, 15px) rotate(3deg);
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .floating-mouse,
+    .floating-cheese {
+      animation: none !important;
+    }
+  }
+</style>

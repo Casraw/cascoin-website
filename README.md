@@ -1,2 +1,3 @@
-# cascoin-website
-cascoin.net website
+# website
+
+Cascoins New Website

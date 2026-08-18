@@ -1,0 +1,776 @@
+{
+  "tokenomics": {
+    "title": "Tokenomics",
+    "subtitle": "Les principaux paramètres économiques de la blockchain Cascoin",
+    "maxSupply": "Offre Maximale",
+    "blockReward": "Récompense de Bloc de Base",
+    "blockTime": "Temps de Bloc",
+    "halving": "Intervalle de Halving",
+    "labyrinthReward": "Récompense Labyrinthe",
+    "powReward": "Récompense PoW",
+    "retarget": "Réajustement de Difficulté",
+    "launch": "Lancement Mainnet",
+    "minutes": "Minutes",
+    "blocks": "Blocs (~4 ans)",
+    "days": "Jours",
+    "perBlock": "Chaque bloc (fenêtre de 90 blocs)",
+    "launchDate": "13 avril",
+    "consensusTitle": "Consensus Hybride",
+    "consensusText": "Cascoin combine la Preuve de Travail (SHA-256d et MinotaurX) avec l'algorithme écologique Labyrinthe. Les blocs minés par Labyrinthe gagnent 75 CAS tandis que les blocs PoW gagnent 25 CAS, récompensant le minage économe en énergie. Pas de prémine."
+  },
+  "meta": {
+    "title": "Cascoin - Chats, Pièces, Fromage et Souris dans le Labyrinthe",
+    "description": "Cascoin: Cryptomonnaie open source avec thème chats-fromage-souris-labyrinthe. Minage écologique avec 3x plus de récompenses."
+  },
+  "nav": {
+    "home": "Accueil",
+    "mining": "Minage",
+    "roadmap": "Feuille de Route",
+    "labyrinth": "Labyrinthe",
+    "blog": "Blog",
+    "impressum": "Mentions Légales",
+    "datenschutz": "Confidentialité",
+    "menuOpen": "Ouvrir le menu",
+    "menuClose": "Fermer le menu",
+    "homeAriaLabel": "Accueil Cascoin",
+    "discordAriaLabel": "Rejoindre la communauté Discord"
+  },
+  "hero": {
+    "title": "Cascoin",
+    "subtitle": "Chats, Pièces, Fromage et Souris dans le Labyrinthe",
+    "cta": "Télécharger le Wallet",
+    "startMining": "Commencer le Minage",
+    "joinDiscord": "Rejoindre Discord",
+    "logoAlt": "Logo Cascoin",
+    "badges": {
+      "ecological": "Écologique",
+      "openSource": "Open Source",
+      "labyrinthMining": "Minage Labyrinthe"
+    },
+    "scrollMore": "Découvrir plus"
+  },
+  "home": {
+    "mazeDemoTitle": "Souris dans le Labyrinthe",
+    "mazeDemoSubtitle": "Observez comment les souris naviguent dans le labyrinthe et collectent du fromage – exactement comme le Minage Labyrinthe !",
+    "mazeDemoCta": "En savoir plus sur le Minage Labyrinthe"
+  },
+  "features": {
+    "miningOptions": {
+      "title": "Options de Minage",
+      "subtitle": "Choisissez votre algorithme de minage et faites partie du réseau Cascoin"
+    },
+    "labyrinth": {
+      "title": "Minage Labyrinthe",
+      "description": "Minage écologique avec des récompenses plus élevées. Les souris naviguent dans le labyrinthe et gagnent des pièces.",
+      "badge": "Recommandé",
+      "link": "En savoir plus"
+    },
+    "minotaurx": {
+      "title": "Minage MinotaurX",
+      "description": "Minage compatible CPU avec faible consommation d'énergie. Parfait pour les débutants.",
+      "link": "Commencer le Minage"
+    },
+    "sha256": {
+      "title": "Minage SHA-256",
+      "description": "Minage ASIC avec haute puissance de hachage pour les mineurs expérimentés.",
+      "link": "Commencer le Minage"
+    },
+    "community": {
+      "title": "Communauté et Open Source",
+      "subtitle": "Un projet transparent qui vit de la communauté"
+    },
+    "openSource": {
+      "title": "Open Source",
+      "description": "Cascoin est entièrement open source. Tout le code est publiquement visible et vérifiable.",
+      "link": "Voir le Code"
+    },
+    "soloDeveloper": {
+      "title": "Projet de Développeur Solo",
+      "description": "Cascoin est maintenu par un seul développeur. L'aide de la communauté est toujours la bienvenue !",
+      "link": "Contribuer"
+    },
+    "blockExplorer": {
+      "title": "Explorateur de Blocs",
+      "description": "Suivez les transactions et explorez la blockchain avec Casplorer.",
+      "link": "Ouvrir l'Explorateur"
+    },
+    "disclaimer": "Note : Les cryptomonnaies sont volatiles et comportent des risques. Cascoin ne fait aucune promesse de prix ni recommandation d'investissement. N'investissez que ce que vous êtes prêt à perdre."
+  },
+  "mining": {
+    "hero": {
+      "title": "Minage Cascoin",
+      "subtitle": "Faites partie du réseau Cascoin et gagnez des pièces. Choisissez entre trois algorithmes de minage – du minage ASIC classique au minage Labyrinthe innovant et écologique.",
+      "badges": {
+        "ecological": "Options Écologiques",
+        "labyrinth": "Minage Labyrinthe",
+        "rewards": "Récompenses Plus Élevées"
+      }
+    },
+    "comparison": {
+      "title": "Comparaison des Algorithmes de Minage",
+      "subtitle": "Choisissez l'algorithme de minage qui vous convient le mieux. Nous recommandons le Minage Labyrinthe pour les meilleures récompenses et le plus faible impact environnemental.",
+      "legend": {
+        "eco": "Éco",
+        "ecoDescription": "Algorithme écologique",
+        "recommended": "Recommandé",
+        "recommendedDescription": "Meilleur choix pour les nouveaux mineurs"
+      }
+    },
+    "algorithms": {
+      "sha256": {
+        "name": "SHA-256",
+        "description": "Minage ASIC avec haute puissance de hachage pour une efficacité maximale avec du matériel dédié.",
+        "pros": ["Haute puissance de hachage possible", "Matériel établi disponible", "Technologie éprouvée"],
+        "cons": ["Haute consommation d'énergie", "Matériel ASIC coûteux requis", "Non écologique"],
+        "rewards": "25 CAS/Bloc"
+      },
+      "minotaurx": {
+        "name": "MinotaurX",
+        "description": "Minage compatible CPU avec faible consommation d'énergie. Idéal pour les débutants.",
+        "pros": ["Faible barrière d'entrée", "Faible consommation d'énergie", "N'importe quel PC peut miner"],
+        "cons": ["Puissance de hachage plus faible", "Moins rentable que ASIC"],
+        "rewards": "25 CAS/Bloc"
+      },
+      "labyrinth": {
+        "name": "Labyrinthe",
+        "description": "Minage écologique de souris avec 3x plus de récompenses. L'avenir du minage Cascoin.",
+        "pros": ["75 CAS par bloc (3x plus !)", "Très écologique", "Concept unique", "Plus faible consommation d'énergie"],
+        "cons": ["Configuration plus complexe", "Nécessite de comprendre BCT"],
+        "rewards": "75 CAS/Bloc"
+      }
+    },
+    "guides": {
+      "title": "Guides de Minage",
+      "subtitle": "Guides étape par étape pour chaque type de minage. Commencez à miner Cascoin aujourd'hui !",
+      "steps": "Étapes :",
+      "downloadWallet": "Télécharger le Wallet",
+      "miningPool": "Pool de Minage",
+      "learnMore": "En savoir plus",
+      "difficulty": {
+        "easy": "Facile",
+        "medium": "Moyen",
+        "advanced": "Avancé"
+      },
+      "labyrinth": {
+        "title": "Minage Labyrinthe",
+        "description": "Minage écologique avec des récompenses plus élevées grâce au système de souris dans le labyrinthe.",
+        "steps": [
+          "Télécharger et installer Cascoin Core Wallet",
+          "Laisser le wallet se synchroniser complètement",
+          "Activer 'Minage Labyrinthe' dans le wallet",
+          "Créer BCT (Bee Creation Transaction)",
+          "Laisser les souris naviguer dans le labyrinthe",
+          "Recevoir les récompenses après le temps de maturité"
+        ]
+      },
+      "minotaurx": {
+        "title": "Minage CPU MinotaurX",
+        "description": "Minage compatible CPU pour n'importe quel ordinateur. Idéal pour les débutants.",
+        "steps": [
+          "Télécharger et installer Cascoin Core Wallet",
+          "Installer le logiciel de minage (ex. cpuminer)",
+          "Configurer l'adresse du pool et le worker",
+          "Commencer le minage avec l'algorithme MinotaurX",
+          "Recevoir les récompenses dans le wallet"
+        ]
+      },
+      "sha256": {
+        "title": "Minage ASIC SHA-256",
+        "description": "Minage haute performance avec du matériel ASIC spécialisé.",
+        "steps": [
+          "Acquérir un mineur ASIC (compatible SHA-256)",
+          "Créer une adresse de wallet Cascoin",
+          "Connecter le mineur ASIC au pool",
+          "Configurer les paramètres du pool",
+          "Commencer le minage et surveiller le hashrate",
+          "Configurer les paiements réguliers"
+        ]
+      },
+      "poolInfo": {
+        "title": "Statistiques des Pools de Minage",
+        "description": "Trouvez les meilleurs pools de minage pour SHA-256 et MinotaurX sur miningpoolstats.stream.",
+        "minotaurxPools": "Pools MinotaurX",
+        "sha256Pools": "Pools SHA-256"
+      }
+    },
+    "cta": {
+      "title": "Prêt à Miner ?",
+      "subtitle": "Téléchargez le Wallet Cascoin et commencez à miner aujourd'hui. Pour les meilleures récompenses, nous recommandons le Minage Labyrinthe.",
+      "downloadWallet": "Télécharger le Wallet",
+      "exploreLabyrinth": "Explorer le Minage Labyrinthe"
+    }
+  },
+  "labyrinth": {
+    "hero": {
+      "badge": "Minage Écologique",
+      "title": "Minage Labyrinthe",
+      "subtitle": "L'avenir du minage Cascoin : Écologique, innovant et avec des récompenses plus élevées. Laissez vos souris naviguer dans le labyrinthe et collectez du fromage pour des récompenses en pièces.",
+      "stats": {
+        "labyrinthReward": "Récompense Labyrinthe",
+        "asicReward": "Récompense ASIC",
+        "moreReward": "Plus de Récompense"
+      }
+    },
+    "concept": {
+      "title": "Le Concept du Labyrinthe",
+      "subtitle": "Observez comment les souris naviguent dans le labyrinthe et collectent du fromage (récompenses). Chaque souris représente votre activité de minage dans le réseau.",
+      "mice": {
+        "title": "Souris",
+        "description": "Vos unités de minage. Chaque souris navigue indépendamment dans le labyrinthe."
+      },
+      "cheese": {
+        "title": "Fromage",
+        "description": "Les récompenses dans le labyrinthe. Quand une souris trouve du fromage, vous recevez des pièces."
+      },
+      "rewards": {
+        "title": "Récompenses",
+        "description": "Des récompenses plus élevées que le minage traditionnel – et plus écologique !"
+      }
+    },
+    "cta": {
+      "title": "Prêt pour le Minage Labyrinthe ?",
+      "subtitle": "Commencez maintenant avec l'algorithme de minage le plus écologique et gratifiant de Cascoin.",
+      "downloadWallet": "Télécharger le Wallet",
+      "allMiningOptions": "Toutes les Options de Minage"
+    }
+  },
+  "roadmap": {
+    "hero": {
+      "title": "Feuille de Route Cascoin",
+      "subtitle": "Suivez le voyage des souris à travers le labyrinthe du développement. Des jalons accomplis aux fonctionnalités futures passionnantes.",
+      "legend": {
+        "completed": "Terminé",
+        "inProgress": "En Développement",
+        "testnet": "Testnet",
+        "planned": "Planifié"
+      }
+    },
+    "cta": {
+      "title": "Aidez les Souris !",
+      "subtitle": "Cascoin est un projet open source maintenu par un seul développeur. L'aide de la communauté est toujours la bienvenue ! Consultez le code et contribuez au développement.",
+      "codeberg": "Dépôt Codeberg",
+      "github": "Releases GitHub"
+    }
+  },
+  "footer": {
+    "description": "Cryptomonnaie open source avec un thème unique de chats-fromage-souris-labyrinthe.",
+    "legal": "Légal",
+    "community": "Communauté",
+    "copyright": "© {year} Projet Cascoin. Open Source sous Licence MIT.",
+    "disclaimer": "Les cryptomonnaies comportent des risques. Pas de conseil en investissement.",
+    "links": {
+      "impressum": "Mentions Légales",
+      "datenschutz": "Confidentialité",
+      "discord": "Discord",
+      "codeberg": "Codeberg",
+      "github": "Releases GitHub",
+      "explorer": "Explorateur de Blocs",
+      "pool": "Pool de Minage"
+    }
+  },
+  "cookie": {
+    "title": "Paramètres des Cookies",
+    "description": "Nous utilisons des cookies pour améliorer votre expérience sur notre site web. Certains cookies sont nécessaires aux fonctions de base, tandis que d'autres nous aident à analyser et améliorer le site.",
+    "acceptAll": "Accepter Tout",
+    "acceptNecessary": "Seulement Nécessaires",
+    "settings": "Paramètres",
+    "savePreferences": "Enregistrer les Préférences",
+    "close": "Fermer",
+    "learnMore": "En savoir plus",
+    "footer": {
+      "privacy": "Politique de Confidentialité",
+      "impressum": "Mentions Légales"
+    },
+    "sections": {
+      "usage": {
+        "title": "Utilisation des Cookies",
+        "description": "Nous utilisons des cookies pour assurer les fonctions de base du site web et améliorer votre expérience de navigation. Vous pouvez choisir d'activer ou de désactiver chaque catégorie."
+      },
+      "necessary": {
+        "title": "Cookies Nécessaires",
+        "description": "Ces cookies sont nécessaires aux fonctions de base du site web et ne peuvent pas être désactivés. Ils ne stockent aucune information personnellement identifiable."
+      },
+      "analytics": {
+        "title": "Cookies d'Analyse",
+        "description": "Ces cookies nous aident à comprendre comment les visiteurs interagissent avec le site web. Toutes les données sont collectées de manière anonyme. Nous utilisons Google Analytics avec anonymisation IP."
+      },
+      "moreInfo": {
+        "title": "Plus d'Informations",
+        "description": "Si vous avez des questions sur notre politique de cookies, vous pouvez nous contacter via les coordonnées dans les Mentions Légales."
+      }
+    }
+  },
+  "impressum": {
+    "title": "Mentions Légales",
+    "subtitle": "Informations légales selon § 5 TMG",
+    "openSourceProject": {
+      "title": "🐱 Projet Open Source",
+      "content": "Cascoin est un projet open source indépendant maintenu par un seul développeur. C'est un projet communautaire sans intentions commerciales. Tout le code source est publiquement visible et tout le monde est invité à contribuer au projet."
+    },
+    "contact": {
+      "title": "Contact",
+      "description": "Le contact est préféré via les plateformes open source :",
+      "codeberg": "Dépôt Codeberg (Issues et Discussions)",
+      "github": "Dépôt GitHub"
+    },
+    "liability": {
+      "title": "Clause de Non-Responsabilité",
+      "contentTitle": "Responsabilité pour le Contenu",
+      "contentText": "Les contenus de nos pages ont été créés avec le plus grand soin. Cependant, nous ne pouvons garantir l'exactitude, l'exhaustivité et l'actualité du contenu.",
+      "linksTitle": "Responsabilité pour les Liens",
+      "linksText": "Notre offre contient des liens vers des sites web externes de tiers, sur le contenu desquels nous n'avons aucune influence. Par conséquent, nous ne pouvons assumer aucune responsabilité pour ces contenus externes."
+    },
+    "copyright": {
+      "title": "Droits d'Auteur",
+      "text": "Le contenu et les œuvres créés par les opérateurs du site sur ces pages sont soumis au droit d'auteur allemand."
+    },
+    "sourceCode": {
+      "title": "Code Source et Communauté",
+      "description": "En tant que projet open source, tout le code source est disponible publiquement. Les contributions de la communauté sont les bienvenues !"
+    },
+    "riskWarning": {
+      "title": "⚠️ Avertissement de Risque",
+      "content": "Les cryptomonnaies sont très volatiles et comportent des risques significatifs. Le trading de cryptomonnaies peut entraîner la perte totale du capital investi. Ce site web ne constitue pas un conseil en investissement et ne fournit pas de recommandations pour acheter ou vendre des cryptomonnaies. N'investissez que l'argent que vous pouvez vous permettre de perdre."
+    }
+  },
+  "datenschutz": {
+    "title": "Politique de Confidentialité",
+    "subtitle": "Informations sur le traitement de vos données personnelles selon le RGPD",
+    "overview": {
+      "title": "1. Confidentialité en un Coup d'Œil",
+      "generalInfo": "Informations Générales",
+      "generalInfoText": "Les informations suivantes fournissent un aperçu simple de ce qui arrive à vos données personnelles lorsque vous visitez ce site web.",
+      "dataCollection": "Collecte de Données sur ce Site Web",
+      "responsible": "Qui est responsable de la collecte de données sur ce site web ?",
+      "responsibleText": "Le traitement des données sur ce site web est effectué par l'opérateur du site web.",
+      "howCollected": "Comment collectons-nous vos données ?",
+      "howCollectedText": "Vos données sont collectées lorsque vous nous les fournissez. D'autres données sont collectées automatiquement par nos systèmes informatiques lorsque vous visitez le site web.",
+      "purpose": "À quoi utilisons-nous vos données ?",
+      "purposeText": "Une partie des données est collectée pour assurer la fourniture sans erreur du site web."
+    },
+    "hosting": {
+      "title": "2. Hébergement",
+      "text": "Ce site web est exploité sur notre propre serveur. Le traitement des données a lieu exclusivement en Allemagne/UE."
+    },
+    "rights": {
+      "title": "6. Vos Droits",
+      "description": "Vous avez les droits suivants concernant vos données personnelles :",
+      "access": "Droit d'accès",
+      "rectification": "Droit de rectification",
+      "erasure": "Droit à l'effacement",
+      "restriction": "Droit à la limitation du traitement",
+      "portability": "Droit à la portabilité des données",
+      "objection": "Droit d'opposition"
+    },
+    "cookieSettings": {
+      "title": "7. Modifier les Paramètres des Cookies",
+      "description": "Vous pouvez modifier vos paramètres de cookies à tout moment en cliquant sur le bouton suivant :",
+      "button": "🍪 Ouvrir les Paramètres des Cookies"
+    },
+    "cryptoWarning": {
+      "title": "⚠️ Note sur les Cryptomonnaies",
+      "content": "Ce site web fournit des informations sur le projet open source Cascoin. Les cryptomonnaies sont très volatiles et comportent des risques significatifs. Ce site web ne constitue pas un conseil en investissement."
+    }
+  },
+  "miningCard": {
+    "energyConsumption": "Consommation d'Énergie",
+    "energy": {
+      "high": "Élevée",
+      "medium": "Moyenne",
+      "low": "Faible"
+    },
+    "rewards": "Récompenses",
+    "pros": "Avantages",
+    "cons": "Inconvénients"
+  },
+  "milestoneCard": {
+    "features": "Fonctionnalités"
+  },
+  "roadmapData": {
+    "miceUpdate": {
+      "title": "Mice Update",
+      "description": "Migration Qt6, Terminologie Bees→Mice/Cheese",
+      "features": {
+        "qt6": "Qt6 GUI",
+        "terminology": "Terminologie Mice/Cheese",
+        "buildSystem": "Mise à jour du système de build"
+      }
+    },
+    "miceNft": {
+      "title": "Système NFT Souris",
+      "description": "Tokenisation des souris dans le labyrinthe",
+      "features": {
+        "tokenization": "Tokenisation NFT",
+        "transactions": "Transactions CASTOK/CASXFR"
+      }
+    },
+    "bctDatabase": {
+      "title": "Base de données BCT persistante",
+      "description": "Persistance de base de données basée sur SQLite",
+      "features": {
+        "sqlite": "Intégration SQLite",
+        "startup": "Démarrage plus rapide",
+        "reorg": "Gestion des Reorg"
+      }
+    },
+    "cvm": {
+      "title": "Machine Virtuelle Cascoin",
+      "description": "Plateforme de Contrats Intelligents",
+      "features": {
+        "opcodes": "40+ Opcodes",
+        "gas": "Mesure du Gas",
+        "leveldb": "État LevelDB"
+      }
+    },
+    "wot": {
+      "title": "Web-of-Trust",
+      "description": "Système de Réputation Décentralisé",
+      "features": {
+        "trustGraph": "Graphe de Confiance",
+        "reputation": "Réputation Personnalisée",
+        "dao": "Gouvernance DAO"
+      }
+    },
+    "l2": {
+      "title": "Mise à l'échelle Layer 2",
+      "description": "Solutions de mise à l'échelle Off-Chain",
+      "features": {
+        "stateChannels": "Canaux d'État",
+        "transactions": "Transactions plus rapides"
+      }
+    },
+    "ecosystem": {
+      "title": "Écosystème",
+      "description": "SDK et dApps",
+      "features": {
+        "jsSdk": "JavaScript SDK",
+        "pythonSdk": "Python SDK",
+        "dapps": "dApps exemples"
+      }
+    },
+    "quantum": {
+      "title": "Résistance Quantique",
+      "description": "Cryptographie Post-Quantique",
+      "features": {
+        "postQuantum": "Algorithmes Post-Quantiques",
+        "hybridSignatures": "Signatures Hybrides",
+        "migration": "Chemin de Migration"
+      }
+    }
+  },
+  "common": {
+    "learnMore": "En savoir plus",
+    "downloadWallet": "Télécharger le Wallet",
+    "viewCode": "Voir le Code",
+    "contribute": "Contribuer",
+    "openExplorer": "Ouvrir l'Explorateur",
+    "recommended": "Recommandé",
+    "eco": "Éco",
+    "new": "Nouveau",
+    "beta": "Bêta"
+  },
+  "labyrinthViz": {
+    "entry": "Entrée",
+    "reward": "Récompense",
+    "yourMouse": "Ta Souris"
+  },
+  "bctExplainer": {
+    "title": "Comment fonctionne BCT ?",
+    "subtitle": "BCT (Bee Creation Transaction) est le mécanisme que tu utilises pour créer des souris dans le labyrinthe. Comprends le cycle de vie de tes souris de minage.",
+    "phases": {
+      "creation": {
+        "title": "Créer une Souris",
+        "description": "Crée une nouvelle souris via une BCT (Bee Creation Transaction).",
+        "details": {
+          "sendTransaction": "Envoie une transaction spéciale au réseau",
+          "registered": "Ta souris est enregistrée dans le labyrinthe",
+          "uniqueId": "Chaque souris a un ID unique"
+        },
+        "duration": "Instantané"
+      },
+      "maturity": {
+        "title": "Phase de Maturité",
+        "description": "Ta souris doit mûrir avant de pouvoir collecter du fromage.",
+        "details": {
+          "waitTime": "Temps d'attente jusqu'à l'activation",
+          "learning": "La souris apprend le labyrinthe",
+          "ready": "Après la maturité : Prête pour les récompenses"
+        },
+        "duration": "~24-48 heures"
+      },
+      "active": {
+        "title": "Phase Active",
+        "description": "Ta souris navigue dans le labyrinthe et collecte du fromage.",
+        "details": {
+          "autoNavigation": "Navigation automatique dans le labyrinthe",
+          "cheeseRewards": "Trouvailles de fromage = Récompenses en pièces",
+          "higherRewards": "Récompenses plus élevées que le minage traditionnel"
+        },
+        "duration": "Variable"
+      },
+      "expiration": {
+        "title": "Expiration",
+        "description": "Après un certain temps, ta souris expire.",
+        "details": {
+          "inactive": "La souris devient inactive après le temps d'expiration",
+          "rewardsKept": "Les récompenses collectées sont conservées",
+          "createNew": "Crée une nouvelle souris pour continuer le minage"
+        },
+        "duration": "Après ~30 jours"
+      }
+    },
+    "infoBox": {
+      "title": "Bon à savoir",
+      "text": "Tu peux avoir plusieurs souris dans le labyrinthe en même temps. Plus de souris, plus de récompenses potentielles. Les données BCT sont stockées de manière persistante dans une base de données SQLite (depuis v3.2.x)."
+    },
+    "technical": {
+      "title": "Détails Techniques",
+      "transactionType": "Type de Transaction",
+      "storage": "Stockage",
+      "storageValue": "Persistance basée sur SQLite",
+      "maturityTime": "Temps de Maturité",
+      "maturityTimeValue": "Configurable dans le wallet",
+      "expiration": "Expiration",
+      "expirationValue": "Automatique après le temps d'expiration"
+    }
+  },
+  "ecoAdvantages": {
+    "title": "Pourquoi Labyrinth Mining ?",
+    "subtitle": "Labyrinth Mining combine écologie et rentabilité. Découvre les avantages par rapport au minage traditionnel.",
+    "comparison": {
+      "highEnergy": "Haute consommation d'énergie",
+      "minimalEnergy": "Consommation minimale"
+    },
+    "ecoSection": {
+      "badge": "Écologie",
+      "title": "Avantages Environnementaux"
+    },
+    "rewardsSection": {
+      "badge": "Récompenses",
+      "title": "Récompenses Plus Élevées"
+    },
+    "eco": {
+      "minimalEnergy": {
+        "title": "Consommation d'Énergie Minimale",
+        "description": "Labyrinth Mining ne nécessite qu'une fraction de l'énergie du minage SHA-256 ASIC. Pas besoin de matériel énergivore.",
+        "highlight": "-90% Énergie"
+      },
+      "environmentFriendly": {
+        "title": "Écologique",
+        "description": "Réduis ton empreinte CO₂ en minant. Labyrinth Mining est l'option la plus verte de l'écosystème Cascoin.",
+        "highlight": "Minage Vert"
+      },
+      "noSpecialHardware": {
+        "title": "Pas de Matériel Spécial",
+        "description": "Tu n'as pas besoin d'ASICs ou de GPUs coûteux. Ton ordinateur normal suffit parfaitement.",
+        "highlight": "N'importe quel PC"
+      },
+      "quietCool": {
+        "title": "Silencieux et Frais",
+        "description": "Pas de ventilateurs bruyants, pas de génération de chaleur. Un minage que tu ne remarqueras même pas.",
+        "highlight": "Minage Silencieux"
+      }
+    },
+    "rewards": {
+      "higherRewards": {
+        "title": "3x Plus de Récompenses",
+        "description": "Labyrinth Mining offre 75 CAS par bloc, tandis que le minage SHA-256 n'apporte que 25 CAS (avant le premier halving).",
+        "highlight": "75 vs 25 CAS"
+      },
+      "betterRatio": {
+        "title": "Meilleur Ratio Récompense/Coût",
+        "description": "Moins de coûts d'électricité + triple récompenses = profit maximum pour toi.",
+        "highlight": "Max. Efficacité"
+      },
+      "fairDistribution": {
+        "title": "Distribution Équitable",
+        "description": "Le système de labyrinthe assure une distribution plus équitable des récompenses à tous les participants.",
+        "highlight": "Minage Équitable"
+      },
+      "futureProof": {
+        "title": "Pérenne",
+        "description": "Labyrinth Mining est l'avenir de Cascoin. Les premiers adoptants en profitent le plus.",
+        "highlight": "Early Adopter"
+      }
+    },
+    "stats": {
+      "labyrinth": "CAS Labyrinth",
+      "sha256": "CAS SHA-256",
+      "moreRewards": "Plus de Récompenses"
+    }
+  },
+  "gettingStarted": {
+    "title": "Commencer avec Labyrinth Mining",
+    "subtitle": "En quelques étapes vers le minage écologique. Suis ce guide pour envoyer tes premières souris dans le labyrinthe.",
+    "steps": {
+      "download": {
+        "title": "Télécharger Cascoin Wallet",
+        "description": "Télécharge la dernière version du Cascoin Core Wallet. Disponible pour Windows, macOS et Linux.",
+        "action": "Télécharger"
+      },
+      "sync": {
+        "title": "Synchroniser la Blockchain",
+        "description": "Démarre le wallet et attends que la blockchain soit entièrement synchronisée. Cela peut prendre du temps au premier démarrage."
+      },
+      "createMouse": {
+        "title": "Créer une Souris (BCT)",
+        "description": "Va dans 'Labyrinth Mining' dans le wallet et crée ta première souris via une BCT (Bee Creation Transaction)."
+      },
+      "maturity": {
+        "title": "Attendre la Phase de Maturité",
+        "description": "Ta souris doit mûrir avant de pouvoir collecter des récompenses. La phase de maturité dure environ 24-48 heures."
+      },
+      "rewards": {
+        "title": "Collecter les Récompenses",
+        "description": "Après la maturité, ta souris navigue automatiquement dans le labyrinthe et collecte du fromage (récompenses en pièces) pour toi."
+      },
+      "repeat": {
+        "title": "Répéter",
+        "description": "Crée plus de souris pour plus de récompenses. Plus de souris, plus de récompenses potentielles !"
+      }
+    },
+    "miceNft": {
+      "title": "Système Mice NFT",
+      "description": "Nouveau dans v3.1.x : Tokenise tes souris en NFTs ! Le Système Mice NFT te permet de créer et d'échanger tes souris de minage comme des tokens uniques. Utilise les transactions CASTOK/CASXFR pour les opérations NFT.",
+      "features": {
+        "uniqueTokens": "Tokens de Souris Uniques",
+        "tradeable": "Échangeable",
+        "onChain": "On-Chain"
+      }
+    },
+    "tips": {
+      "title": "Conseils pour un Labyrinth Mining Réussi",
+      "startSmall": "Commence avec 2-3 souris et augmente progressivement le nombre.",
+      "watchExpiration": "Surveille le temps d'expiration de tes souris.",
+      "backupWallet": "Sauvegarde régulièrement ton wallet (wallet.dat).",
+      "keepUpdated": "Garde ton wallet à jour."
+    },
+    "resources": {
+      "title": "Ressources Supplémentaires",
+      "documentation": "Documentation sur Codeberg",
+      "explorer": "Explorateur de Blocs",
+      "miningPool": "Pool de Minage"
+    }
+  },
+  "error404": {
+    "pageTitle": "Page non trouvée",
+    "pageDescription": "La page que vous recherchez n'a pas été trouvée. La souris s'est perdue dans le labyrinthe !",
+    "title": "La souris s'est perdue !",
+    "description": "La page que vous recherchez n'existe pas ou a été déplacée. Notre souris s'est perdue dans le labyrinthe et ne peut pas la trouver.",
+    "backHome": "Retour à l'Accueil",
+    "toLabyrinth": "Vers le Minage Labyrinthe",
+    "helpfulLinks": "Ou visitez l'une de ces pages :"
+  },
+  "geo": {
+    "faq": {
+      "home": [
+        {
+          "question": "Qu'est-ce que CasCoin ?",
+          "answer": "CasCoin est une cryptomonnaie open source avec un thème unique chat-fromage-souris-labyrinthe. Elle offre un minage Labyrinthe écologique avec des récompenses 3 fois supérieures au minage traditionnel."
+        },
+        {
+          "question": "Comment puis-je obtenir des CasCoin ?",
+          "answer": "CasCoin peut être obtenu par le minage. Il existe trois méthodes : Minage Labyrinthe (recommandé, 75 CAS/Bloc), Minage CPU MinotaurX (25 CAS/Bloc) et Minage ASIC SHA-256 (25 CAS/Bloc)."
+        },
+        {
+          "question": "CasCoin est-il écologique ?",
+          "answer": "Oui, particulièrement le Minage Labyrinthe est très écologique. Il ne nécessite qu'une fraction de l'énergie du minage ASIC traditionnel tout en offrant des récompenses plus élevées."
+        },
+        {
+          "question": "Où puis-je télécharger le portefeuille CasCoin ?",
+          "answer": "Le portefeuille Cascoin Core est disponible sur GitHub. Il existe des versions pour Windows, macOS et Linux. Le lien de téléchargement se trouve sur la page d'accueil."
+        }
+      ],
+      "labyrinth": [
+        {
+          "question": "Qu'est-ce que le Minage Labyrinthe ?",
+          "answer": "Le Minage Labyrinthe est un algorithme de minage écologique où des souris virtuelles naviguent dans un labyrinthe et collectent du fromage (récompenses). Il offre 75 CAS par bloc - 3 fois plus que les autres méthodes."
+        },
+        {
+          "question": "Qu'est-ce que BCT (Bee Creation Transaction) ?",
+          "answer": "BCT est le mécanisme utilisé pour créer des unités de minage (souris) dans le labyrinthe. Vous envoyez une transaction spéciale au réseau pour enregistrer une nouvelle souris."
+        },
+        {
+          "question": "Combien de temps dure la phase de Maturité ?",
+          "answer": "La phase de Maturité dure environ 24-48 heures. Pendant ce temps, votre souris apprend le labyrinthe avant de pouvoir collecter des récompenses."
+        },
+        {
+          "question": "Puis-je avoir plusieurs souris en même temps ?",
+          "answer": "Oui, vous pouvez avoir plusieurs souris dans le labyrinthe simultanément. Plus de souris signifie plus de récompenses potentielles. Les données BCT sont stockées de manière persistante dans une base de données SQLite."
+        },
+        {
+          "question": "Quand une souris expire-t-elle ?",
+          "answer": "Une souris expire après environ 30 jours et devient inactive. Les récompenses collectées jusque-là sont conservées. Vous pouvez créer de nouvelles souris à tout moment."
+        }
+      ],
+      "mining": [
+        {
+          "question": "Quelle est la meilleure méthode de minage ?",
+          "answer": "Le Minage Labyrinthe offre 75 CAS par bloc (3 fois plus que les autres méthodes) et est le plus écologique. C'est la méthode de minage recommandée pour tous les utilisateurs."
+        },
+        {
+          "question": "Ai-je besoin de matériel spécial pour miner ?",
+          "answer": "Pour le Minage Labyrinthe et MinotaurX, un ordinateur ordinaire suffit. Seul le Minage SHA-256 nécessite du matériel ASIC spécial."
+        },
+        {
+          "question": "Comment commencer à miner ?",
+          "answer": "Téléchargez le portefeuille Cascoin Core, synchronisez la blockchain et choisissez votre méthode de minage. Pour le Minage Labyrinthe, activez-le dans le portefeuille et créez un BCT."
+        },
+        {
+          "question": "Y a-t-il des pools de minage pour CasCoin ?",
+          "answer": "Oui, il existe des pools de minage pour SHA-256 et MinotaurX. Les statistiques actuelles des pools sont disponibles sur miningpoolstats.stream."
+        }
+      ]
+    },
+    "summary": {
+      "home": "CasCoin est une cryptomonnaie écologique open source avec un Minage Labyrinthe unique. Les souris naviguent dans un labyrinthe virtuel et collectent du fromage pour des récompenses 3 fois supérieures au minage traditionnel.",
+      "labyrinth": "Le Minage Labyrinthe est l'algorithme de minage le plus écologique et le plus rentable de CasCoin. Créez des souris via BCT et laissez-les collecter du fromage pour 75 CAS par bloc - 3 fois plus que SHA-256 ou MinotaurX.",
+      "mining": "CasCoin offre trois méthodes de minage : Labyrinthe (75 CAS/Bloc, écologique et recommandé), MinotaurX (25 CAS/Bloc, compatible CPU) et SHA-256 (25 CAS/Bloc, basé sur ASIC).",
+      "roadmap": "La feuille de route CasCoin montre les fonctionnalités terminées comme Mice Update et BCT Database, CVM, Web-of-Trust, Layer 2 et Résistance Quantique sur testnet, et les extensions de l'écosystème planifiées."
+    },
+    "glossary": {
+      "terms": [
+        {
+          "term": "CasCoin",
+          "definition": "Une cryptomonnaie open source avec un thème chat-fromage-souris-labyrinthe et une approche de minage écologique."
+        },
+        {
+          "term": "Minage Labyrinthe",
+          "definition": "Algorithme de minage écologique avec des récompenses 3 fois supérieures (75 CAS/Bloc), où des souris virtuelles naviguent dans un labyrinthe et collectent du fromage."
+        },
+        {
+          "term": "BCT",
+          "definition": "Bee Creation Transaction - Le mécanisme pour créer des unités de minage (souris) dans le labyrinthe via une transaction spéciale."
+        },
+        {
+          "term": "Maturité",
+          "definition": "Phase de maturation d'une souris dans le labyrinthe (env. 24-48 heures) avant qu'elle puisse collecter des récompenses."
+        },
+        {
+          "term": "MinotaurX",
+          "definition": "Algorithme de minage compatible CPU avec faible consommation d'énergie (25 CAS/Bloc), idéal pour les débutants sans matériel spécial."
+        },
+        {
+          "term": "SHA-256",
+          "definition": "Algorithme de minage ASIC traditionnel (25 CAS/Bloc) nécessitant du matériel spécial et ayant une consommation d'énergie plus élevée."
+        },
+        {
+          "term": "CVM",
+          "definition": "Cascoin Virtual Machine - Plateforme de contrats intelligents pour CasCoin avec plus de 40 opcodes et mesure du gas."
+        },
+        {
+          "term": "Web-of-Trust",
+          "definition": "Système de réputation décentralisé pour CasCoin avec graphe de confiance, réputation personnalisée et gouvernance DAO."
+        },
+        {
+          "term": "Mice NFT",
+          "definition": "Système pour tokeniser les souris de minage en NFTs, permettant le commerce via les transactions CASTOK/CASXFR."
+        },
+        {
+          "term": "Expiration",
+          "definition": "Temps d'expiration d'une souris dans le labyrinthe (env. 30 jours), après quoi elle devient inactive et une nouvelle doit être créée."
+        }
+      ]
+    }
+  }
+}

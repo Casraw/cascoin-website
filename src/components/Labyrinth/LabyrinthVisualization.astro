@@ -1,0 +1,391 @@
+---
+/**
+ * LabyrinthVisualization Component
+ * Enhanced animated visualization of the Labyrinth Mining concept
+ * Shows mice navigating through a maze to collect cheese (rewards)
+ * Requirements: 14.2, 14.8
+ */
+import { useTranslations, getLocaleFromUrl } from '../../i18n/utils';
+
+// Get locale from URL
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+interface Props {
+  /** Show explanatory labels */
+  showLabels?: boolean;
+  /** Animation speed variant */
+  speed?: 'slow' | 'normal' | 'fast';
+}
+
+const { showLabels = true, speed = 'normal' } = Astro.props;
+
+const speedClass = `labyrinth-viz--${speed}`;
+---
+
+<div class={`labyrinth-viz ${speedClass}`} aria-hidden="true">
+  <!-- Labyrinth Background Grid -->
+  <div class="labyrinth-viz__grid">
+    <svg class="labyrinth-viz__svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet">
+      <!-- Maze walls -->
+      <g class="labyrinth-viz__walls" stroke="var(--border-color)" stroke-width="3" fill="none">
+        <!-- Outer border -->
+        <rect x="10" y="10" width="380" height="280" rx="8" />
+        
+        <!-- Inner maze paths -->
+        <path d="M 10 80 H 120" />
+        <path d="M 80 80 V 160" />
+        <path d="M 80 160 H 180" />
+        <path d="M 180 80 V 160" />
+        <path d="M 180 80 H 280" />
+        <path d="M 280 10 V 120" />
+        <path d="M 220 120 H 340" />
+        <path d="M 220 120 V 200" />
+        <path d="M 140 200 H 280" />
+        <path d="M 140 200 V 250" />
+        <path d="M 280 200 V 290" />
+        <path d="M 320 180 V 250" />
+        <path d="M 320 250 H 390" />
+        <path d="M 50 220 H 100" />
+        <path d="M 50 160 V 220" />
+      </g>
+      
+      <!-- Reward zones (cheese) -->
+      <g class="labyrinth-viz__rewards">
+        <circle cx="350" cy="50" r="20" class="labyrinth-viz__reward-zone" />
+        <circle cx="50" cy="130" r="18" class="labyrinth-viz__reward-zone" />
+        <circle cx="250" cy="250" r="22" class="labyrinth-viz__reward-zone" />
+      </g>
+      
+      <!-- Entry point -->
+      <circle cx="30" cy="40" r="12" class="labyrinth-viz__entry" />
+    </svg>
+  </div>
+
+  <!-- Animated Mice -->
+  <div class="labyrinth-viz__mice">
+    <div class="labyrinth-viz__mouse labyrinth-viz__mouse--1">
+      <span class="labyrinth-viz__mouse-body">🐭</span>
+      <span class="labyrinth-viz__mouse-glow"></span>
+    </div>
+    <div class="labyrinth-viz__mouse labyrinth-viz__mouse--2">
+      <span class="labyrinth-viz__mouse-body">🐭</span>
+      <span class="labyrinth-viz__mouse-glow"></span>
+    </div>
+    <div class="labyrinth-viz__mouse labyrinth-viz__mouse--3">
+      <span class="labyrinth-viz__mouse-body">🐭</span>
+      <span class="labyrinth-viz__mouse-glow"></span>
+    </div>
+  </div>
+
+  <!-- Cheese Rewards -->
+  <div class="labyrinth-viz__cheese-items">
+    <span class="labyrinth-viz__cheese labyrinth-viz__cheese--1">🧀</span>
+    <span class="labyrinth-viz__cheese labyrinth-viz__cheese--2">🧀</span>
+    <span class="labyrinth-viz__cheese labyrinth-viz__cheese--3">🧀</span>
+  </div>
+
+  <!-- Coin Rewards (when cheese is collected) -->
+  <div class="labyrinth-viz__coins">
+    <span class="labyrinth-viz__coin labyrinth-viz__coin--1">🪙</span>
+    <span class="labyrinth-viz__coin labyrinth-viz__coin--2">🪙</span>
+    <span class="labyrinth-viz__coin labyrinth-viz__coin--3">🪙</span>
+  </div>
+
+  {showLabels && (
+    <div class="labyrinth-viz__labels">
+      <div class="labyrinth-viz__label labyrinth-viz__label--entry">
+        <span class="labyrinth-viz__label-icon">🚪</span>
+        <span class="labyrinth-viz__label-text">{t('labyrinthViz.entry')}</span>
+      </div>
+      <div class="labyrinth-viz__label labyrinth-viz__label--reward">
+        <span class="labyrinth-viz__label-icon">🧀</span>
+        <span class="labyrinth-viz__label-text">{t('labyrinthViz.reward')}</span>
+      </div>
+      <div class="labyrinth-viz__label labyrinth-viz__label--mouse">
+        <span class="labyrinth-viz__label-icon">🐭</span>
+        <span class="labyrinth-viz__label-text">{t('labyrinthViz.yourMouse')}</span>
+      </div>
+    </div>
+  )}
+</div>
+
+<style>
+  .labyrinth-viz {
+    position: relative;
+    width: 100%;
+    max-width: 600px;
+    aspect-ratio: 4 / 3;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
+    border-radius: var(--radius-xl);
+    border: 2px solid var(--border-color);
+    overflow: hidden;
+    box-shadow: var(--shadow-lg);
+  }
+
+  /* SVG Grid */
+  .labyrinth-viz__grid {
+    position: absolute;
+    inset: 0;
+    padding: var(--space-4);
+  }
+
+  .labyrinth-viz__svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .labyrinth-viz__walls {
+    opacity: 0.6;
+  }
+
+  .labyrinth-viz__reward-zone {
+    fill: rgba(255, 215, 0, 0.15);
+    stroke: var(--cheese-yellow);
+    stroke-width: 2;
+    stroke-dasharray: 5 3;
+    animation: rewardPulse 2s ease-in-out infinite;
+  }
+
+  .labyrinth-viz__entry {
+    fill: var(--eco-green);
+    opacity: 0.8;
+    animation: entryPulse 1.5s ease-in-out infinite;
+  }
+
+  /* Mice */
+  .labyrinth-viz__mice {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .labyrinth-viz__mouse {
+    position: absolute;
+    font-size: 2rem;
+    z-index: 10;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  }
+
+  .labyrinth-viz__mouse-body {
+    display: block;
+    transition: transform 0.2s ease;
+  }
+
+  .labyrinth-viz__mouse-glow {
+    position: absolute;
+    inset: -8px;
+    background: radial-gradient(circle, rgba(245, 166, 35, 0.4) 0%, transparent 70%);
+    border-radius: 50%;
+    animation: mouseGlow 1.5s ease-in-out infinite;
+  }
+
+  /* Mouse 1 - Main path */
+  .labyrinth-viz__mouse--1 {
+    animation: mousePath1 12s ease-in-out infinite;
+  }
+
+  /* Mouse 2 - Secondary path */
+  .labyrinth-viz__mouse--2 {
+    font-size: 1.6rem;
+    animation: mousePath2 15s ease-in-out infinite;
+    animation-delay: 3s;
+  }
+
+  /* Mouse 3 - Third path */
+  .labyrinth-viz__mouse--3 {
+    font-size: 1.4rem;
+    animation: mousePath3 10s ease-in-out infinite;
+    animation-delay: 6s;
+  }
+
+  /* Cheese */
+  .labyrinth-viz__cheese-items {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .labyrinth-viz__cheese {
+    position: absolute;
+    font-size: 1.8rem;
+    animation: cheeseBounce 2s ease-in-out infinite;
+    filter: drop-shadow(0 0 8px rgba(255, 215, 0, 0.5));
+  }
+
+  .labyrinth-viz__cheese--1 {
+    top: 12%;
+    right: 8%;
+    animation-delay: 0s;
+  }
+
+  .labyrinth-viz__cheese--2 {
+    top: 40%;
+    left: 8%;
+    font-size: 1.5rem;
+    animation-delay: 0.5s;
+  }
+
+  .labyrinth-viz__cheese--3 {
+    bottom: 12%;
+    right: 30%;
+    font-size: 2rem;
+    animation-delay: 1s;
+  }
+
+  /* Coins */
+  .labyrinth-viz__coins {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .labyrinth-viz__coin {
+    position: absolute;
+    font-size: 1.2rem;
+    opacity: 0;
+    animation: coinCollect 12s ease-in-out infinite;
+  }
+
+  .labyrinth-viz__coin--1 {
+    top: 10%;
+    right: 6%;
+    animation-delay: 5s;
+  }
+
+  .labyrinth-viz__coin--2 {
+    top: 38%;
+    left: 6%;
+    animation-delay: 8s;
+  }
+
+  .labyrinth-viz__coin--3 {
+    bottom: 10%;
+    right: 28%;
+    animation-delay: 11s;
+  }
+
+  /* Labels */
+  .labyrinth-viz__labels {
+    position: absolute;
+    bottom: var(--space-3);
+    left: var(--space-3);
+    right: var(--space-3);
+    display: flex;
+    justify-content: center;
+    gap: var(--space-4);
+    flex-wrap: wrap;
+  }
+
+  .labyrinth-viz__label {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-2);
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: var(--radius-full);
+    font-size: var(--text-xs);
+    color: var(--text-secondary);
+  }
+
+  .labyrinth-viz__label-icon {
+    font-size: 0.9em;
+  }
+
+  /* Animations */
+  @keyframes mousePath1 {
+    0% { top: 10%; left: 5%; transform: scaleX(1); }
+    15% { top: 10%; left: 25%; transform: scaleX(1); }
+    20% { top: 25%; left: 25%; transform: scaleX(1) rotate(90deg); }
+    35% { top: 45%; left: 25%; transform: scaleX(1) rotate(90deg); }
+    40% { top: 45%; left: 40%; transform: scaleX(1) rotate(0deg); }
+    55% { top: 45%; left: 60%; transform: scaleX(1); }
+    60% { top: 30%; left: 60%; transform: scaleX(1) rotate(-90deg); }
+    70% { top: 12%; left: 60%; transform: scaleX(1) rotate(-90deg); }
+    75% { top: 12%; left: 80%; transform: scaleX(1) rotate(0deg); }
+    85% { top: 12%; left: 80%; transform: scaleX(-1); }
+    100% { top: 10%; left: 5%; transform: scaleX(-1); }
+  }
+
+  @keyframes mousePath2 {
+    0% { top: 15%; left: 8%; transform: scaleX(1); }
+    20% { top: 35%; left: 8%; transform: scaleX(1) rotate(90deg); }
+    30% { top: 35%; left: 8%; transform: scaleX(1); }
+    35% { top: 35%; left: 8%; transform: scale(1.2); }
+    40% { top: 35%; left: 8%; transform: scaleX(1); }
+    60% { top: 60%; left: 20%; transform: scaleX(1) rotate(45deg); }
+    80% { top: 75%; left: 50%; transform: scaleX(1); }
+    100% { top: 15%; left: 8%; transform: scaleX(-1); }
+  }
+
+  @keyframes mousePath3 {
+    0% { top: 20%; left: 50%; transform: scaleX(1); }
+    25% { top: 50%; left: 50%; transform: scaleX(1) rotate(90deg); }
+    50% { top: 75%; left: 60%; transform: scaleX(1) rotate(45deg); }
+    60% { top: 75%; left: 60%; transform: scale(1.2); }
+    65% { top: 75%; left: 60%; transform: scaleX(1); }
+    100% { top: 20%; left: 50%; transform: scaleX(-1); }
+  }
+
+  @keyframes cheeseBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-5px) rotate(5deg); }
+  }
+
+  @keyframes coinCollect {
+    0%, 90%, 100% { opacity: 0; transform: translateY(0) scale(1); }
+    92% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+    96% { opacity: 1; transform: translateY(-30px) scale(1); }
+  }
+
+  @keyframes rewardPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 0.6; }
+  }
+
+  @keyframes entryPulse {
+    0%, 100% { opacity: 0.6; r: 12; }
+    50% { opacity: 1; r: 14; }
+  }
+
+  @keyframes mouseGlow {
+    0%, 100% { opacity: 0.3; transform: scale(1); }
+    50% { opacity: 0.6; transform: scale(1.1); }
+  }
+
+  /* Speed variants */
+  .labyrinth-viz--slow .labyrinth-viz__mouse--1 { animation-duration: 18s; }
+  .labyrinth-viz--slow .labyrinth-viz__mouse--2 { animation-duration: 22s; }
+  .labyrinth-viz--slow .labyrinth-viz__mouse--3 { animation-duration: 15s; }
+
+  .labyrinth-viz--fast .labyrinth-viz__mouse--1 { animation-duration: 8s; }
+  .labyrinth-viz--fast .labyrinth-viz__mouse--2 { animation-duration: 10s; }
+  .labyrinth-viz--fast .labyrinth-viz__mouse--3 { animation-duration: 7s; }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .labyrinth-viz__mouse,
+    .labyrinth-viz__cheese,
+    .labyrinth-viz__coin,
+    .labyrinth-viz__reward-zone,
+    .labyrinth-viz__entry,
+    .labyrinth-viz__mouse-glow {
+      animation: none !important;
+    }
+
+    .labyrinth-viz__mouse--1 { top: 30%; left: 40%; }
+    .labyrinth-viz__mouse--2 { top: 50%; left: 20%; }
+    .labyrinth-viz__mouse--3 { top: 60%; left: 60%; }
+  }
+
+  /* Responsive */
+  @media (max-width: 480px) {
+    .labyrinth-viz__mouse { font-size: 1.5rem; }
+    .labyrinth-viz__mouse--2 { font-size: 1.3rem; }
+    .labyrinth-viz__mouse--3 { font-size: 1.1rem; }
+    .labyrinth-viz__cheese { font-size: 1.4rem; }
+    .labyrinth-viz__labels { gap: var(--space-2); }
+    .labyrinth-viz__label { font-size: 0.65rem; padding: 2px 6px; }
+  }
+</style>

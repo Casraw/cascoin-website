@@ -1,0 +1,487 @@
+---
+/**
+ * HeroSection Component
+ * Displays the main hero area with Cascoin branding, tagline, and CTA
+ * Requirements: 1.1, 1.3, 5.1
+ */
+import { Image } from 'astro:assets';
+import logoImage from '../../assets/images/logo/logo.png';
+import { useTranslations, getLocaleFromUrl, getLocalizedPath } from '../../i18n/utils';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale?: Locale;
+  headline?: string;
+  subheadline?: string;
+  ctaText?: string;
+  ctaLink?: string;
+}
+
+// Get locale from URL or use provided locale
+const currentLocale = Astro.props.locale || getLocaleFromUrl(Astro.url);
+const t = useTranslations(currentLocale);
+
+const {
+  headline = t('hero.title'),
+  subheadline = t('hero.subtitle'),
+  ctaText = t('hero.cta'),
+  ctaLink = "https://github.com/Casraw/Cascoin/releases"
+} = Astro.props;
+
+// Get localized paths for internal links
+const miningPath = getLocalizedPath('/mining', currentLocale);
+---
+
+<section class="hero">
+  <div class="hero__background">
+    <!-- Labyrinth pattern background -->
+    <div class="hero__labyrinth-pattern"></div>
+    <!-- Floating cheese particles -->
+    <div class="hero__particles">
+      <span class="cheese-particle cheese-particle--1">🧀</span>
+      <span class="cheese-particle cheese-particle--2">🧀</span>
+      <span class="cheese-particle cheese-particle--3">🧀</span>
+      <span class="cheese-particle cheese-particle--4">🧀</span>
+      <span class="cheese-particle cheese-particle--5">🧀</span>
+    </div>
+  </div>
+  
+  <div class="hero__content container">
+    <div class="hero__logo-wrapper">
+      <!-- Cascoin Logo with glow effect -->
+      <div class="hero__logo">
+        <Image 
+          src={logoImage}
+          alt={t('hero.logoAlt')} 
+          class="hero__logo-image" 
+          width={140}
+          height={140}
+          loading="eager"
+          decoding="async"
+          format="webp"
+          quality={85}
+          densities={[1, 2]}
+        />
+      </div>
+    </div>
+    
+    <h1 class="hero__headline">
+      <span class="hero__headline-text">{headline}</span>
+      <span class="hero__headline-accent"></span>
+    </h1>
+    
+    <p class="hero__subheadline">{subheadline}</p>
+    
+    <div class="hero__cta-wrapper">
+      <a href={ctaLink} class="hero__cta" target="_blank" rel="noopener noreferrer">
+        <span class="hero__cta-icon">⬇️</span>
+        <span class="hero__cta-text">{ctaText}</span>
+      </a>
+      <a href={miningPath} class="hero__cta hero__cta--secondary">
+        <span class="hero__cta-icon">⛏️</span>
+        <span class="hero__cta-text">{t('hero.startMining')}</span>
+      </a>
+      <a href="https://discord.gg/J2NxATBS8z" class="hero__cta hero__cta--discord" target="_blank" rel="noopener noreferrer">
+        <svg class="hero__cta-discord-icon" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+          <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+        </svg>
+        <span class="hero__cta-text">{t('hero.joinDiscord')}</span>
+      </a>
+    </div>
+    
+    <div class="hero__badges">
+      <span class="hero__badge">
+        <span class="hero__badge-icon">🌱</span>
+        <span class="hero__badge-text">{t('hero.badges.ecological')}</span>
+      </span>
+      <span class="hero__badge">
+        <span class="hero__badge-icon">📖</span>
+        <span class="hero__badge-text">{t('hero.badges.openSource')}</span>
+      </span>
+      <span class="hero__badge">
+        <span class="hero__badge-icon">🐭</span>
+        <span class="hero__badge-text">{t('hero.badges.labyrinthMining')}</span>
+      </span>
+    </div>
+  </div>
+  
+  <!-- Scroll indicator -->
+  <div class="hero__scroll-indicator">
+    <span class="hero__scroll-text">{t('hero.scrollMore')}</span>
+    <span class="hero__scroll-arrow">↓</span>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    padding: var(--space-8) 0;
+  }
+
+  /* Background */
+  .hero__background {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .hero__labyrinth-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+      linear-gradient(90deg, var(--border-color) 1px, transparent 1px),
+      linear-gradient(var(--border-color) 1px, transparent 1px);
+    background-size: 60px 60px;
+    opacity: 0.15;
+    mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
+  }
+
+  /* Floating cheese particles */
+  .hero__particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .cheese-particle {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.3;
+    animation: floatCheese 4s ease-in-out infinite;
+  }
+
+  .cheese-particle--1 {
+    top: 15%;
+    left: 10%;
+    animation-delay: 0s;
+  }
+
+  .cheese-particle--2 {
+    top: 25%;
+    right: 15%;
+    animation-delay: 0.5s;
+    font-size: 1.5rem;
+  }
+
+  .cheese-particle--3 {
+    bottom: 30%;
+    left: 20%;
+    animation-delay: 1s;
+    font-size: 1.8rem;
+  }
+
+  .cheese-particle--4 {
+    bottom: 20%;
+    right: 10%;
+    animation-delay: 1.5s;
+  }
+
+  .cheese-particle--5 {
+    top: 50%;
+    left: 5%;
+    animation-delay: 2s;
+    font-size: 1.2rem;
+  }
+
+  /* Content */
+  .hero__content {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: var(--space-6);
+  }
+
+  /* Logo */
+  .hero__logo-wrapper {
+    margin-bottom: var(--space-4);
+  }
+
+  .hero__logo {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 140px;
+    height: 140px;
+    background: linear-gradient(135deg, var(--coin-gold), var(--cheese-yellow));
+    border-radius: var(--radius-full);
+    box-shadow: var(--shadow-glow-gold);
+    animation: pulseGlow 3s ease-in-out infinite;
+    padding: var(--space-2);
+  }
+
+  .hero__logo-image {
+    width: 110px;
+    height: 110px;
+    object-fit: contain;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+    /* Responsive image sizing */
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+  }
+
+  .hero__logo-icon {
+    font-size: 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero__logo-coin {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    font-size: 2.5rem;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  /* Headline */
+  .hero__headline {
+    position: relative;
+    font-size: var(--text-5xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .hero__headline-text {
+    background: linear-gradient(135deg, var(--cheese-yellow), var(--coin-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Subheadline */
+  .hero__subheadline {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0;
+    line-height: var(--leading-relaxed);
+  }
+
+  /* CTA Buttons */
+  .hero__cta-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    margin-top: var(--space-4);
+  }
+
+  .hero__cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    color: var(--bg-primary);
+    background: linear-gradient(135deg, var(--coin-gold), var(--cheese-yellow));
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    box-shadow: var(--shadow-lg);
+    min-width: 250px;
+    /* Touch-friendly: minimum 44px height */
+    min-height: 44px;
+  }
+
+  .hero__cta:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-gold);
+    color: var(--bg-primary);
+  }
+
+  .hero__cta--secondary {
+    background: transparent;
+    color: var(--coin-gold);
+    border: 2px solid var(--coin-gold);
+  }
+
+  .hero__cta--secondary:hover {
+    background: rgba(245, 166, 35, 0.1);
+    color: var(--cheese-yellow);
+    border-color: var(--cheese-yellow);
+  }
+
+  .hero__cta--discord {
+    background: linear-gradient(135deg, #5865F2, #7289DA);
+    color: white;
+    border: none;
+  }
+
+  .hero__cta--discord:hover {
+    background: linear-gradient(135deg, #4752C4, #5865F2);
+    color: white;
+    box-shadow: 0 8px 24px rgba(88, 101, 242, 0.5);
+  }
+
+  .hero__cta-discord-icon {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+
+  .hero__cta-icon {
+    font-size: 1.2em;
+  }
+
+  /* Badges */
+  .hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .hero__badge-icon {
+    font-size: 1.1em;
+  }
+
+  /* Scroll indicator */
+  .hero__scroll-indicator {
+    position: absolute;
+    bottom: var(--space-8);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--text-muted);
+    font-size: var(--text-sm);
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  .hero__scroll-arrow {
+    font-size: var(--text-xl);
+  }
+
+  /* Responsive */
+  @media (min-width: 768px) {
+    .hero__logo {
+      width: 170px;
+      height: 170px;
+      padding: var(--space-2);
+    }
+
+    .hero__logo-image {
+      width: 140px;
+      height: 140px;
+    }
+
+    .hero__logo-icon {
+      font-size: 5rem;
+    }
+
+    .hero__logo-coin {
+      font-size: 3rem;
+    }
+
+    .hero__headline {
+      font-size: var(--text-6xl);
+    }
+
+    .hero__subheadline {
+      font-size: var(--text-2xl);
+    }
+
+    .hero__cta-wrapper {
+      flex-direction: row;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .cheese-particle {
+      font-size: 2.5rem;
+    }
+    
+    /* Touch-friendly CTA buttons */
+    .hero__cta {
+      min-height: 48px;
+    }
+  }
+
+  /* Tablet-specific (768px - 1023px) */
+  @media (min-width: 768px) and (max-width: 1023px) {
+    .hero__logo {
+      width: 150px;
+      height: 150px;
+      padding: var(--space-2);
+    }
+
+    .hero__logo-image {
+      width: 120px;
+      height: 120px;
+    }
+
+    .hero__logo-icon {
+      font-size: 4.5rem;
+    }
+
+    .hero__headline {
+      font-size: var(--text-5xl);
+    }
+
+    .hero__subheadline {
+      font-size: var(--text-xl);
+      max-width: 500px;
+    }
+
+    .hero__cta {
+      padding: var(--space-3) var(--space-6);
+      font-size: var(--text-base);
+      min-width: 200px;
+    }
+
+    .hero__badges {
+      gap: var(--space-2);
+    }
+
+    .hero__badge {
+      padding: var(--space-2) var(--space-3);
+      font-size: var(--text-xs);
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .hero__headline {
+      font-size: 4.5rem;
+    }
+  }
+
+  /* Reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    .hero__logo,
+    .hero__logo-coin,
+    .cheese-particle,
+    .hero__scroll-indicator {
+      animation: none;
+    }
+  }
+</style>

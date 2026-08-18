@@ -1,0 +1,325 @@
+---
+/**
+ * MouseInMaze Component
+ * Animated mice navigating through a labyrinth pattern
+ * Requirements: 1.5, 11.2, 11.5
+ * 
+ * Features:
+ * - CSS animations for mouse movement
+ * - prefers-reduced-motion support
+ * - Multiple mice with different paths
+ */
+
+interface Props {
+  /** Number of mice to display */
+  count?: number;
+  /** Size variant */
+  size?: 'small' | 'medium' | 'large';
+  /** Show labyrinth grid */
+  showGrid?: boolean;
+}
+
+const { 
+  count = 3, 
+  size = 'medium',
+  showGrid = true 
+} = Astro.props;
+
+const sizeClasses = {
+  small: 'maze--small',
+  medium: 'maze--medium',
+  large: 'maze--large'
+};
+---
+
+<div class={`maze ${sizeClasses[size]}`} aria-hidden="true">
+  {showGrid && (
+    <div class="maze__grid">
+      <div class="maze__path maze__path--horizontal maze__path--1"></div>
+      <div class="maze__path maze__path--vertical maze__path--1"></div>
+      <div class="maze__path maze__path--horizontal maze__path--2"></div>
+      <div class="maze__path maze__path--vertical maze__path--2"></div>
+      <div class="maze__path maze__path--horizontal maze__path--3"></div>
+    </div>
+  )}
+  
+  <div class="maze__mice">
+    {Array.from({ length: count }).map((_, index) => (
+      <div class={`maze__mouse maze__mouse--${index + 1}`}>
+        <span class="maze__mouse-emoji">🐭</span>
+        <span class="maze__mouse-trail"></span>
+      </div>
+    ))}
+  </div>
+  
+  <!-- Cheese rewards at various points -->
+  <div class="maze__rewards">
+    <span class="maze__cheese maze__cheese--1">🧀</span>
+    <span class="maze__cheese maze__cheese--2">🧀</span>
+    <span class="maze__cheese maze__cheese--3">🧀</span>
+  </div>
+</div>
+
+<style>
+  .maze {
+    position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+  }
+
+  .maze--small {
+    height: 150px;
+  }
+
+  .maze--medium {
+    height: 200px;
+  }
+
+  .maze--large {
+    height: 300px;
+  }
+
+  /* Labyrinth Grid */
+  .maze__grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.3;
+  }
+
+  .maze__path {
+    position: absolute;
+    background: var(--border-color);
+  }
+
+  .maze__path--horizontal {
+    height: 2px;
+    width: 60%;
+  }
+
+  .maze__path--vertical {
+    width: 2px;
+    height: 40%;
+  }
+
+  .maze__path--horizontal.maze__path--1 {
+    top: 30%;
+    left: 10%;
+  }
+
+  .maze__path--vertical.maze__path--1 {
+    top: 30%;
+    left: 70%;
+  }
+
+  .maze__path--horizontal.maze__path--2 {
+    top: 50%;
+    right: 10%;
+    left: auto;
+    width: 50%;
+  }
+
+  .maze__path--vertical.maze__path--2 {
+    bottom: 20%;
+    left: 30%;
+    top: auto;
+  }
+
+  .maze__path--horizontal.maze__path--3 {
+    bottom: 25%;
+    left: 20%;
+    width: 40%;
+  }
+
+  /* Mice */
+  .maze__mice {
+    position: absolute;
+    inset: 0;
+  }
+
+  .maze__mouse {
+    position: absolute;
+    font-size: 1.5rem;
+    z-index: 2;
+    /* GPU acceleration for smooth animations */
+    will-change: transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  .maze__mouse-emoji {
+    display: block;
+    transition: transform 0.1s ease;
+  }
+
+  .maze__mouse-trail {
+    position: absolute;
+    width: 20px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--coin-gold));
+    opacity: 0.5;
+    transform-origin: right center;
+  }
+
+  /* Mouse 1 - Horizontal path */
+  .maze__mouse--1 {
+    top: 25%;
+    animation: mousePathHorizontal 8s ease-in-out infinite;
+  }
+
+  .maze__mouse--1 .maze__mouse-trail {
+    left: -20px;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  /* Mouse 2 - Diagonal path */
+  .maze__mouse--2 {
+    top: 45%;
+    animation: mousePathDiagonal 10s ease-in-out infinite;
+    animation-delay: 2s;
+  }
+
+  .maze__mouse--2 .maze__mouse-emoji {
+    font-size: 1.3rem;
+  }
+
+  /* Mouse 3 - Vertical path */
+  .maze__mouse--3 {
+    left: 60%;
+    animation: mousePathVertical 7s ease-in-out infinite;
+    animation-delay: 4s;
+  }
+
+  .maze__mouse--3 .maze__mouse-emoji {
+    font-size: 1.2rem;
+  }
+
+  /* Cheese rewards */
+  .maze__rewards {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  .maze__cheese {
+    position: absolute;
+    font-size: 1.2rem;
+    animation: cheesePulse 2s ease-in-out infinite;
+  }
+
+  .maze__cheese--1 {
+    top: 20%;
+    right: 15%;
+    animation-delay: 0s;
+  }
+
+  .maze__cheese--2 {
+    bottom: 30%;
+    left: 25%;
+    animation-delay: 0.5s;
+  }
+
+  .maze__cheese--3 {
+    top: 55%;
+    right: 40%;
+    animation-delay: 1s;
+    font-size: 1rem;
+  }
+
+  /* Animations */
+  @keyframes mousePathHorizontal {
+    0%, 100% {
+      left: 5%;
+      transform: scaleX(1);
+    }
+    45%, 55% {
+      left: 75%;
+      transform: scaleX(1);
+    }
+    50% {
+      left: 75%;
+      transform: scaleX(-1);
+    }
+    95% {
+      left: 5%;
+      transform: scaleX(-1);
+    }
+  }
+
+  @keyframes mousePathDiagonal {
+    0%, 100% {
+      left: 10%;
+      top: 45%;
+      transform: scaleX(1) rotate(0deg);
+    }
+    25% {
+      left: 40%;
+      top: 25%;
+      transform: scaleX(1) rotate(-20deg);
+    }
+    50% {
+      left: 70%;
+      top: 55%;
+      transform: scaleX(-1) rotate(20deg);
+    }
+    75% {
+      left: 40%;
+      top: 70%;
+      transform: scaleX(-1) rotate(-10deg);
+    }
+  }
+
+  @keyframes mousePathVertical {
+    0%, 100% {
+      top: 15%;
+      transform: scaleX(1) rotate(90deg);
+    }
+    45%, 55% {
+      top: 70%;
+      transform: scaleX(1) rotate(90deg);
+    }
+    50% {
+      top: 70%;
+      transform: scaleX(-1) rotate(-90deg);
+    }
+    95% {
+      top: 15%;
+      transform: scaleX(-1) rotate(-90deg);
+    }
+  }
+
+  @keyframes cheesePulse {
+    0%, 100% {
+      transform: scale(1);
+      opacity: 0.8;
+    }
+    50% {
+      transform: scale(1.1);
+      opacity: 1;
+    }
+  }
+
+  /* Reduced motion - disable all animations */
+  @media (prefers-reduced-motion: reduce) {
+    .maze__mouse,
+    .maze__cheese {
+      animation: none !important;
+    }
+
+    .maze__mouse--1 {
+      left: 40%;
+    }
+
+    .maze__mouse--2 {
+      left: 30%;
+    }
+
+    .maze__mouse--3 {
+      top: 40%;
+    }
+  }
+</style>

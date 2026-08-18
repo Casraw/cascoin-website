@@ -1,0 +1,353 @@
+---
+/**
+ * Impressum Page
+ * Legal notice page with placeholder for required legal information
+ * Requirements: 6.1, 6.2, 6.3
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout 
+  title="Impressum - Cascoin"
+  description="Impressum und rechtliche Angaben der Cascoin-Projektwebsite."
+  canonicalUrl="/impressum"
+  ogImage="/logo.png"
+>
+  <main class="legal-page">
+    <!-- Hero Section -->
+    <section class="legal-hero">
+      <div class="container">
+        <div class="legal-hero__content">
+          <h1 class="legal-hero__title">
+            <span class="legal-hero__title-icon">📜</span>
+            Impressum
+          </h1>
+          <p class="legal-hero__subtitle">
+            Rechtliche Angaben gemäß § 5 TMG
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-content">
+      <div class="container">
+        <div class="legal-card">
+          <article class="legal-article">
+            <section class="legal-section legal-section--highlight">
+              <h2 class="legal-section__title">🐱 Open-Source-Projekt</h2>
+              <div class="legal-section__content">
+                <p>
+                  <strong>Cascoin ist ein unabhängiges Open-Source-Projekt</strong>, das von einem einzelnen 
+                  Entwickler betrieben wird. Es handelt sich um ein Community-Projekt ohne kommerzielle 
+                  Absichten. Der gesamte Quellcode ist öffentlich einsehbar und jeder ist eingeladen, 
+                  zum Projekt beizutragen.
+                </p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Angaben gemäß § 5 TMG</h2>
+              <div class="legal-section__content">
+                <p>
+                  <strong>Alexander Bergmann</strong><br>
+                  Quellenstraße 7a<br>
+                  c/o Impact Hub Stuttgart<br>
+                  70376 Stuttgart<br>
+                  Deutschland
+                </p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Kontakt</h2>
+              <div class="legal-section__content">
+                <p>
+                  Kontakt erfolgt bevorzugt über die Open-Source-Plattformen:
+                </p>
+                <ul class="legal-list">
+                  <li>
+                    <a href="https://codeberg.org/Cascoin" target="_blank" rel="noopener noreferrer">
+                      Codeberg Repository (Issues & Discussions)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/Casraw/Cascoin" target="_blank" rel="noopener noreferrer">
+                      GitHub Repository
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h2>
+              <div class="legal-section__content">
+                <p>
+                  <strong>Alexander Bergmann</strong><br>
+                  Quellenstraße 7a<br>
+                  c/o Impact Hub Stuttgart<br>
+                  70376 Stuttgart
+                </p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Haftungsausschluss</h2>
+              
+              <h3 class="legal-section__subtitle">Haftung für Inhalte</h3>
+              <div class="legal-section__content">
+                <p>
+                  Die Inhalte unserer Seiten wurden mit größter Sorgfalt erstellt. Für die Richtigkeit, 
+                  Vollständigkeit und Aktualität der Inhalte können wir jedoch keine Gewähr übernehmen. 
+                  Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten 
+                  nach den allgemeinen Gesetzen verantwortlich. Nach §§ 8 bis 10 TMG sind wir als 
+                  Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde 
+                  Informationen zu überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige 
+                  Tätigkeit hinweisen.
+                </p>
+              </div>
+
+              <h3 class="legal-section__subtitle">Haftung für Links</h3>
+              <div class="legal-section__content">
+                <p>
+                  Unser Angebot enthält Links zu externen Webseiten Dritter, auf deren Inhalte wir keinen 
+                  Einfluss haben. Deshalb können wir für diese fremden Inhalte auch keine Gewähr übernehmen. 
+                  Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber der 
+                  Seiten verantwortlich. Die verlinkten Seiten wurden zum Zeitpunkt der Verlinkung auf 
+                  mögliche Rechtsverstöße überprüft. Rechtswidrige Inhalte waren zum Zeitpunkt der 
+                  Verlinkung nicht erkennbar.
+                </p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Urheberrecht</h2>
+              <div class="legal-section__content">
+                <p>
+                  Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen 
+                  dem deutschen Urheberrecht. Die Vervielfältigung, Bearbeitung, Verbreitung und jede Art 
+                  der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen 
+                  Zustimmung des jeweiligen Autors bzw. Erstellers. Downloads und Kopien dieser Seite sind 
+                  nur für den privaten, nicht kommerziellen Gebrauch gestattet.
+                </p>
+                <p>
+                  Soweit die Inhalte auf dieser Seite nicht vom Betreiber erstellt wurden, werden die 
+                  Urheberrechte Dritter beachtet. Insbesondere werden Inhalte Dritter als solche 
+                  gekennzeichnet. Sollten Sie trotzdem auf eine Urheberrechtsverletzung aufmerksam werden, 
+                  bitten wir um einen entsprechenden Hinweis. Bei Bekanntwerden von Rechtsverletzungen 
+                  werden wir derartige Inhalte umgehend entfernen.
+                </p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">Quellcode & Community</h2>
+              <div class="legal-section__content">
+                <p>
+                  Als Open-Source-Projekt ist der gesamte Quellcode öffentlich verfügbar. 
+                  Community-Beiträge sind herzlich willkommen!
+                </p>
+                <ul class="legal-list">
+                  <li>
+                    <a href="https://codeberg.org/Cascoin" target="_blank" rel="noopener noreferrer">
+                      Codeberg Repository (Hauptentwicklung)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://github.com/Casraw/Cascoin/releases" target="_blank" rel="noopener noreferrer">
+                      GitHub Releases (Downloads)
+                    </a>
+                  </li>
+                  <li>
+                    <a href="https://casplorer.com" target="_blank" rel="noopener noreferrer">
+                      Block Explorer (Casplorer)
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="legal-section legal-section--warning">
+              <h2 class="legal-section__title">⚠️ Risikohinweis</h2>
+              <div class="legal-section__content">
+                <p>
+                  <strong>Kryptowährungen sind hochvolatil und bergen erhebliche Risiken.</strong> 
+                  Der Handel mit Kryptowährungen kann zum vollständigen Verlust des eingesetzten 
+                  Kapitals führen. Diese Website stellt keine Anlageberatung dar und gibt keine 
+                  Empfehlungen zum Kauf oder Verkauf von Kryptowährungen. Investieren Sie nur Geld, 
+                  dessen Verlust Sie sich leisten können.
+                </p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+
+<style>
+  .legal-page {
+    background: var(--bg-primary);
+    min-height: 100vh;
+  }
+
+  /* Hero Section */
+  .legal-hero {
+    padding: var(--space-16) 0 var(--space-12);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  }
+
+  .legal-hero__content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .legal-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-4xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-hero__title-icon {
+    font-size: 1.2em;
+  }
+
+  .legal-hero__subtitle {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Content Section */
+  .legal-content {
+    padding: var(--space-8) 0 var(--space-16);
+  }
+
+  .legal-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .legal-article {
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-section {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .legal-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .legal-section--warning {
+    background: rgba(245, 158, 11, 0.1);
+    border: 1px solid var(--warning-amber);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-top: var(--space-8);
+  }
+
+  .legal-section--highlight {
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid var(--eco-green);
+    border-radius: var(--radius-lg);
+    padding: var(--space-6);
+    margin-bottom: var(--space-8);
+  }
+
+  .legal-section__title {
+    font-size: var(--text-xl);
+    font-weight: var(--font-semibold);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-section__subtitle {
+    font-size: var(--text-lg);
+    font-weight: var(--font-medium);
+    color: var(--text-primary);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+  }
+
+  .legal-section__content p {
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-section__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-placeholder {
+    background: rgba(255, 215, 0, 0.1);
+    border: 1px dashed var(--cheese-yellow);
+    border-radius: var(--radius-md);
+    padding: var(--space-4);
+    color: var(--text-secondary);
+  }
+
+  .legal-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0 0;
+  }
+
+  .legal-list li {
+    margin-bottom: var(--space-2);
+    padding-left: var(--space-4);
+    position: relative;
+  }
+
+  .legal-list li::before {
+    content: "→";
+    position: absolute;
+    left: 0;
+    color: var(--coin-gold);
+  }
+
+  .legal-article a {
+    color: var(--coin-gold);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .legal-article a:hover {
+    color: var(--cheese-yellow);
+    text-decoration: underline;
+  }
+
+  @media (min-width: 768px) {
+    .legal-hero {
+      padding: var(--space-20) 0 var(--space-16);
+    }
+
+    .legal-hero__title {
+      font-size: var(--text-5xl);
+    }
+
+    .legal-card {
+      padding: var(--space-12);
+    }
+
+    .legal-section__title {
+      font-size: var(--text-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,186 @@
+---
+/**
+ * Cookie Banner Component
+ * Integrates vanilla-cookieconsent for DSGVO-compliant cookie management
+ * Supports multiple languages via i18n
+ * 
+ * Requirements: 5.1, 5.2, 5.3, 5.4, 5.5, 8.3
+ */
+
+import { getLocaleFromUrl } from '../i18n/utils';
+import { defaultLocale } from '../i18n/types';
+
+// Get current locale from URL
+const currentLocale = Astro.url ? getLocaleFromUrl(Astro.url) : defaultLocale;
+---
+
+<!-- Cookie Consent CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orestbida/cookieconsent@3.0.1/dist/cookieconsent.css" />
+
+<!-- Pass locale to client-side script -->
+<script is:inline define:vars={{ currentLocale }}>
+  window.__CASCOIN_LOCALE__ = currentLocale;
+</script>
+
+<!-- Custom Cookie Banner Styles -->
+<style is:global>
+  /* Cascoin Theme for Cookie Consent */
+  :root {
+    --cc-bg: #1A1A1A;
+    --cc-primary-color: #FFFFFF;
+    --cc-secondary-color: #A1A1AA;
+    --cc-btn-primary-bg: #FFD700;
+    --cc-btn-primary-color: #0F0F0F;
+    --cc-btn-primary-hover-bg: #F5A623;
+    --cc-btn-secondary-bg: #252525;
+    --cc-btn-secondary-color: #FFFFFF;
+    --cc-btn-secondary-hover-bg: #333333;
+    --cc-separator-border-color: #333333;
+    --cc-cookie-category-block-bg: #252525;
+    --cc-cookie-category-block-border: #333333;
+    --cc-toggle-on-bg: #10B981;
+    --cc-toggle-off-bg: #6B7280;
+    --cc-toggle-readonly-bg: #FFD700;
+    --cc-overlay-bg: rgba(0, 0, 0, 0.7);
+    --cc-link-color: #FFD700;
+  }
+
+  /* Modal styling */
+  #cc-main {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  .cm {
+    border-radius: 12px !important;
+    border: 1px solid var(--cc-separator-border-color) !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5) !important;
+  }
+
+  .cm__title {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  .cm__btn {
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    transition: all 0.2s ease !important;
+    /* Touch-friendly: minimum 44px height */
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 12px 24px !important;
+  }
+
+  .cm__btn:hover {
+    transform: translateY(-1px) !important;
+  }
+
+  .cm__btn--primary {
+    background: var(--cc-btn-primary-bg) !important;
+    color: var(--cc-btn-primary-color) !important;
+  }
+
+  .cm__btn--primary:hover {
+    background: var(--cc-btn-primary-hover-bg) !important;
+  }
+
+  /* Preferences modal */
+  .pm {
+    border-radius: 12px !important;
+    border: 1px solid var(--cc-separator-border-color) !important;
+  }
+
+  .pm__title {
+    font-family: 'Poppins', sans-serif !important;
+    font-weight: 600 !important;
+  }
+
+  .pm__section {
+    border-radius: 8px !important;
+  }
+
+  /* Preferences modal buttons - touch-friendly */
+  .pm__btn {
+    min-height: 44px !important;
+    min-width: 44px !important;
+    padding: 12px 24px !important;
+  }
+
+  /* Toggle switches - touch-friendly */
+  .section__toggle-wrapper {
+    min-width: 44px !important;
+    min-height: 44px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  /* Links */
+  .cc-link {
+    color: var(--cc-link-color) !important;
+    text-decoration: none !important;
+    transition: opacity 0.2s ease !important;
+  }
+
+  .cc-link:hover {
+    opacity: 0.8 !important;
+    text-decoration: underline !important;
+  }
+
+  /* Toggle switches */
+  .section__toggle {
+    border-radius: 20px !important;
+  }
+
+  /* Footer links */
+  .cm__footer {
+    font-size: 0.75rem !important;
+    opacity: 0.7 !important;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .cm {
+      margin: 1rem !important;
+      max-width: calc(100% - 2rem) !important;
+    }
+  }
+</style>
+
+<!-- Initialize Cookie Consent with i18n support -->
+<script>
+  import * as CookieConsent from 'vanilla-cookieconsent';
+  import { createCookieConsentConfig } from '../scripts/cookieconsent-config';
+  import type { Locale } from '../i18n/types';
+
+  // Get locale from window (set by inline script above)
+  declare global {
+    interface Window {
+      __CASCOIN_LOCALE__?: string;
+    }
+  }
+
+  function initCookieConsent() {
+    // Get the current locale from the window object or default to 'en'
+    const locale = (window.__CASCOIN_LOCALE__ || 'en') as Locale;
+    
+    // Create config with the current locale
+    const config = createCookieConsentConfig(locale);
+    
+    // Initialize cookie consent
+    CookieConsent.run(config);
+  }
+
+  // Initialize on DOM ready
+  document.addEventListener('DOMContentLoaded', () => {
+    initCookieConsent();
+  });
+
+  // Also handle Astro view transitions
+  document.addEventListener('astro:page-load', () => {
+    // Re-initialize if needed after page transitions
+    if (!document.querySelector('#cc-main')) {
+      initCookieConsent();
+    }
+  });
+</script>

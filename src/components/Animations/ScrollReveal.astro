@@ -1,0 +1,176 @@
+---
+/**
+ * ScrollReveal Component
+ * Provides scroll-triggered fade-in animations for sections
+ * Requirements: 11.1
+ * 
+ * Features:
+ * - Intersection Observer based scroll detection
+ * - Multiple animation directions (up, down, left, right, fade)
+ * - Configurable delay and threshold
+ * - prefers-reduced-motion support
+ */
+
+interface Props {
+  /** Animation direction */
+  animation?: 'fade-up' | 'fade-down' | 'fade-left' | 'fade-right' | 'fade' | 'scale';
+  /** Delay in milliseconds */
+  delay?: number;
+  /** Duration in milliseconds */
+  duration?: number;
+  /** Intersection threshold (0-1) */
+  threshold?: number;
+  /** Additional CSS class */
+  class?: string;
+  /** HTML tag to render */
+  as?: 'div' | 'section' | 'article' | 'aside' | 'header' | 'footer' | 'main' | 'span';
+  /** Whether to only animate once */
+  once?: boolean;
+}
+
+const {
+  animation = 'fade-up',
+  delay = 0,
+  duration = 600,
+  threshold = 0.1,
+  class: className = '',
+  as: Tag = 'div',
+  once = true
+} = Astro.props;
+---
+
+<Tag 
+  class:list={['scroll-reveal', `scroll-reveal--${animation}`, className]}
+  data-scroll-reveal
+  data-animation={animation}
+  data-delay={delay}
+  data-duration={duration}
+  data-threshold={threshold}
+  data-once={once}
+  style={`--scroll-delay: ${delay}ms; --scroll-duration: ${duration}ms;`}
+>
+  <slot />
+</Tag>
+
+<script>
+  // Initialize scroll reveal functionality
+  function initScrollReveal() {
+    const elements = document.querySelectorAll('[data-scroll-reveal]');
+    
+    // Check for reduced motion preference
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    
+    if (prefersReducedMotion) {
+      // If reduced motion is preferred, show all elements immediately
+      elements.forEach(el => {
+        el.classList.add('scroll-reveal--visible');
+      });
+      return;
+    }
+    
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const element = entry.target as HTMLElement;
+          const delay = parseInt(element.dataset.delay || '0', 10);
+          const duration = parseInt(element.dataset.duration || '600', 10);
+          
+          setTimeout(() => {
+            element.classList.add('scroll-reveal--visible');
+            
+            // Clean up will-change after animation completes for better performance
+            setTimeout(() => {
+              element.classList.add('scroll-reveal--cleanup');
+            }, duration + 100);
+          }, delay);
+          
+          // If once is true, unobserve after animation
+          if (element.dataset.once === 'true') {
+            observer.unobserve(element);
+          }
+        } else {
+          const element = entry.target as HTMLElement;
+          // Only remove visible class if once is false
+          if (element.dataset.once !== 'true') {
+            element.classList.remove('scroll-reveal--visible');
+            element.classList.remove('scroll-reveal--cleanup');
+          }
+        }
+      });
+    }, {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    });
+    
+    elements.forEach(el => {
+      observer.observe(el);
+    });
+  }
+  
+  // Run on initial load
+  document.addEventListener('DOMContentLoaded', initScrollReveal);
+  
+  // Re-run on Astro page transitions
+  document.addEventListener('astro:page-load', initScrollReveal);
+</script>
+
+<style is:global>
+  /* Base scroll reveal styles with GPU acceleration */
+  .scroll-reveal {
+    opacity: 0;
+    transition-property: opacity, transform;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: var(--scroll-duration, 600ms);
+    transition-delay: var(--scroll-delay, 0ms);
+    /* GPU acceleration */
+    will-change: opacity, transform;
+    transform: translateZ(0);
+    backface-visibility: hidden;
+  }
+
+  /* Animation variants - initial states */
+  .scroll-reveal--fade-up {
+    transform: translate3d(0, 30px, 0);
+  }
+
+  .scroll-reveal--fade-down {
+    transform: translate3d(0, -30px, 0);
+  }
+
+  .scroll-reveal--fade-left {
+    transform: translate3d(-30px, 0, 0);
+  }
+
+  .scroll-reveal--fade-right {
+    transform: translate3d(30px, 0, 0);
+  }
+
+  .scroll-reveal--fade {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .scroll-reveal--scale {
+    transform: scale3d(0.95, 0.95, 1);
+  }
+
+  /* Visible state - all animations with GPU-accelerated transforms */
+  .scroll-reveal--visible {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale3d(1, 1, 1);
+  }
+
+  /* Clean up will-change after animation completes */
+  .scroll-reveal--visible.scroll-reveal--cleanup {
+    will-change: auto;
+  }
+
+  /* Reduced motion - disable animations */
+  @media (prefers-reduced-motion: reduce) {
+    .scroll-reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+      will-change: auto;
+    }
+  }
+</style>

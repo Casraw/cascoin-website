@@ -1,0 +1,198 @@
+---
+import '../styles/global.css';
+import Navigation from '../components/Layout/Navigation.astro';
+import Footer from '../components/Layout/Footer.astro';
+import CookieBanner from '../components/CookieBanner.astro';
+import Breadcrumbs from '../components/GEO/Breadcrumbs.astro';
+import { 
+  getLocaleFromUrl, 
+  getPathWithoutLocale, 
+  getAlternateUrls,
+  getLocalizedPath
+} from '../i18n/utils';
+import { localeConfig, type Locale, defaultLocale } from '../i18n/types';
+
+interface Props {
+  title: string;
+  description: string;
+  ogImage?: string;
+  canonicalUrl?: string;
+  /** Whether to show breadcrumbs navigation (default: true) */
+  showBreadcrumbs?: boolean;
+}
+
+const { 
+  title, 
+  description, 
+  ogImage = '/logo.png',
+  canonicalUrl,
+  showBreadcrumbs = true
+} = Astro.props;
+
+const siteUrl = 'https://cascoin.net';
+
+// Get current locale from URL
+const currentLocale = getLocaleFromUrl(Astro.url);
+const localeInfo = localeConfig[currentLocale];
+
+// Get the path without locale for generating alternate URLs
+const pathWithoutLocale = getPathWithoutLocale(Astro.url);
+
+// Generate canonical URL for current locale
+const localizedPath = getLocalizedPath(pathWithoutLocale, currentLocale);
+const fullCanonicalUrl = canonicalUrl ? `${siteUrl}${canonicalUrl}` : `${siteUrl}${localizedPath}`;
+
+// Generate alternate URLs for all locales (for hreflang tags)
+const alternateUrls = getAlternateUrls(pathWithoutLocale, siteUrl);
+
+// Get locale code for og:locale (e.g., 'de_DE', 'en_US')
+const ogLocaleMap: Record<Locale, string> = {
+  en: 'en_US',
+  de: 'de_DE',
+  es: 'es_ES',
+  fr: 'fr_FR',
+  zh: 'zh_CN',
+  ja: 'ja_JP',
+  ko: 'ko_KR',
+  pt: 'pt_BR'
+};
+const ogLocale = ogLocaleMap[currentLocale];
+---
+
+<!DOCTYPE html>
+<html lang={currentLocale} dir={localeInfo.dir}>
+  <head>
+    <!-- Basic Meta Tags -->
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    
+    <!-- SEO Meta Tags -->
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content="Cascoin Project" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href={fullCanonicalUrl} />
+    
+    <!-- hreflang Tags for all supported languages -->
+    {alternateUrls.map(({ locale, url }) => (
+      <link rel="alternate" hreflang={locale} href={url} />
+    ))}
+    <!-- x-default hreflang for language selection page -->
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}${getLocalizedPath(pathWithoutLocale, defaultLocale)}`} />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={fullCanonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    <meta property="og:locale" content={ogLocale} />
+    {alternateUrls.filter(({ locale }) => locale !== currentLocale).map(({ locale }) => (
+      <meta property="og:locale:alternate" content={ogLocaleMap[locale]} />
+    ))}
+    <meta property="og:site_name" content="Cascoin" />
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={fullCanonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage.startsWith('http') ? ogImage : `${siteUrl}${ogImage}`} />
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0F0F0F" />
+    <meta name="msapplication-TileColor" content="#FFD700" />
+    
+    <!-- Structured Data (JSON-LD) - Organization -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "Cascoin",
+      "alternateName": "CAS",
+      "url": siteUrl,
+      "logo": `${siteUrl}/logo.png`,
+      "description": description,
+      "foundingDate": "2018",
+      "sameAs": [
+        "https://codeberg.org/Cascoin",
+        "https://github.com/Casraw/Cascoin",
+        "https://discord.gg/J2NxATBS8z"
+      ],
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "contactType": "technical support",
+        "url": "https://codeberg.org/Cascoin"
+      }
+    })} />
+    
+    <!-- Structured Data (JSON-LD) - WebSite -->
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Cascoin",
+      "url": siteUrl,
+      "description": description,
+      "publisher": {
+        "@type": "Organization",
+        "name": "Cascoin Project"
+      },
+      "inLanguage": currentLocale
+    })} />
+  </head>
+  <body>
+    <Navigation />
+    <div class="page-content">
+      {showBreadcrumbs && (
+        <div class="container breadcrumbs-container">
+          <Breadcrumbs locale={currentLocale} />
+        </div>
+      )}
+      <slot />
+    </div>
+    <Footer />
+    <CookieBanner />
+    
+    <!-- Global Scroll Animation Script -->
+    <script>
+      // Initialize scroll animations for elements with scroll-animate class
+      function initScrollAnimations() {
+        const animatedElements = document.querySelectorAll('.scroll-animate, .scroll-animate-stagger');
+        
+        // Check for reduced motion preference
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        
+        if (prefersReducedMotion) {
+          // Show all elements immediately if reduced motion is preferred
+          animatedElements.forEach(el => {
+            el.classList.add('is-visible');
+          });
+          return;
+        }
+        
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+            }
+          });
+        }, {
+          threshold: 0.1,
+          rootMargin: '0px 0px -50px 0px'
+        });
+        
+        animatedElements.forEach(el => {
+          observer.observe(el);
+        });
+      }
+      
+      // Run on initial load and Astro page transitions
+      document.addEventListener('DOMContentLoaded', initScrollAnimations);
+      document.addEventListener('astro:page-load', initScrollAnimations);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,112 @@
+# =============================================================================
+# Cascoin Website - Docker Compose Configuration
+# =============================================================================
+# Usage:
+#   Start:            docker-compose up -d
+#   View logs:        docker-compose logs -f
+#   Stop:             docker-compose down
+#   Pull latest:      docker-compose pull
+#   Build locally:    docker-compose up -d --build (uses Dockerfile)
+# =============================================================================
+
+services:
+  cascoin-website:
+    image: registry.alexanderbergmann.net/cascoin-website:latest
+    # Build locally: docker compose build cascoin-website
+    # Push to registry: docker compose push cascoin-website
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        PUBLIC_GHOST_URL: ${PUBLIC_GHOST_URL:-https://cms.cascoin.net}
+        PUBLIC_GHOST_CONTENT_API_KEY: ${PUBLIC_GHOST_CONTENT_API_KEY:-}
+    container_name: cascoin-website
+    ports:
+      - "8080:80"
+    restart: unless-stopped
+    
+    # Health check configuration (Requirement 9a.3)
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 1024M
+        reservations:
+          cpus: '0.2'
+          memory: 256M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Labels for identification
+    labels:
+      - "app=cascoin-website"
+      - "maintainer=cascoin"
+
+  # ===========================================================================
+  # Ghost CMS - Headless Blog Backend
+  # ===========================================================================
+  # Used as headless CMS for blog articles via Outrank integration.
+  # Articles are published from Outrank → Ghost → displayed on Astro frontend.
+  # 
+  # Admin Panel: http://localhost:2368/ghost/
+  # Content API: http://ghost:2368/ghost/api/content/
+  # ===========================================================================
+  ghost:
+    image: ghost:5-alpine
+    container_name: cascoin-ghost
+    ports:
+      - "2368:2368"
+    restart: unless-stopped
+    environment:
+      # Ghost configuration
+      url: ${GHOST_URL:-http://localhost:2368}
+      database__client: sqlite3
+      database__connection__filename: /var/lib/ghost/content/data/ghost.db
+      # Disable Ghost's built-in mail (not needed for headless use)
+      mail__transport: Direct
+      # Privacy settings
+      privacy__useUpdateCheck: "false"
+      privacy__useGravatar: "false"
+      privacy__useRpcPing: "false"
+      privacy__useStructuredData: "false"
+    volumes:
+      - ghost_data:/var/lib/ghost/content
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider http://localhost:2368/ghost/api/v4/admin/site/ || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: '1.0'
+          memory: 512M
+        reservations:
+          cpus: '0.2'
+          memory: 128M
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    labels:
+      - "app=cascoin-ghost"
+      - "maintainer=cascoin"
+
+volumes:
+  ghost_data:
+    driver: local

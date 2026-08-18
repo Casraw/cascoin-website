@@ -1,0 +1,238 @@
+---
+/**
+ * Breadcrumbs Component
+ * 
+ * Breadcrumb navigation with Schema.org Microdata for SEO and accessibility.
+ * Supports automatic generation based on URL or manual breadcrumb items.
+ * 
+ * @requirements 4.1, 4.2, 4.3, 4.4
+ */
+
+import type { Locale } from '../../i18n/types';
+import { defaultLocale } from '../../i18n/types';
+import { 
+  useTranslations, 
+  getLocaleFromUrl, 
+  getLocalizedPath,
+  removeLocaleFromPath 
+} from '../../i18n/utils';
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  /** Manual breadcrumb items (optional) */
+  items?: BreadcrumbItem[];
+  /** Auto-generate breadcrumbs from current URL (default: true) */
+  autoGenerate?: boolean;
+  /** Current locale for translations */
+  locale?: Locale;
+}
+
+const { 
+  items, 
+  autoGenerate = true,
+  locale: propLocale 
+} = Astro.props;
+
+// Get locale from URL if not provided
+const locale = propLocale || getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+// Site base URL
+const siteUrl = 'https://cascoin.net';
+
+/**
+ * Page name mapping for automatic breadcrumb generation
+ * Maps URL segments to translation keys
+ */
+const pageNameMap: Record<string, string> = {
+  'mining': 'nav.mining',
+  'labyrinth': 'nav.labyrinth',
+  'roadmap': 'nav.roadmap',
+  'impressum': 'nav.impressum',
+  'datenschutz': 'nav.datenschutz'
+};
+
+/**
+ * Generate breadcrumbs automatically from the current URL
+ * @requirements 4.1, 4.2, 4.3
+ */
+function generateBreadcrumbsFromUrl(): BreadcrumbItem[] {
+  const breadcrumbs: BreadcrumbItem[] = [];
+  
+  // Always start with Home
+  const homeUrl = locale === defaultLocale ? '/' : `/${locale}`;
+  breadcrumbs.push({
+    name: t('nav.home'),
+    url: `${siteUrl}${homeUrl}`
+  });
+  
+  // Get path without locale prefix
+  const pathWithoutLocale = removeLocaleFromPath(Astro.url.pathname);
+  
+  // If we're on the home page, just return Home
+  if (pathWithoutLocale === '/' || pathWithoutLocale === '') {
+    return breadcrumbs;
+  }
+  
+  // Split path into segments
+  const segments = pathWithoutLocale.split('/').filter(Boolean);
+  
+  // Build breadcrumb for each segment
+  let currentPath = '';
+  for (const segment of segments) {
+    currentPath += `/${segment}`;
+    
+    // Get localized name for the segment
+    const translationKey = pageNameMap[segment];
+    const name = translationKey ? t(translationKey) : segment.charAt(0).toUpperCase() + segment.slice(1);
+    
+    // Get localized URL
+    const localizedPath = getLocalizedPath(currentPath, locale);
+    
+    breadcrumbs.push({
+      name,
+      url: `${siteUrl}${localizedPath}`
+    });
+  }
+  
+  return breadcrumbs;
+}
+
+// Determine which breadcrumbs to use
+const breadcrumbs: BreadcrumbItem[] = items && items.length > 0 
+  ? items 
+  : (autoGenerate ? generateBreadcrumbsFromUrl() : []);
+
+// Don't render if no breadcrumbs or only home
+const shouldRender = breadcrumbs.length > 1;
+---
+
+{shouldRender && (
+  <nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+      {breadcrumbs.map((item, index) => {
+        const isLast = index === breadcrumbs.length - 1;
+        
+        return (
+          <li 
+            class="breadcrumbs__item"
+            itemprop="itemListElement" 
+            itemscope 
+            itemtype="https://schema.org/ListItem"
+          >
+            {isLast ? (
+              // Current page - no link, just text
+              <span class="breadcrumbs__current" itemprop="name" aria-current="page">
+                {item.name}
+              </span>
+            ) : (
+              // Link to parent page
+              <a 
+                class="breadcrumbs__link" 
+                href={item.url}
+                itemprop="item"
+              >
+                <span itemprop="name">{item.name}</span>
+              </a>
+            )}
+            <meta itemprop="position" content={String(index + 1)} />
+            
+            {!isLast && (
+              <span class="breadcrumbs__separator" aria-hidden="true">
+                <svg 
+                  width="16" 
+                  height="16" 
+                  viewBox="0 0 16 16" 
+                  fill="none" 
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                >
+                  <path 
+                    d="M6 4L10 8L6 12" 
+                    stroke="currentColor" 
+                    stroke-width="1.5" 
+                    stroke-linecap="round" 
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            )}
+          </li>
+        );
+      })}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .breadcrumbs {
+    padding: var(--space-4) 0;
+    font-size: var(--text-sm);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-1);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .breadcrumbs__item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  .breadcrumbs__link {
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+  }
+
+  .breadcrumbs__link:hover {
+    color: var(--coin-gold);
+    text-decoration: underline;
+  }
+
+  .breadcrumbs__link:focus-visible {
+    outline: 2px solid var(--coin-gold);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+
+  .breadcrumbs__current {
+    color: var(--text-primary);
+    font-weight: var(--font-medium);
+  }
+
+  .breadcrumbs__separator {
+    display: flex;
+    align-items: center;
+    color: var(--text-muted);
+    margin: 0 var(--space-1);
+  }
+
+  .breadcrumbs__separator svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 480px) {
+    .breadcrumbs {
+      font-size: var(--text-xs);
+    }
+
+    .breadcrumbs__separator svg {
+      width: 12px;
+      height: 12px;
+    }
+  }
+</style>

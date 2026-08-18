@@ -1,0 +1,290 @@
+---
+/**
+ * StructuredData Component
+ * 
+ * Generates JSON-LD structured data for various Schema.org types.
+ * Supports Organization, WebSite, FAQPage, HowTo, BreadcrumbList, Article, and TechArticle schemas.
+ * 
+ * @requirements 1.1, 1.2, 1.3, 2.2, 3.1, 3.2, 3.3, 3.4, 4.1, 4.2, 4.3, 4.4, 10.1, 10.2, 10.3, 10.4
+ */
+
+import type { Locale } from '../../i18n/types';
+
+// Schema type definitions
+export interface FAQItem {
+  question: string;
+  answer: string;
+}
+
+export interface HowToStep {
+  name: string;
+  text: string;
+}
+
+export interface HowToData {
+  name: string;
+  description: string;
+  estimatedTime?: string;
+  steps: HowToStep[];
+}
+
+export interface BreadcrumbItem {
+  name: string;
+  url: string;
+}
+
+export interface ArticleData {
+  headline: string;
+  description: string;
+  datePublished?: string;
+  dateModified?: string;
+  author?: string;
+}
+
+export type SchemaType = 'organization' | 'website' | 'faq' | 'howto' | 'breadcrumb' | 'article' | 'techArticle';
+
+interface Props {
+  type: SchemaType;
+  data?: {
+    faqs?: FAQItem[];
+    howTo?: HowToData;
+    breadcrumbs?: BreadcrumbItem[];
+    article?: ArticleData;
+    description?: string;
+  };
+  locale: Locale;
+}
+
+const { type, data, locale } = Astro.props;
+
+const siteUrl = 'https://cascoin.net';
+const logoUrl = `${siteUrl}/logo.png`;
+
+/**
+ * Generate Organization Schema
+ * @requirements 1.1
+ */
+function generateOrganizationSchema(description?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Cascoin",
+    "alternateName": "CAS",
+    "url": siteUrl,
+    "logo": logoUrl,
+    "description": description || "Cascoin is an open-source cryptocurrency with a unique cat-cheese-mice-labyrinth theme and ecological Labyrinth Mining.",
+    "foundingDate": "2018",
+    "sameAs": [
+      "https://codeberg.org/Cascoin",
+      "https://github.com/Casraw/Cascoin",
+      "https://discord.gg/J2NxATBS8z"
+    ],
+    "contactPoint": {
+      "@type": "ContactPoint",
+      "contactType": "technical support",
+      "url": "https://codeberg.org/Cascoin"
+    }
+  };
+}
+
+/**
+ * Generate WebSite Schema
+ * @requirements 1.2, 1.4
+ */
+function generateWebSiteSchema(currentLocale: Locale, description?: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "Cascoin",
+    "url": siteUrl,
+    "description": description || "Cascoin is an open-source cryptocurrency with ecological Labyrinth Mining.",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cascoin Project"
+    },
+    "inLanguage": currentLocale
+  };
+}
+
+/**
+ * Generate FAQPage Schema
+ * @requirements 2.2
+ */
+function generateFAQPageSchema(faqs: FAQItem[]) {
+  if (!faqs || faqs.length === 0) return null;
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+}
+
+/**
+ * Generate HowTo Schema
+ * @requirements 3.1, 3.2, 3.3, 3.4
+ */
+function generateHowToSchema(howTo: HowToData) {
+  if (!howTo || !howTo.steps || howTo.steps.length === 0) return null;
+  
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": howTo.name,
+    "description": howTo.description,
+    "step": howTo.steps.map((step, index) => ({
+      "@type": "HowToStep",
+      "position": index + 1,
+      "name": step.name,
+      "text": step.text
+    }))
+  };
+  
+  if (howTo.estimatedTime) {
+    schema["totalTime"] = howTo.estimatedTime;
+  }
+  
+  return schema;
+}
+
+/**
+ * Generate BreadcrumbList Schema
+ * @requirements 4.1, 4.2, 4.3, 4.4
+ */
+function generateBreadcrumbListSchema(breadcrumbs: BreadcrumbItem[]) {
+  if (!breadcrumbs || breadcrumbs.length === 0) return null;
+  
+  return {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": breadcrumbs.map((item, index) => {
+      const listItem: Record<string, unknown> = {
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": item.name
+      };
+      
+      // Only add item URL if not the last breadcrumb (current page)
+      if (index < breadcrumbs.length - 1) {
+        listItem["item"] = item.url;
+      }
+      
+      return listItem;
+    })
+  };
+}
+
+/**
+ * Generate Article Schema
+ * @requirements 10.3
+ */
+function generateArticleSchema(article: ArticleData, currentLocale: Locale) {
+  if (!article) return null;
+  
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": article.headline,
+    "description": article.description,
+    "author": {
+      "@type": "Organization",
+      "name": article.author || "Cascoin Project"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cascoin Project",
+      "logo": {
+        "@type": "ImageObject",
+        "url": logoUrl
+      }
+    },
+    "inLanguage": currentLocale
+  };
+  
+  if (article.datePublished) {
+    schema["datePublished"] = article.datePublished;
+  }
+  
+  if (article.dateModified) {
+    schema["dateModified"] = article.dateModified;
+  }
+  
+  return schema;
+}
+
+/**
+ * Generate TechArticle Schema
+ * @requirements 10.1, 10.2, 10.4
+ */
+function generateTechArticleSchema(article: ArticleData, currentLocale: Locale) {
+  if (!article) return null;
+  
+  const schema: Record<string, unknown> = {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": article.headline,
+    "description": article.description,
+    "author": {
+      "@type": "Organization",
+      "name": article.author || "Cascoin Project"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Cascoin Project",
+      "logo": {
+        "@type": "ImageObject",
+        "url": logoUrl
+      }
+    },
+    "inLanguage": currentLocale
+  };
+  
+  if (article.datePublished) {
+    schema["datePublished"] = article.datePublished;
+  }
+  
+  if (article.dateModified) {
+    schema["dateModified"] = article.dateModified;
+  }
+  
+  return schema;
+}
+
+// Generate the appropriate schema based on type
+let schema: Record<string, unknown> | null = null;
+
+switch (type) {
+  case 'organization':
+    schema = generateOrganizationSchema(data?.description);
+    break;
+  case 'website':
+    schema = generateWebSiteSchema(locale, data?.description);
+    break;
+  case 'faq':
+    schema = data?.faqs ? generateFAQPageSchema(data.faqs) : null;
+    break;
+  case 'howto':
+    schema = data?.howTo ? generateHowToSchema(data.howTo) : null;
+    break;
+  case 'breadcrumb':
+    schema = data?.breadcrumbs ? generateBreadcrumbListSchema(data.breadcrumbs) : null;
+    break;
+  case 'article':
+    schema = data?.article ? generateArticleSchema(data.article, locale) : null;
+    break;
+  case 'techArticle':
+    schema = data?.article ? generateTechArticleSchema(data.article, locale) : null;
+    break;
+}
+---
+
+{schema && (
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(schema)} />
+)}

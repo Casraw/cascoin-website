@@ -1,0 +1,464 @@
+---
+/**
+ * RoadmapTimeline Component
+ * Vertical timeline displaying all roadmap milestones
+ * Requirements: 4.1, 4.2, 4.3, 4.4, 4.5, 4.6, 4.7, 4.8, 12.2
+ */
+import MilestoneCard from './MilestoneCard.astro';
+import { useTranslations, getLocaleFromUrl } from '../../i18n/utils';
+
+// Get locale from URL
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+interface Milestone {
+  id: string;
+  title: string;
+  version?: string;
+  description: string;
+  status: 'completed' | 'in-progress' | 'testnet' | 'planned';
+  date?: string;
+  features: string[];
+  isBeta?: boolean;
+}
+
+// Roadmap data - titles and descriptions are translated via keys
+const roadmapData: Milestone[] = [
+  // Completed
+  {
+    id: 'mice-update',
+    title: t('roadmapData.miceUpdate.title'),
+    version: 'v3.0.0',
+    description: t('roadmapData.miceUpdate.description'),
+    status: 'completed',
+    features: [
+      t('roadmapData.miceUpdate.features.qt6'),
+      t('roadmapData.miceUpdate.features.terminology'),
+      t('roadmapData.miceUpdate.features.buildSystem')
+    ]
+  },
+  {
+    id: 'mice-nft',
+    title: t('roadmapData.miceNft.title'),
+    version: 'v3.1.x',
+    description: t('roadmapData.miceNft.description'),
+    status: 'completed',
+    features: [
+      t('roadmapData.miceNft.features.tokenization'),
+      t('roadmapData.miceNft.features.transactions')
+    ],
+    isBeta: true
+  },
+  {
+    id: 'bct-database',
+    title: t('roadmapData.bctDatabase.title'),
+    version: 'v3.2.x',
+    description: t('roadmapData.bctDatabase.description'),
+    status: 'completed',
+    features: [
+      t('roadmapData.bctDatabase.features.sqlite'),
+      t('roadmapData.bctDatabase.features.startup'),
+      t('roadmapData.bctDatabase.features.reorg')
+    ]
+  },
+  // Testnet
+  {
+    id: 'cvm',
+    title: t('roadmapData.cvm.title'),
+    description: t('roadmapData.cvm.description'),
+    status: 'testnet',
+    features: [
+      t('roadmapData.cvm.features.opcodes'),
+      t('roadmapData.cvm.features.gas'),
+      t('roadmapData.cvm.features.leveldb')
+    ]
+  },
+  {
+    id: 'wot',
+    title: t('roadmapData.wot.title'),
+    description: t('roadmapData.wot.description'),
+    status: 'testnet',
+    features: [
+      t('roadmapData.wot.features.trustGraph'),
+      t('roadmapData.wot.features.reputation'),
+      t('roadmapData.wot.features.dao')
+    ]
+  },
+  // Testnet
+  {
+    id: 'l2',
+    title: t('roadmapData.l2.title'),
+    description: t('roadmapData.l2.description'),
+    status: 'testnet',
+    features: [
+      t('roadmapData.l2.features.stateChannels'),
+      t('roadmapData.l2.features.transactions')
+    ]
+  },
+  {
+    id: 'quantum',
+    title: t('roadmapData.quantum.title'),
+    description: t('roadmapData.quantum.description'),
+    status: 'testnet',
+    features: [
+      t('roadmapData.quantum.features.postQuantum'),
+      t('roadmapData.quantum.features.hybridSignatures'),
+      t('roadmapData.quantum.features.migration')
+    ]
+  },
+  // Planned
+  {
+    id: 'ecosystem',
+    title: t('roadmapData.ecosystem.title'),
+    description: t('roadmapData.ecosystem.description'),
+    status: 'planned',
+    features: [
+      t('roadmapData.ecosystem.features.jsSdk'),
+      t('roadmapData.ecosystem.features.pythonSdk'),
+      t('roadmapData.ecosystem.features.dapps')
+    ]
+  }
+];
+
+// Group milestones by status
+const completedMilestones = roadmapData.filter(m => m.status === 'completed');
+const inProgressMilestones = roadmapData.filter(m => m.status === 'in-progress');
+const testnetMilestones = roadmapData.filter(m => m.status === 'testnet');
+const plannedMilestones = roadmapData.filter(m => m.status === 'planned');
+---
+
+<div class="roadmap-timeline">
+  {/* Completed Section */}
+  <section class="roadmap-timeline__section">
+    <div class="roadmap-timeline__section-header">
+      <div class="roadmap-timeline__section-icon roadmap-timeline__section-icon--completed">
+        ✅
+      </div>
+      <h2 class="roadmap-timeline__section-title">{t('roadmap.completed')}</h2>
+      <span class="roadmap-timeline__section-count">{completedMilestones.length}</span>
+    </div>
+    <div class="roadmap-timeline__line roadmap-timeline__line--completed"></div>
+    <div class="roadmap-timeline__cards">
+      {completedMilestones.map((milestone, index) => (
+        <div 
+          class="roadmap-timeline__card-wrapper" 
+          style={`animation-delay: ${index * 100}ms`}
+        >
+          <div class="roadmap-timeline__connector">
+            <div class="roadmap-timeline__dot roadmap-timeline__dot--completed">
+              <span class="roadmap-timeline__dot-icon">🧀</span>
+            </div>
+          </div>
+          <MilestoneCard {...milestone} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* In Progress Section */}
+  {inProgressMilestones.length > 0 && (
+  <section class="roadmap-timeline__section">
+    <div class="roadmap-timeline__section-header">
+      <div class="roadmap-timeline__section-icon roadmap-timeline__section-icon--in-progress">
+        🔄
+      </div>
+      <h2 class="roadmap-timeline__section-title">{t('roadmap.inProgress')}</h2>
+      <span class="roadmap-timeline__section-count">{inProgressMilestones.length}</span>
+    </div>
+    <div class="roadmap-timeline__line roadmap-timeline__line--in-progress"></div>
+    <div class="roadmap-timeline__cards">
+      {inProgressMilestones.map((milestone, index) => (
+        <div 
+          class="roadmap-timeline__card-wrapper" 
+          style={`animation-delay: ${(completedMilestones.length + index) * 100}ms`}
+        >
+          <div class="roadmap-timeline__connector">
+            <div class="roadmap-timeline__dot roadmap-timeline__dot--in-progress">
+              <span class="roadmap-timeline__dot-icon">🐭</span>
+            </div>
+          </div>
+          <MilestoneCard {...milestone} />
+        </div>
+      ))}
+    </div>
+  </section>
+  )}
+
+  {/* Testnet Section */}
+  <section class="roadmap-timeline__section">
+    <div class="roadmap-timeline__section-header">
+      <div class="roadmap-timeline__section-icon roadmap-timeline__section-icon--testnet">
+        🧪
+      </div>
+      <h2 class="roadmap-timeline__section-title">{t('roadmap.testnet')}</h2>
+      <span class="roadmap-timeline__section-count">{testnetMilestones.length}</span>
+    </div>
+    <div class="roadmap-timeline__line roadmap-timeline__line--testnet"></div>
+    <div class="roadmap-timeline__cards">
+      {testnetMilestones.map((milestone, index) => (
+        <div 
+          class="roadmap-timeline__card-wrapper" 
+          style={`animation-delay: ${(completedMilestones.length + inProgressMilestones.length + index) * 100}ms`}
+        >
+          <div class="roadmap-timeline__connector">
+            <div class="roadmap-timeline__dot roadmap-timeline__dot--testnet">
+              <span class="roadmap-timeline__dot-icon">🧪</span>
+            </div>
+          </div>
+          <MilestoneCard {...milestone} />
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Planned Section */}
+  <section class="roadmap-timeline__section">
+    <div class="roadmap-timeline__section-header">
+      <div class="roadmap-timeline__section-icon roadmap-timeline__section-icon--planned">
+        📋
+      </div>
+      <h2 class="roadmap-timeline__section-title">{t('roadmap.planned')}</h2>
+      <span class="roadmap-timeline__section-count">{plannedMilestones.length}</span>
+    </div>
+    <div class="roadmap-timeline__line roadmap-timeline__line--planned"></div>
+    <div class="roadmap-timeline__cards">
+      {plannedMilestones.map((milestone, index) => (
+        <div 
+          class="roadmap-timeline__card-wrapper" 
+          style={`animation-delay: ${(completedMilestones.length + inProgressMilestones.length + testnetMilestones.length + index) * 100}ms`}
+        >
+          <div class="roadmap-timeline__connector">
+            <div class="roadmap-timeline__dot roadmap-timeline__dot--planned">
+              <span class="roadmap-timeline__dot-icon">🎯</span>
+            </div>
+          </div>
+          <MilestoneCard {...milestone} />
+        </div>
+      ))}
+    </div>
+  </section>
+</div>
+
+<style>
+  .roadmap-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-12);
+  }
+
+  /* Section */
+  .roadmap-timeline__section {
+    position: relative;
+  }
+
+  .roadmap-timeline__section-header {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .roadmap-timeline__section-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    font-size: var(--text-2xl);
+    border-radius: var(--radius-lg);
+  }
+
+  .roadmap-timeline__section-icon--completed {
+    background: rgba(16, 185, 129, 0.15);
+  }
+
+  .roadmap-timeline__section-icon--in-progress {
+    background: rgba(245, 158, 11, 0.15);
+  }
+
+  .roadmap-timeline__section-icon--planned {
+    background: rgba(113, 113, 122, 0.15);
+  }
+
+  .roadmap-timeline__section-icon--testnet {
+    background: rgba(139, 92, 246, 0.15);
+  }
+
+  .roadmap-timeline__section-title {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--text-primary);
+    margin: 0;
+  }
+
+  .roadmap-timeline__section-count {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 var(--space-2);
+    font-size: var(--text-sm);
+    font-weight: var(--font-semibold);
+    color: var(--text-secondary);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+  }
+
+  /* Timeline Line */
+  .roadmap-timeline__line {
+    position: absolute;
+    left: 23px;
+    top: 72px;
+    bottom: 0;
+    width: 2px;
+    background: var(--border-color);
+  }
+
+  .roadmap-timeline__line--completed {
+    background: linear-gradient(180deg, var(--eco-green) 0%, var(--eco-green) 100%);
+  }
+
+  .roadmap-timeline__line--in-progress {
+    background: linear-gradient(180deg, var(--warning-amber) 0%, var(--warning-amber) 100%);
+  }
+
+  .roadmap-timeline__line--testnet {
+    background: linear-gradient(180deg, var(--labyrinth-purple, #8b5cf6) 0%, var(--labyrinth-purple, #8b5cf6) 100%);
+  }
+
+  .roadmap-timeline__line--planned {
+    background: linear-gradient(180deg, var(--border-color) 0%, transparent 100%);
+  }
+
+  /* Cards Container */
+  .roadmap-timeline__cards {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-6);
+    padding-left: var(--space-16);
+  }
+
+  /* Card Wrapper */
+  .roadmap-timeline__card-wrapper {
+    position: relative;
+    opacity: 0;
+    animation: fadeInUp 0.6s ease forwards;
+  }
+
+  /* Connector */
+  .roadmap-timeline__connector {
+    position: absolute;
+    left: calc(-1 * var(--space-16) + 12px);
+    top: var(--space-6);
+    display: flex;
+    align-items: center;
+  }
+
+  .roadmap-timeline__dot {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-full);
+    background: var(--bg-card);
+    border: 2px solid var(--border-color);
+    z-index: 1;
+  }
+
+  .roadmap-timeline__dot--completed {
+    border-color: var(--eco-green);
+    background: rgba(16, 185, 129, 0.2);
+  }
+
+  .roadmap-timeline__dot--in-progress {
+    border-color: var(--warning-amber);
+    background: rgba(245, 158, 11, 0.2);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  .roadmap-timeline__dot--testnet {
+    border-color: var(--labyrinth-purple, #8b5cf6);
+    background: rgba(139, 92, 246, 0.2);
+    animation: pulseTestnet 2s ease-in-out infinite;
+  }
+
+  .roadmap-timeline__dot--planned {
+    border-color: var(--border-color);
+    background: var(--bg-secondary);
+  }
+
+  .roadmap-timeline__dot-icon {
+    font-size: var(--text-xs);
+  }
+
+  /* Animations */
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(245, 158, 11, 0);
+    }
+  }
+
+  @keyframes pulseTestnet {
+    0%, 100% {
+      box-shadow: 0 0 0 0 rgba(139, 92, 246, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 0 8px rgba(139, 92, 246, 0);
+    }
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .roadmap-timeline__line {
+      left: 11px;
+    }
+
+    .roadmap-timeline__cards {
+      padding-left: var(--space-10);
+    }
+
+    .roadmap-timeline__connector {
+      left: calc(-1 * var(--space-10) + 0px);
+    }
+
+    .roadmap-timeline__section-title {
+      font-size: var(--text-xl);
+    }
+
+    .roadmap-timeline__section-icon {
+      width: 40px;
+      height: 40px;
+      font-size: var(--text-xl);
+    }
+  }
+
+  /* Reduced Motion */
+  @media (prefers-reduced-motion: reduce) {
+    .roadmap-timeline__card-wrapper {
+      opacity: 1;
+      animation: none;
+    }
+
+    .roadmap-timeline__dot--in-progress {
+      animation: none;
+    }
+  }
+</style>

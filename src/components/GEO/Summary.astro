@@ -1,0 +1,178 @@
+---
+/**
+ * Summary Component (TL;DR)
+ * 
+ * A reusable component for displaying page summaries in a visually highlighted area.
+ * Uses semantic HTML with aside element for supplementary content.
+ * 
+ * @requirements 5.1, 5.2, 5.3, 5.4, 5.5
+ */
+
+import type { Locale } from '../../i18n/types';
+
+export type SummaryPage = 'home' | 'labyrinth' | 'mining' | 'roadmap';
+export type SummaryVariant = 'default' | 'highlight' | 'compact';
+
+interface Props {
+  /** The page to display summary for */
+  page: SummaryPage;
+  /** Visual variant of the summary */
+  variant?: SummaryVariant;
+  /** Current locale for translations */
+  locale: Locale;
+  /** Optional custom title (defaults to "TL;DR") */
+  title?: string;
+  /** Optional custom ID for the section */
+  id?: string;
+}
+
+const { 
+  page, 
+  variant = 'default', 
+  locale,
+  title = 'TL;DR',
+  id = 'summary'
+} = Astro.props;
+
+// Get summary text from i18n
+let summaryText = '';
+
+try {
+  const translations = await import(`../../i18n/locales/${locale}.json`);
+  summaryText = translations.default?.geo?.summary?.[page] || '';
+  
+  // Fallback to English if not found
+  if (!summaryText && locale !== 'en') {
+    const enTranslations = await import('../../i18n/locales/en.json');
+    summaryText = enTranslations.default?.geo?.summary?.[page] || '';
+  }
+} catch {
+  // Fallback to English on error
+  try {
+    const enTranslations = await import('../../i18n/locales/en.json');
+    summaryText = enTranslations.default?.geo?.summary?.[page] || '';
+  } catch {
+    summaryText = '';
+  }
+}
+
+// Generate CSS class based on variant
+const variantClass = `summary--${variant}`;
+---
+
+{summaryText && (
+  <aside 
+    class={`summary ${variantClass}`} 
+    aria-label="Summary" 
+    id={id}
+  >
+    <div class="summary__badge" aria-hidden="true">
+      {title}
+    </div>
+    <p class="summary__text">
+      {summaryText}
+    </p>
+  </aside>
+)}
+
+<style>
+  .summary {
+    position: relative;
+    padding: var(--space-6);
+    margin: var(--space-8) 0;
+    background: linear-gradient(
+      135deg,
+      rgba(245, 166, 35, 0.1) 0%,
+      rgba(245, 166, 35, 0.05) 100%
+    );
+    border: 1px solid var(--coin-gold);
+    border-radius: var(--radius-xl);
+    border-left: 4px solid var(--coin-gold);
+  }
+  
+  .summary__badge {
+    position: absolute;
+    top: 0;
+    left: var(--space-4);
+    transform: translateY(-50%);
+    padding: var(--space-1) var(--space-3);
+    background: var(--coin-gold);
+    color: var(--bg-primary);
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: var(--font-bold);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-radius: var(--radius-md);
+  }
+  
+  .summary__text {
+    margin: 0;
+    padding-top: var(--space-2);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    font-size: var(--text-lg);
+    line-height: var(--leading-relaxed);
+  }
+  
+  /* Highlight variant - more prominent styling */
+  .summary--highlight {
+    background: linear-gradient(
+      135deg,
+      rgba(245, 166, 35, 0.15) 0%,
+      rgba(255, 215, 0, 0.1) 100%
+    );
+    box-shadow: var(--shadow-glow-gold);
+  }
+  
+  .summary--highlight .summary__badge {
+    background: linear-gradient(135deg, var(--coin-gold) 0%, var(--cheese-yellow) 100%);
+  }
+  
+  .summary--highlight .summary__text {
+    font-size: var(--text-xl);
+  }
+  
+  /* Compact variant - smaller, less prominent */
+  .summary--compact {
+    padding: var(--space-4);
+    margin: var(--space-4) 0;
+    border-left-width: 3px;
+  }
+  
+  .summary--compact .summary__badge {
+    font-size: var(--text-xs);
+    padding: var(--space-1) var(--space-2);
+  }
+  
+  .summary--compact .summary__text {
+    padding-top: var(--space-1);
+    font-size: var(--text-base);
+    line-height: var(--leading-normal);
+  }
+  
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    .summary {
+      padding: var(--space-5);
+      margin: var(--space-6) 0;
+    }
+    
+    .summary__text {
+      font-size: var(--text-base);
+    }
+    
+    .summary--highlight .summary__text {
+      font-size: var(--text-lg);
+    }
+    
+    .summary--compact {
+      padding: var(--space-3);
+      margin: var(--space-3) 0;
+    }
+    
+    .summary--compact .summary__text {
+      font-size: var(--text-sm);
+    }
+  }
+</style>

@@ -1,0 +1,776 @@
+{
+  "tokenomics": {
+    "title": "代币经济学",
+    "subtitle": "Cascoin 区块链的核心经济参数",
+    "maxSupply": "最大供应量",
+    "blockReward": "基础区块奖励",
+    "blockTime": "出块时间",
+    "halving": "减半周期",
+    "labyrinthReward": "迷宫奖励",
+    "powReward": "PoW 奖励",
+    "retarget": "难度调整",
+    "launch": "主网上线",
+    "minutes": "分钟",
+    "blocks": "区块 (~4年)",
+    "days": "天",
+    "perBlock": "每个区块（90区块窗口）",
+    "launchDate": "4月13日",
+    "consensusTitle": "混合共识",
+    "consensusText": "Cascoin 将工作量证明（SHA-256d 和 MinotaurX）与生态迷宫算法相结合。迷宫挖矿区块获得 75 CAS，而 PoW 区块获得 25 CAS，奖励节能挖矿。无预挖。"
+  },
+  "meta": {
+    "title": "Cascoin - 猫、硬币、奶酪和迷宫中的老鼠",
+    "description": "Cascoin是一个开源加密货币项目，拥有独特的猫-奶酪-老鼠-迷宫主题。探索生态迷宫挖矿，加入社区。"
+  },
+  "nav": {
+    "home": "首页",
+    "mining": "挖矿",
+    "roadmap": "路线图",
+    "labyrinth": "迷宫",
+    "blog": "博客",
+    "impressum": "法律声明",
+    "datenschutz": "隐私政策",
+    "menuOpen": "打开菜单",
+    "menuClose": "关闭菜单",
+    "homeAriaLabel": "Cascoin首页",
+    "discordAriaLabel": "加入Discord社区"
+  },
+  "hero": {
+    "title": "Cascoin",
+    "subtitle": "猫、硬币、奶酪和迷宫中的老鼠",
+    "cta": "下载钱包",
+    "startMining": "开始挖矿",
+    "joinDiscord": "加入Discord",
+    "logoAlt": "Cascoin标志",
+    "badges": {
+      "ecological": "生态环保",
+      "openSource": "开源",
+      "labyrinthMining": "迷宫挖矿"
+    },
+    "scrollMore": "发现更多"
+  },
+  "home": {
+    "mazeDemoTitle": "迷宫中的老鼠",
+    "mazeDemoSubtitle": "观看老鼠如何在迷宫中导航并收集奶酪——就像迷宫挖矿一样！",
+    "mazeDemoCta": "了解更多关于迷宫挖矿"
+  },
+  "features": {
+    "miningOptions": {
+      "title": "挖矿选项",
+      "subtitle": "选择您的挖矿算法，成为Cascoin网络的一部分"
+    },
+    "labyrinth": {
+      "title": "迷宫挖矿",
+      "description": "生态挖矿，奖励更高。老鼠在迷宫中导航并赚取硬币。",
+      "badge": "推荐",
+      "link": "了解更多"
+    },
+    "minotaurx": {
+      "title": "MinotaurX挖矿",
+      "description": "CPU友好型挖矿，低功耗。非常适合初学者。",
+      "link": "开始挖矿"
+    },
+    "sha256": {
+      "title": "SHA-256挖矿",
+      "description": "高算力ASIC挖矿，适合有经验的矿工。",
+      "link": "开始挖矿"
+    },
+    "community": {
+      "title": "社区与开源",
+      "subtitle": "一个依靠社区生存的透明项目"
+    },
+    "openSource": {
+      "title": "开源",
+      "description": "Cascoin完全开源。所有代码都是公开可见和可验证的。",
+      "link": "查看代码"
+    },
+    "soloDeveloper": {
+      "title": "独立开发者项目",
+      "description": "Cascoin由一位开发者维护。欢迎社区帮助！",
+      "link": "贡献"
+    },
+    "blockExplorer": {
+      "title": "区块浏览器",
+      "description": "使用Casplorer跟踪交易并探索区块链。",
+      "link": "打开浏览器"
+    },
+    "disclaimer": "注意：加密货币具有波动性和风险。Cascoin不做任何价格承诺或投资建议。只投资您愿意损失的金额。"
+  },
+  "mining": {
+    "hero": {
+      "title": "Cascoin挖矿",
+      "subtitle": "成为Cascoin网络的一部分并赚取硬币。在三种挖矿算法中选择——从经典的ASIC挖矿到创新的生态迷宫挖矿。",
+      "badges": {
+        "ecological": "生态选项",
+        "labyrinth": "迷宫挖矿",
+        "rewards": "更高奖励"
+      }
+    },
+    "comparison": {
+      "title": "挖矿算法比较",
+      "subtitle": "选择最适合您的挖矿算法。我们推荐迷宫挖矿以获得最高奖励和最低环境影响。",
+      "legend": {
+        "eco": "生态",
+        "ecoDescription": "环保算法",
+        "recommended": "推荐",
+        "recommendedDescription": "新矿工的最佳选择"
+      }
+    },
+    "algorithms": {
+      "sha256": {
+        "name": "SHA-256",
+        "description": "高算力ASIC挖矿，使用专用硬件实现最大效率。",
+        "pros": ["可实现高算力", "成熟硬件可用", "经过验证的技术"],
+        "cons": ["高功耗", "需要昂贵的ASIC硬件", "不环保"],
+        "rewards": "25 CAS/区块"
+      },
+      "minotaurx": {
+        "name": "MinotaurX",
+        "description": "CPU友好型挖矿，低功耗。非常适合初学者。",
+        "pros": ["入门门槛低", "低功耗", "任何PC都可以挖矿"],
+        "cons": ["算力较低", "比ASIC利润低"],
+        "rewards": "25 CAS/区块"
+      },
+      "labyrinth": {
+        "name": "迷宫",
+        "description": "生态老鼠挖矿，奖励提高3倍。Cascoin挖矿的未来。",
+        "pros": ["每区块75 CAS（3倍！）", "非常环保", "独特概念", "最低能耗"],
+        "cons": ["设置更复杂", "需要理解BCT"],
+        "rewards": "75 CAS/区块"
+      }
+    },
+    "guides": {
+      "title": "挖矿指南",
+      "subtitle": "每种挖矿类型的分步指南。今天就开始Cascoin挖矿！",
+      "steps": "步骤：",
+      "downloadWallet": "下载钱包",
+      "miningPool": "矿池",
+      "learnMore": "了解更多",
+      "difficulty": {
+        "easy": "简单",
+        "medium": "中等",
+        "advanced": "高级"
+      },
+      "labyrinth": {
+        "title": "迷宫挖矿",
+        "description": "通过迷宫中的老鼠系统进行生态挖矿，获得更高奖励。",
+        "steps": [
+          "下载并安装Cascoin Core钱包",
+          "让钱包完全同步",
+          "在钱包中激活'迷宫挖矿'",
+          "创建BCT（蜜蜂创建交易）",
+          "让老鼠在迷宫中导航",
+          "在成熟期后获得奖励"
+        ]
+      },
+      "minotaurx": {
+        "title": "MinotaurX CPU挖矿",
+        "description": "适用于任何计算机的CPU友好型挖矿。非常适合初学者。",
+        "steps": [
+          "下载并安装Cascoin Core钱包",
+          "安装挖矿软件（如cpuminer）",
+          "配置矿池地址和工作者",
+          "使用MinotaurX算法开始挖矿",
+          "在钱包中接收奖励"
+        ]
+      },
+      "sha256": {
+        "title": "SHA-256 ASIC挖矿",
+        "description": "使用专业ASIC硬件进行高性能挖矿。",
+        "steps": [
+          "获取ASIC矿机（SHA-256兼容）",
+          "创建Cascoin钱包地址",
+          "将ASIC矿机连接到矿池",
+          "配置矿池设置",
+          "开始挖矿并监控算力",
+          "设置定期支付"
+        ]
+      },
+      "poolInfo": {
+        "title": "矿池统计",
+        "description": "在miningpoolstats.stream上找到SHA-256和MinotaurX的最佳矿池。",
+        "minotaurxPools": "MinotaurX矿池",
+        "sha256Pools": "SHA-256矿池"
+      }
+    },
+    "cta": {
+      "title": "准备好挖矿了吗？",
+      "subtitle": "下载Cascoin钱包，今天就开始挖矿。为了获得最高奖励，我们推荐迷宫挖矿。",
+      "downloadWallet": "下载钱包",
+      "exploreLabyrinth": "探索迷宫挖矿"
+    }
+  },
+  "labyrinth": {
+    "hero": {
+      "badge": "生态挖矿",
+      "title": "迷宫挖矿",
+      "subtitle": "Cascoin挖矿的未来：环保、创新、奖励更高。让您的老鼠在迷宫中导航，收集奶酪获得硬币奖励。",
+      "stats": {
+        "labyrinthReward": "迷宫奖励",
+        "asicReward": "ASIC奖励",
+        "moreReward": "更多奖励"
+      }
+    },
+    "concept": {
+      "title": "迷宫概念",
+      "subtitle": "观看老鼠如何在迷宫中导航并收集奶酪（奖励）。每只老鼠代表您在网络中的挖矿活动。",
+      "mice": {
+        "title": "老鼠",
+        "description": "您的挖矿单位。每只老鼠独立在迷宫中导航。"
+      },
+      "cheese": {
+        "title": "奶酪",
+        "description": "迷宫中的奖励。当老鼠找到奶酪时，您会收到硬币。"
+      },
+      "rewards": {
+        "title": "奖励",
+        "description": "比传统挖矿更高的奖励——而且更环保！"
+      }
+    },
+    "cta": {
+      "title": "准备好迷宫挖矿了吗？",
+      "subtitle": "现在就开始使用Cascoin最生态、最有回报的挖矿算法。",
+      "downloadWallet": "下载钱包",
+      "allMiningOptions": "所有挖矿选项"
+    }
+  },
+  "roadmap": {
+    "hero": {
+      "title": "Cascoin路线图",
+      "subtitle": "跟随老鼠穿越开发迷宫的旅程。从已完成的里程碑到令人兴奋的未来功能。",
+      "legend": {
+        "completed": "已完成",
+        "inProgress": "开发中",
+        "testnet": "测试网",
+        "planned": "计划中"
+      }
+    },
+    "cta": {
+      "title": "帮助老鼠！",
+      "subtitle": "Cascoin是一个由单一开发者维护的开源项目。欢迎社区帮助！查看代码并为开发做出贡献。",
+      "codeberg": "Codeberg仓库",
+      "github": "GitHub发布"
+    }
+  },
+  "footer": {
+    "description": "具有独特猫-奶酪-老鼠-迷宫主题的开源加密货币。",
+    "legal": "法律",
+    "community": "社区",
+    "copyright": "© {year} Cascoin项目。MIT许可证下的开源。",
+    "disclaimer": "加密货币存在风险。非投资建议。",
+    "links": {
+      "impressum": "法律声明",
+      "datenschutz": "隐私政策",
+      "discord": "Discord",
+      "codeberg": "Codeberg",
+      "github": "GitHub发布",
+      "explorer": "区块浏览器",
+      "pool": "矿池"
+    }
+  },
+  "cookie": {
+    "title": "Cookie设置",
+    "description": "我们使用Cookie来改善您在网站上的体验。一些Cookie是基本功能所必需的，而其他Cookie帮助我们分析和改进网站。",
+    "acceptAll": "全部接受",
+    "acceptNecessary": "仅必要",
+    "settings": "设置",
+    "savePreferences": "保存设置",
+    "close": "关闭",
+    "learnMore": "了解更多",
+    "footer": {
+      "privacy": "隐私政策",
+      "impressum": "法律声明"
+    },
+    "sections": {
+      "usage": {
+        "title": "Cookie使用",
+        "description": "我们使用Cookie来确保网站的基本功能并改善您的浏览体验。您可以选择启用或禁用每个类别。"
+      },
+      "necessary": {
+        "title": "必要Cookie",
+        "description": "这些Cookie是网站基本功能所必需的，无法禁用。它们不存储任何个人身份信息。"
+      },
+      "analytics": {
+        "title": "分析Cookie",
+        "description": "这些Cookie帮助我们了解访问者如何与网站互动。所有数据都是匿名收集的。我们使用带有IP匿名化的Google Analytics。"
+      },
+      "moreInfo": {
+        "title": "更多信息",
+        "description": "如果您对我们的Cookie政策有疑问，可以通过法律声明中的联系方式与我们联系。"
+      }
+    }
+  },
+  "impressum": {
+    "title": "法律声明",
+    "subtitle": "根据§ 5 TMG的法律信息",
+    "openSourceProject": {
+      "title": "🐱 开源项目",
+      "content": "Cascoin是一个由单一开发者维护的独立开源项目。这是一个没有商业意图的社区项目。所有源代码都是公开可见的，欢迎每个人为项目做出贡献。"
+    },
+    "contact": {
+      "title": "联系方式",
+      "description": "首选通过开源平台联系：",
+      "codeberg": "Codeberg仓库（问题和讨论）",
+      "github": "GitHub仓库"
+    },
+    "liability": {
+      "title": "免责声明",
+      "contentTitle": "内容责任",
+      "contentText": "我们的页面内容是经过精心创建的。但是，我们无法保证内容的准确性、完整性和时效性。",
+      "linksTitle": "链接责任",
+      "linksText": "我们的产品包含指向第三方外部网站的链接，我们对其内容没有影响。因此，我们不能对这些外部内容承担任何责任。"
+    },
+    "copyright": {
+      "title": "版权",
+      "text": "网站运营商在这些页面上创建的内容和作品受德国版权法保护。"
+    },
+    "sourceCode": {
+      "title": "源代码与社区",
+      "description": "作为开源项目，所有源代码都是公开可用的。欢迎社区贡献！"
+    },
+    "riskWarning": {
+      "title": "⚠️ 风险警告",
+      "content": "加密货币具有高度波动性并存在重大风险。加密货币交易可能导致投资资本的完全损失。本网站不构成投资建议，也不提供购买或出售加密货币的建议。只投资您能承受损失的资金。"
+    }
+  },
+  "datenschutz": {
+    "title": "隐私政策",
+    "subtitle": "根据GDPR处理您个人数据的信息",
+    "overview": {
+      "title": "1. 隐私概览",
+      "generalInfo": "一般信息",
+      "generalInfoText": "以下信息简要概述了当您访问本网站时您的个人数据会发生什么。",
+      "dataCollection": "本网站的数据收集",
+      "responsible": "谁负责本网站的数据收集？",
+      "responsibleText": "本网站的数据处理由网站运营商执行。",
+      "howCollected": "我们如何收集您的数据？",
+      "howCollectedText": "当您向我们提供数据时，我们会收集您的数据。当您访问网站时，我们的IT系统会自动收集其他数据。",
+      "purpose": "我们用您的数据做什么？",
+      "purposeText": "收集部分数据是为了确保网站的无错误提供。"
+    },
+    "hosting": {
+      "title": "2. 托管",
+      "text": "本网站在我们自己的服务器上运行。数据处理仅在德国/欧盟进行。"
+    },
+    "rights": {
+      "title": "6. 您的权利",
+      "description": "您对个人数据拥有以下权利：",
+      "access": "访问权",
+      "rectification": "更正权",
+      "erasure": "删除权",
+      "restriction": "限制处理权",
+      "portability": "数据可携带权",
+      "objection": "反对权"
+    },
+    "cookieSettings": {
+      "title": "7. 更改Cookie设置",
+      "description": "您可以随时通过点击以下按钮更改Cookie设置：",
+      "button": "🍪 打开Cookie设置"
+    },
+    "cryptoWarning": {
+      "title": "⚠️ 加密货币说明",
+      "content": "本网站提供有关开源项目Cascoin的信息。加密货币具有高度波动性并存在重大风险。本网站不构成投资建议。"
+    }
+  },
+  "miningCard": {
+    "energyConsumption": "能源消耗",
+    "energy": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "rewards": "奖励",
+    "pros": "优点",
+    "cons": "缺点"
+  },
+  "milestoneCard": {
+    "features": "功能"
+  },
+  "roadmapData": {
+    "miceUpdate": {
+      "title": "老鼠更新",
+      "description": "Qt6迁移，术语Bees→Mice/Cheese",
+      "features": {
+        "qt6": "Qt6 GUI",
+        "terminology": "Mice/Cheese术语",
+        "buildSystem": "构建系统更新"
+      }
+    },
+    "miceNft": {
+      "title": "老鼠NFT系统",
+      "description": "迷宫中老鼠的代币化",
+      "features": {
+        "tokenization": "NFT代币化",
+        "transactions": "CASTOK/CASXFR交易"
+      }
+    },
+    "bctDatabase": {
+      "title": "BCT持久化数据库",
+      "description": "基于SQLite的数据库持久化",
+      "features": {
+        "sqlite": "SQLite集成",
+        "startup": "更快启动",
+        "reorg": "重组处理"
+      }
+    },
+    "cvm": {
+      "title": "Cascoin虚拟机",
+      "description": "智能合约平台",
+      "features": {
+        "opcodes": "40+操作码",
+        "gas": "Gas计量",
+        "leveldb": "LevelDB状态"
+      }
+    },
+    "wot": {
+      "title": "信任网络",
+      "description": "去中心化声誉系统",
+      "features": {
+        "trustGraph": "信任图",
+        "reputation": "个性化声誉",
+        "dao": "DAO治理"
+      }
+    },
+    "l2": {
+      "title": "Layer 2扩展",
+      "description": "链下扩展解决方案",
+      "features": {
+        "stateChannels": "状态通道",
+        "transactions": "更快交易"
+      }
+    },
+    "ecosystem": {
+      "title": "生态系统",
+      "description": "SDK和dApps",
+      "features": {
+        "jsSdk": "JavaScript SDK",
+        "pythonSdk": "Python SDK",
+        "dapps": "示例dApps"
+      }
+    },
+    "quantum": {
+      "title": "量子抗性",
+      "description": "后量子密码学",
+      "features": {
+        "postQuantum": "后量子算法",
+        "hybridSignatures": "混合签名",
+        "migration": "迁移路径"
+      }
+    }
+  },
+  "common": {
+    "learnMore": "了解更多",
+    "downloadWallet": "下载钱包",
+    "viewCode": "查看代码",
+    "contribute": "贡献",
+    "openExplorer": "打开浏览器",
+    "recommended": "推荐",
+    "eco": "生态",
+    "new": "新",
+    "beta": "测试版"
+  },
+  "labyrinthViz": {
+    "entry": "入口",
+    "reward": "奖励",
+    "yourMouse": "你的老鼠"
+  },
+  "bctExplainer": {
+    "title": "BCT如何运作？",
+    "subtitle": "BCT（Bee Creation Transaction）是你在迷宫中创建老鼠的机制。了解你的挖矿老鼠的生命周期。",
+    "phases": {
+      "creation": {
+        "title": "创建老鼠",
+        "description": "通过BCT（Bee Creation Transaction）创建一只新老鼠。",
+        "details": {
+          "sendTransaction": "向网络发送特殊交易",
+          "registered": "你的老鼠在迷宫中注册",
+          "uniqueId": "每只老鼠都有唯一的ID"
+        },
+        "duration": "即时"
+      },
+      "maturity": {
+        "title": "成熟阶段",
+        "description": "你的老鼠必须成熟才能收集奶酪。",
+        "details": {
+          "waitTime": "等待激活时间",
+          "learning": "老鼠学习迷宫",
+          "ready": "成熟后：准备获取奖励"
+        },
+        "duration": "约24-48小时"
+      },
+      "active": {
+        "title": "活跃阶段",
+        "description": "你的老鼠在迷宫中导航并收集奶酪。",
+        "details": {
+          "autoNavigation": "在迷宫中自动导航",
+          "cheeseRewards": "找到奶酪 = 代币奖励",
+          "higherRewards": "比传统挖矿更高的奖励"
+        },
+        "duration": "可变"
+      },
+      "expiration": {
+        "title": "过期",
+        "description": "一段时间后，你的老鼠会过期。",
+        "details": {
+          "inactive": "过期后老鼠变为非活跃状态",
+          "rewardsKept": "已收集的奖励保留",
+          "createNew": "创建新老鼠继续挖矿"
+        },
+        "duration": "约30天后"
+      }
+    },
+    "infoBox": {
+      "title": "须知",
+      "text": "你可以同时在迷宫中拥有多只老鼠。老鼠越多，潜在奖励越多。BCT数据持久存储在SQLite数据库中（自v3.2.x起）。"
+    },
+    "technical": {
+      "title": "技术详情",
+      "transactionType": "交易类型",
+      "storage": "存储",
+      "storageValue": "基于SQLite的持久化",
+      "maturityTime": "成熟时间",
+      "maturityTimeValue": "可在钱包中配置",
+      "expiration": "过期",
+      "expirationValue": "过期时间后自动"
+    }
+  },
+  "ecoAdvantages": {
+    "title": "为什么选择迷宫挖矿？",
+    "subtitle": "迷宫挖矿结合了生态和盈利能力。发现相对于传统挖矿的优势。",
+    "comparison": {
+      "highEnergy": "高能耗",
+      "minimalEnergy": "最小消耗"
+    },
+    "ecoSection": {
+      "badge": "生态",
+      "title": "环境效益"
+    },
+    "rewardsSection": {
+      "badge": "奖励",
+      "title": "更高奖励"
+    },
+    "eco": {
+      "minimalEnergy": {
+        "title": "最小能耗",
+        "description": "迷宫挖矿只需要SHA-256 ASIC挖矿能耗的一小部分。不需要耗电的硬件。",
+        "highlight": "-90%能耗"
+      },
+      "environmentFriendly": {
+        "title": "环保",
+        "description": "在挖矿时减少你的碳足迹。迷宫挖矿是Cascoin生态系统中最绿色的选择。",
+        "highlight": "绿色挖矿"
+      },
+      "noSpecialHardware": {
+        "title": "无需特殊硬件",
+        "description": "你不需要昂贵的ASIC或GPU。你的普通电脑完全足够。",
+        "highlight": "任何PC"
+      },
+      "quietCool": {
+        "title": "安静凉爽",
+        "description": "没有嘈杂的风扇，没有热量产生。你甚至不会注意到的挖矿。",
+        "highlight": "静音挖矿"
+      }
+    },
+    "rewards": {
+      "higherRewards": {
+        "title": "3倍更高的代币奖励",
+        "description": "迷宫挖矿每区块提供75 CAS，而SHA-256挖矿只有25 CAS（在第一次减半之前）。",
+        "highlight": "75 vs 25 CAS"
+      },
+      "betterRatio": {
+        "title": "更好的奖励/成本比",
+        "description": "更少的电费 + 三倍奖励 = 你的最大利润。",
+        "highlight": "最大效率"
+      },
+      "fairDistribution": {
+        "title": "公平分配",
+        "description": "迷宫系统确保向所有参与者更公平地分配奖励。",
+        "highlight": "公平挖矿"
+      },
+      "futureProof": {
+        "title": "面向未来",
+        "description": "迷宫挖矿是Cascoin的未来。早期采用者受益最多。",
+        "highlight": "早期采用者"
+      }
+    },
+    "stats": {
+      "labyrinth": "CAS迷宫",
+      "sha256": "CAS SHA-256",
+      "moreRewards": "更多奖励"
+    }
+  },
+  "gettingStarted": {
+    "title": "开始迷宫挖矿",
+    "subtitle": "只需几步即可进行生态挖矿。按照本指南将你的第一批老鼠送入迷宫。",
+    "steps": {
+      "download": {
+        "title": "下载Cascoin钱包",
+        "description": "下载最新版本的Cascoin Core钱包。适用于Windows、macOS和Linux。",
+        "action": "下载"
+      },
+      "sync": {
+        "title": "同步区块链",
+        "description": "启动钱包并等待区块链完全同步。首次启动可能需要一些时间。"
+      },
+      "createMouse": {
+        "title": "创建老鼠（BCT）",
+        "description": "在钱包中进入'迷宫挖矿'，通过BCT（Bee Creation Transaction）创建你的第一只老鼠。"
+      },
+      "maturity": {
+        "title": "等待成熟阶段",
+        "description": "你的老鼠必须成熟才能收集奖励。成熟阶段大约需要24-48小时。"
+      },
+      "rewards": {
+        "title": "收集奖励",
+        "description": "成熟后，你的老鼠会自动在迷宫中导航并为你收集奶酪（代币奖励）。"
+      },
+      "repeat": {
+        "title": "重复",
+        "description": "创建更多老鼠获得更多奖励。老鼠越多，潜在奖励越多！"
+      }
+    },
+    "miceNft": {
+      "title": "老鼠NFT系统",
+      "description": "v3.1.x新功能：将你的老鼠代币化为NFT！老鼠NFT系统允许你创建和交易你的挖矿老鼠作为独特的代币。使用CASTOK/CASXFR交易进行NFT操作。",
+      "features": {
+        "uniqueTokens": "独特的老鼠代币",
+        "tradeable": "可交易",
+        "onChain": "链上"
+      }
+    },
+    "tips": {
+      "title": "成功迷宫挖矿的技巧",
+      "startSmall": "从2-3只老鼠开始，逐渐增加数量。",
+      "watchExpiration": "关注你老鼠的过期时间。",
+      "backupWallet": "定期备份你的钱包（wallet.dat）。",
+      "keepUpdated": "保持你的钱包更新。"
+    },
+    "resources": {
+      "title": "其他资源",
+      "documentation": "Codeberg上的文档",
+      "explorer": "区块浏览器",
+      "miningPool": "矿池"
+    }
+  },
+  "error404": {
+    "pageTitle": "页面未找到",
+    "pageDescription": "您要找的页面未找到。老鼠在迷宫中迷路了！",
+    "title": "老鼠迷路了！",
+    "description": "您要找的页面不存在或已被移动。我们的老鼠在迷宫中迷路了，找不到它。",
+    "backHome": "返回首页",
+    "toLabyrinth": "前往迷宫挖矿",
+    "helpfulLinks": "或访问以下页面之一："
+  },
+  "geo": {
+    "faq": {
+      "home": [
+        {
+          "question": "什么是CasCoin？",
+          "answer": "CasCoin是一种具有独特猫-奶酪-老鼠-迷宫主题的开源加密货币。它提供生态友好的迷宫挖矿，奖励比传统挖矿高3倍。"
+        },
+        {
+          "question": "如何获得CasCoin？",
+          "answer": "CasCoin可以通过挖矿获得。有三种方法：迷宫挖矿（推荐，75 CAS/区块）、MinotaurX CPU挖矿（25 CAS/区块）和SHA-256 ASIC挖矿（25 CAS/区块）。"
+        },
+        {
+          "question": "CasCoin环保吗？",
+          "answer": "是的，特别是迷宫挖矿非常环保。它只需要传统ASIC挖矿的一小部分能源，同时提供更高的奖励。"
+        },
+        {
+          "question": "在哪里可以下载CasCoin钱包？",
+          "answer": "Cascoin Core钱包可在GitHub上获取。有Windows、macOS和Linux版本。下载链接可在主页找到。"
+        }
+      ],
+      "labyrinth": [
+        {
+          "question": "什么是迷宫挖矿？",
+          "answer": "迷宫挖矿是一种生态友好的挖矿算法，虚拟老鼠在迷宫中导航并收集奶酪（奖励）。它提供每区块75 CAS - 比其他方法多3倍。"
+        },
+        {
+          "question": "什么是BCT（Bee Creation Transaction）？",
+          "answer": "BCT是用于在迷宫中创建挖矿单位（老鼠）的机制。您向网络发送特殊交易以注册新老鼠。"
+        },
+        {
+          "question": "成熟阶段需要多长时间？",
+          "answer": "成熟阶段大约需要24-48小时。在此期间，您的老鼠在收集奖励之前学习迷宫。"
+        },
+        {
+          "question": "我可以同时拥有多只老鼠吗？",
+          "answer": "是的，您可以同时在迷宫中拥有多只老鼠。老鼠越多，潜在奖励越多。BCT数据永久存储在SQLite数据库中。"
+        },
+        {
+          "question": "老鼠什么时候过期？",
+          "answer": "老鼠在大约30天后过期并变为非活动状态。在此之前收集的奖励将被保留。您可以随时创建新老鼠。"
+        }
+      ],
+      "mining": [
+        {
+          "question": "哪种挖矿方法最好？",
+          "answer": "迷宫挖矿提供每区块75 CAS（比其他方法多3倍），是最环保的。它是所有用户推荐的挖矿方法。"
+        },
+        {
+          "question": "挖矿需要特殊硬件吗？",
+          "answer": "对于迷宫挖矿和MinotaurX挖矿，普通电脑就足够了。只有SHA-256挖矿需要特殊的ASIC硬件。"
+        },
+        {
+          "question": "如何开始挖矿？",
+          "answer": "下载Cascoin Core钱包，同步区块链，然后选择您的挖矿方法。对于迷宫挖矿，在钱包中激活它并创建BCT。"
+        },
+        {
+          "question": "CasCoin有挖矿池吗？",
+          "answer": "是的，有SHA-256和MinotaurX挖矿池。当前的矿池统计数据可在miningpoolstats.stream上找到。"
+        }
+      ]
+    },
+    "summary": {
+      "home": "CasCoin是一种具有独特迷宫挖矿的生态友好开源加密货币。老鼠在虚拟迷宫中导航并收集奶酪，获得比传统挖矿高3倍的奖励。",
+      "labyrinth": "迷宫挖矿是CasCoin最生态友好、奖励最高的挖矿算法。通过BCT创建老鼠，让它们收集奶酪，每区块75 CAS - 比SHA-256或MinotaurX多3倍。",
+      "mining": "CasCoin提供三种挖矿方法：迷宫（75 CAS/区块，生态友好且推荐）、MinotaurX（25 CAS/区块，CPU友好）和SHA-256（25 CAS/区块，基于ASIC）。",
+      "roadmap": "CasCoin路线图展示了已完成的功能如Mice Update和BCT Database，CVM、Web-of-Trust、Layer 2和量子抗性在测试网上运行，以及计划中的生态系统扩展。"
+    },
+    "glossary": {
+      "terms": [
+        {
+          "term": "CasCoin",
+          "definition": "一种具有猫-奶酪-老鼠-迷宫主题和生态挖矿方法的开源加密货币。"
+        },
+        {
+          "term": "迷宫挖矿",
+          "definition": "生态友好的挖矿算法，奖励高3倍（75 CAS/区块），虚拟老鼠在迷宫中导航并收集奶酪。"
+        },
+        {
+          "term": "BCT",
+          "definition": "Bee Creation Transaction - 通过特殊交易在迷宫中创建挖矿单位（老鼠）的机制。"
+        },
+        {
+          "term": "成熟",
+          "definition": "老鼠在迷宫中的成熟阶段（约24-48小时），之后才能收集奖励。"
+        },
+        {
+          "term": "MinotaurX",
+          "definition": "低功耗CPU友好的挖矿算法（25 CAS/区块），适合没有特殊硬件的初学者。"
+        },
+        {
+          "term": "SHA-256",
+          "definition": "传统的ASIC挖矿算法（25 CAS/区块），需要特殊硬件且功耗较高。"
+        },
+        {
+          "term": "CVM",
+          "definition": "Cascoin Virtual Machine - CasCoin的智能合约平台，具有40多个操作码和Gas计量。"
+        },
+        {
+          "term": "Web-of-Trust",
+          "definition": "CasCoin的去中心化信誉系统，具有信任图、个性化信誉和DAO治理。"
+        },
+        {
+          "term": "Mice NFT",
+          "definition": "将挖矿老鼠代币化为NFT的系统，允许通过CASTOK/CASXFR交易进行交易。"
+        },
+        {
+          "term": "过期",
+          "definition": "老鼠在迷宫中的过期时间（约30天），之后变为非活动状态，必须创建新的。"
+        }
+      ]
+    }
+  }
+}

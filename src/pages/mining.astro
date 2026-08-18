@@ -1,0 +1,373 @@
+---
+/**
+ * Mining Page
+ * Displays mining options, comparison, and step-by-step guides
+ * Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6, 3.7, 3.8
+ * GEO Requirements: 2.4, 3.1, 5.2
+ */
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MiningComparison from '../components/Mining/MiningComparison.astro';
+import MiningGuides from '../components/Mining/MiningGuides.astro';
+import Tokenomics from '../components/Mining/Tokenomics.astro';
+import ScrollReveal from '../components/Animations/ScrollReveal.astro';
+import Summary from '../components/GEO/Summary.astro';
+import FAQSection from '../components/GEO/FAQSection.astro';
+import StructuredData from '../components/GEO/StructuredData.astro';
+import { useTranslations, getLocaleFromUrl, getLocalizedPath } from '../i18n/utils';
+
+const locale = getLocaleFromUrl(Astro.url);
+const t = useTranslations(locale);
+
+// Load mining guides data for HowTo schemas
+let miningGuides: { labyrinth: any; minotaurx: any; sha256: any } = {
+  labyrinth: { title: '', description: '', steps: [] },
+  minotaurx: { title: '', description: '', steps: [] },
+  sha256: { title: '', description: '', steps: [] }
+};
+
+try {
+  const translations = await import(`../i18n/locales/${locale}.json`);
+  const guides = translations.default?.mining?.guides;
+  if (guides) {
+    miningGuides = {
+      labyrinth: guides.labyrinth || miningGuides.labyrinth,
+      minotaurx: guides.minotaurx || miningGuides.minotaurx,
+      sha256: guides.sha256 || miningGuides.sha256
+    };
+  }
+} catch {
+  // Fallback to English
+  try {
+    const enTranslations = await import('../i18n/locales/en.json');
+    const guides = enTranslations.default?.mining?.guides;
+    if (guides) {
+      miningGuides = {
+        labyrinth: guides.labyrinth || miningGuides.labyrinth,
+        minotaurx: guides.minotaurx || miningGuides.minotaurx,
+        sha256: guides.sha256 || miningGuides.sha256
+      };
+    }
+  } catch {
+    // Use defaults
+  }
+}
+
+// Generate HowTo data for each mining method
+const labyrinthHowTo = {
+  name: miningGuides.labyrinth.title,
+  description: miningGuides.labyrinth.description,
+  estimatedTime: 'PT30M',
+  steps: (miningGuides.labyrinth.steps || []).map((step: string, index: number) => ({
+    name: `Step ${index + 1}`,
+    text: step
+  }))
+};
+
+const minotaurxHowTo = {
+  name: miningGuides.minotaurx.title,
+  description: miningGuides.minotaurx.description,
+  estimatedTime: 'PT20M',
+  steps: (miningGuides.minotaurx.steps || []).map((step: string, index: number) => ({
+    name: `Step ${index + 1}`,
+    text: step
+  }))
+};
+
+const sha256HowTo = {
+  name: miningGuides.sha256.title,
+  description: miningGuides.sha256.description,
+  estimatedTime: 'PT45M',
+  steps: (miningGuides.sha256.steps || []).map((step: string, index: number) => ({
+    name: `Step ${index + 1}`,
+    text: step
+  }))
+};
+---
+
+<BaseLayout 
+  title={`${t('mining.pageTitle')} - Cascoin`}
+  description={t('mining.pageDescription')}
+  canonicalUrl="/mining"
+  ogImage="/logo.png"
+>
+  <!-- HowTo Schemas for all mining methods -->
+  <StructuredData type="howto" data={{ howTo: labyrinthHowTo }} locale={locale} />
+  <StructuredData type="howto" data={{ howTo: minotaurxHowTo }} locale={locale} />
+  <StructuredData type="howto" data={{ howTo: sha256HowTo }} locale={locale} />
+  
+  <main class="mining-page">
+    <!-- Hero Section -->
+    <section class="mining-hero">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <div class="mining-hero__content">
+            <h1 class="mining-hero__title">
+              <span class="mining-hero__title-icon">⛏️</span>
+              {t('mining.heroTitle')}
+            </h1>
+            <p class="mining-hero__subtitle">
+              {t('mining.heroSubtitle')}
+            </p>
+            <div class="mining-hero__badges">
+              <span class="mining-hero__badge">
+                <span class="mining-hero__badge-icon">🌱</span>
+                {t('mining.badgeEco')}
+              </span>
+              <span class="mining-hero__badge">
+                <span class="mining-hero__badge-icon">🐭</span>
+                {t('mining.badgeLabyrinth')}
+              </span>
+              <span class="mining-hero__badge">
+                <span class="mining-hero__badge-icon">💰</span>
+                {t('mining.badgeRewards')}
+              </span>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+    
+    <!-- TL;DR Summary for AI and quick readers -->
+    <section class="summary-section section">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={50}>
+          <Summary page="mining" locale={locale} variant="highlight" />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Mining Comparison Section -->
+    <section class="mining-section">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <MiningComparison />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Tokenomics Section -->
+    <section class="mining-section">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <Tokenomics locale={locale} />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Mining Guides Section -->
+    <section class="mining-section">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <MiningGuides />
+        </ScrollReveal>
+      </div>
+    </section>
+    
+    <!-- FAQ Section for GEO optimization -->
+    <section class="mining-section mining-section--faq">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <FAQSection category="mining" locale={locale} />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="mining-cta">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <div class="mining-cta__content">
+            <h2 class="mining-cta__title">{t('mining.ctaTitle')}</h2>
+            <p class="mining-cta__text">
+              {t('mining.ctaText')}
+            </p>
+            <div class="mining-cta__buttons">
+              <a 
+                href="https://github.com/Casraw/Cascoin/releases" 
+                class="mining-cta__button mining-cta__button--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="mining-cta__button-icon">⬇️</span>
+                {t('mining.ctaDownload')}
+              </a>
+              <a href={getLocalizedPath('/labyrinth', locale)} class="mining-cta__button mining-cta__button--secondary">
+                <span class="mining-cta__button-icon">🐭</span>
+                {t('mining.ctaLabyrinth')}
+              </a>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .mining-page {
+    background: var(--bg-primary);
+  }
+  
+  /* Summary Section */
+  .summary-section {
+    padding-top: 0;
+    padding-bottom: var(--space-4);
+  }
+
+  /* Hero Section */
+  .mining-hero {
+    padding: var(--space-16) 0 var(--space-12);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  }
+
+  .mining-hero__content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .mining-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-4xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-6);
+  }
+
+  .mining-hero__title-icon {
+    font-size: 1.2em;
+  }
+
+  .mining-hero__subtitle {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .mining-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+  }
+
+  .mining-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .mining-hero__badge-icon {
+    font-size: 1.1em;
+  }
+
+  /* Mining Sections */
+  .mining-section {
+    padding: var(--space-8) 0;
+  }
+  
+  .mining-section--faq {
+    background: var(--bg-primary);
+    padding: var(--space-12) 0;
+  }
+
+  /* CTA Section */
+  .mining-cta {
+    padding: var(--space-16) 0;
+    background: var(--bg-secondary);
+  }
+
+  .mining-cta__content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .mining-cta__title {
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .mining-cta__text {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .mining-cta__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .mining-cta__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    min-width: 280px;
+  }
+
+  .mining-cta__button--primary {
+    color: var(--bg-primary);
+    background: linear-gradient(135deg, var(--coin-gold), var(--cheese-yellow));
+    box-shadow: var(--shadow-lg);
+  }
+
+  .mining-cta__button--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-gold);
+    color: var(--bg-primary);
+  }
+
+  .mining-cta__button--secondary {
+    color: var(--eco-green);
+    background: transparent;
+    border: 2px solid var(--eco-green);
+  }
+
+  .mining-cta__button--secondary:hover {
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--eco-green);
+  }
+
+  .mining-cta__button-icon {
+    font-size: 1.2em;
+  }
+
+  @media (min-width: 768px) {
+    .mining-hero {
+      padding: var(--space-20) 0 var(--space-16);
+    }
+
+    .mining-hero__title {
+      font-size: var(--text-5xl);
+    }
+
+    .mining-cta__buttons {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    .mining-cta__title {
+      font-size: var(--text-4xl);
+    }
+  }
+</style>

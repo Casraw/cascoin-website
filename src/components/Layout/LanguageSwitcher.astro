@@ -1,0 +1,286 @@
+---
+/**
+ * Language Switcher Component
+ * 
+ * Displays all available languages with flag emojis and allows users to switch
+ * between languages while staying on the same page.
+ * 
+ * Requirements: 3.1, 3.2, 3.3, 3.4, 3.5, 3.6
+ */
+import { locales, localeConfig } from '../../i18n/types';
+import { getLocaleFromUrl, getLocalizedPath, getPathWithoutLocale } from '../../i18n/utils';
+
+interface Props {
+  /** Optional custom class for styling */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+
+// Get current locale from URL
+const currentLocale = getLocaleFromUrl(Astro.url);
+
+// Get the current path without locale prefix for generating switch URLs
+const currentPathWithoutLocale = getPathWithoutLocale(Astro.url);
+
+// Generate localized URLs for all languages
+const languageOptions = locales.map((locale) => ({
+  locale,
+  ...localeConfig[locale],
+  href: getLocalizedPath(currentPathWithoutLocale, locale),
+  isCurrent: locale === currentLocale
+}));
+
+// Get current language info for the dropdown button
+const currentLanguageInfo = localeConfig[currentLocale];
+---
+
+<div class:list={["language-switcher", className]} data-language-switcher>
+  <!-- Desktop: Dropdown -->
+  <div class="language-dropdown">
+    <button 
+      class="language-button" 
+      aria-expanded="false"
+      aria-haspopup="listbox"
+      aria-label="Sprache wählen"
+      data-language-toggle
+    >
+      <span class="language-flag">{currentLanguageInfo.flag}</span>
+      <span class="language-code">{currentLocale.toUpperCase()}</span>
+      <svg class="dropdown-arrow" width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true">
+        <path d="M3 4.5L6 7.5L9 4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    
+    <ul class="language-menu" role="listbox" aria-label="Verfügbare Sprachen" data-language-menu>
+      {languageOptions.map((lang) => (
+        <li role="option" aria-selected={lang.isCurrent ? "true" : "false"}>
+          <a 
+            href={lang.href}
+            class:list={["language-option", { active: lang.isCurrent }]}
+            lang={lang.locale}
+            hreflang={lang.locale}
+            data-locale={lang.locale}
+          >
+            <span class="language-flag">{lang.flag}</span>
+            <span class="language-name">{lang.name}</span>
+            {lang.isCurrent && (
+              <svg class="check-icon" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M13.5 4.5L6 12L2.5 8.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            )}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</div>
+
+<style>
+  .language-switcher {
+    position: relative;
+  }
+
+  /* Dropdown Button */
+  .language-button {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-3);
+    background: transparent;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-md);
+    color: var(--text-secondary);
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    cursor: pointer;
+    transition: 
+      color var(--transition-fast),
+      background-color var(--transition-fast),
+      border-color var(--transition-fast);
+    min-height: 44px;
+  }
+
+  .language-button:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card);
+    border-color: var(--text-muted);
+  }
+
+  .language-button:focus-visible {
+    outline: 2px solid var(--cheese-yellow);
+    outline-offset: 2px;
+  }
+
+  .language-flag {
+    font-size: 1.25rem;
+    line-height: 1;
+  }
+
+  .language-code {
+    font-weight: var(--font-semibold);
+  }
+
+  .dropdown-arrow {
+    transition: transform var(--transition-fast);
+  }
+
+  .language-button[aria-expanded="true"] .dropdown-arrow {
+    transform: rotate(180deg);
+  }
+
+  /* Dropdown Menu */
+  .language-menu {
+    position: absolute;
+    top: calc(100% + var(--space-2));
+    right: 0;
+    min-width: 180px;
+    padding: var(--space-2);
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-lg);
+    list-style: none;
+    margin: 0;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: 
+      opacity var(--transition-fast),
+      visibility var(--transition-fast),
+      transform var(--transition-fast);
+    z-index: var(--z-dropdown);
+  }
+
+  .language-dropdown:has(.language-button[aria-expanded="true"]) .language-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  /* Language Option */
+  .language-option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    color: var(--text-secondary);
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    transition: 
+      color var(--transition-fast),
+      background-color var(--transition-fast);
+    min-height: 44px;
+  }
+
+  .language-option:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-primary);
+  }
+
+  .language-option.active {
+    color: var(--cheese-yellow);
+    background-color: rgba(255, 215, 0, 0.1);
+  }
+
+  .language-name {
+    flex: 1;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+  }
+
+  .check-icon {
+    color: var(--cheese-yellow);
+    flex-shrink: 0;
+  }
+
+  /* Mobile Styles */
+  @media (max-width: 767px) {
+    .language-menu {
+      position: fixed;
+      top: auto;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      min-width: 100%;
+      border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+      padding: var(--space-4);
+      transform: translateY(100%);
+      max-height: 60vh;
+      overflow-y: auto;
+    }
+
+    .language-dropdown:has(.language-button[aria-expanded="true"]) .language-menu {
+      transform: translateY(0);
+    }
+
+    .language-option {
+      padding: var(--space-4);
+      font-size: var(--text-base);
+    }
+
+    .language-flag {
+      font-size: 1.5rem;
+    }
+  }
+</style>
+
+<script>
+  import { saveLanguagePreference } from '../../scripts/languagePreference';
+  import type { Locale } from '../../i18n/types';
+  import { locales } from '../../i18n/types';
+
+  // Language switcher dropdown functionality
+  function initLanguageSwitcher() {
+    const switchers = document.querySelectorAll('[data-language-switcher]');
+    
+    switchers.forEach((switcher) => {
+      const toggle = switcher.querySelector('[data-language-toggle]') as HTMLButtonElement;
+      const menu = switcher.querySelector('[data-language-menu]') as HTMLElement;
+      
+      if (!toggle || !menu) return;
+
+      // Toggle dropdown
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+        toggle.setAttribute('aria-expanded', (!isExpanded).toString());
+      });
+
+      // Close on click outside
+      document.addEventListener('click', (e) => {
+        const target = e.target as HTMLElement;
+        if (!switcher.contains(target)) {
+          toggle.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      // Close on escape key
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          toggle.setAttribute('aria-expanded', 'false');
+          toggle.focus();
+        }
+      });
+
+      // Save language preference when selecting a language
+      // Requirements: 7.1 - Save preference to localStorage on language switch
+      const options = menu.querySelectorAll('.language-option');
+      options.forEach((option) => {
+        option.addEventListener('click', () => {
+          const locale = option.getAttribute('data-locale');
+          if (locale && locales.includes(locale as Locale)) {
+            saveLanguagePreference(locale as Locale);
+          }
+        });
+      });
+    });
+  }
+
+  // Initialize on page load
+  initLanguageSwitcher();
+
+  // Re-initialize on Astro page transitions (if using View Transitions)
+  document.addEventListener('astro:page-load', initLanguageSwitcher);
+</script>

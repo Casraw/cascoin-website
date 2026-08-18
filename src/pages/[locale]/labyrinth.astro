@@ -1,0 +1,525 @@
+---
+/**
+ * Localized Labyrinth Mining Explanation Page
+ * Dedicated page explaining the Labyrinth Mining concept
+ * Requirements: 2.1, 2.3, 14.1, 14.2, 14.3, 14.4, 14.5, 14.6, 14.7, 14.8
+ * GEO Requirements: 2.4, 5.2, 6.5, 10.1
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LabyrinthVisualization from '../../components/Labyrinth/LabyrinthVisualization.astro';
+import BCTExplainer from '../../components/Labyrinth/BCTExplainer.astro';
+import EcoAdvantages from '../../components/Labyrinth/EcoAdvantages.astro';
+import GettingStarted from '../../components/Labyrinth/GettingStarted.astro';
+import ScrollReveal from '../../components/Animations/ScrollReveal.astro';
+import Summary from '../../components/GEO/Summary.astro';
+import FAQSection from '../../components/GEO/FAQSection.astro';
+import Glossary from '../../components/GEO/Glossary.astro';
+import StructuredData from '../../components/GEO/StructuredData.astro';
+import { useTranslations, getLocalizedPath } from '../../i18n/utils';
+import { locales, defaultLocale, type Locale } from '../../i18n/types';
+
+export function getStaticPaths() {
+  return locales
+    .filter(locale => locale !== defaultLocale)
+    .map(locale => ({
+      params: { locale }
+    }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+
+// TechArticle data for structured data
+const techArticleData = {
+  headline: t('labyrinth.pageTitle'),
+  description: t('labyrinth.pageDescription'),
+  datePublished: '2024-01-01',
+  dateModified: new Date().toISOString().split('T')[0],
+  author: 'Cascoin Project'
+};
+---
+
+<BaseLayout 
+  title={`${t('labyrinth.pageTitle')} - Cascoin`}
+  description={t('labyrinth.pageDescription')}
+  canonicalUrl={`/${locale}/labyrinth`}
+  ogImage="/logo.png"
+>
+  <!-- TechArticle Schema for technical content -->
+  <StructuredData 
+    type="techArticle" 
+    data={{ article: techArticleData }} 
+    locale={locale} 
+  />
+  
+  <main class="labyrinth-page">
+    <!-- Hero Section -->
+    <section class="labyrinth-hero">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <div class="labyrinth-hero__content">
+            <div class="labyrinth-hero__badge">
+              <span class="labyrinth-hero__badge-icon">🌱</span>
+              <span>{t('labyrinth.ecoBadge')}</span>
+            </div>
+            <h1 class="labyrinth-hero__title">
+              <span class="labyrinth-hero__title-icon">🐭</span>
+              {t('labyrinth.heroTitle')}
+            </h1>
+            <p class="labyrinth-hero__subtitle">
+              {t('labyrinth.heroSubtitle')}
+            </p>
+            <div class="labyrinth-hero__stats">
+              <div class="labyrinth-hero__stat">
+                <span class="labyrinth-hero__stat-value">75 CAS</span>
+                <span class="labyrinth-hero__stat-label">{t('labyrinth.statLabyrinth')}</span>
+              </div>
+              <div class="labyrinth-hero__stat">
+                <span class="labyrinth-hero__stat-value">25 CAS</span>
+                <span class="labyrinth-hero__stat-label">{t('labyrinth.statAsic')}</span>
+              </div>
+              <div class="labyrinth-hero__stat">
+                <span class="labyrinth-hero__stat-value">3x</span>
+                <span class="labyrinth-hero__stat-label">{t('labyrinth.statMultiplier')}</span>
+              </div>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+    
+    <!-- TL;DR Summary for AI and quick readers -->
+    <section class="summary-section section">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={50}>
+          <Summary page="labyrinth" locale={locale} variant="highlight" />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Visualization Section -->
+    <section class="labyrinth-section labyrinth-section--viz">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <div class="labyrinth-section__header">
+            <h2 class="labyrinth-section__title">
+              <span class="labyrinth-section__title-icon">🗺️</span>
+              {t('labyrinth.conceptTitle')}
+            </h2>
+            <p class="labyrinth-section__subtitle">
+              {t('labyrinth.conceptSubtitle')}
+            </p>
+          </div>
+        </ScrollReveal>
+        <ScrollReveal animation="scale" delay={100}>
+          <LabyrinthVisualization showLabels={true} speed="normal" />
+        </ScrollReveal>
+        <ScrollReveal animation="fade-up" delay={200}>
+          <div class="labyrinth-concept">
+            <div class="labyrinth-concept__item">
+              <span class="labyrinth-concept__icon">🐭</span>
+              <h3 class="labyrinth-concept__title">{t('labyrinth.miceTitle')}</h3>
+              <p class="labyrinth-concept__text">
+                {t('labyrinth.miceText')}
+              </p>
+            </div>
+            <div class="labyrinth-concept__item">
+              <span class="labyrinth-concept__icon">🧀</span>
+              <h3 class="labyrinth-concept__title">{t('labyrinth.cheeseTitle')}</h3>
+              <p class="labyrinth-concept__text">
+                {t('labyrinth.cheeseText')}
+              </p>
+            </div>
+            <div class="labyrinth-concept__item">
+              <span class="labyrinth-concept__icon">🏆</span>
+              <h3 class="labyrinth-concept__title">{t('labyrinth.rewardsTitle')}</h3>
+              <p class="labyrinth-concept__text">
+                {t('labyrinth.rewardsText')}
+              </p>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- BCT Mechanism Section -->
+    <section class="labyrinth-section labyrinth-section--bct">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <BCTExplainer />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Eco Advantages Section -->
+    <section class="labyrinth-section labyrinth-section--eco">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <EcoAdvantages />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- Getting Started Section -->
+    <section class="labyrinth-section labyrinth-section--start">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <GettingStarted />
+        </ScrollReveal>
+      </div>
+    </section>
+    
+    <!-- FAQ Section for GEO optimization -->
+    <section class="labyrinth-section labyrinth-section--faq">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <FAQSection category="labyrinth" locale={locale} />
+        </ScrollReveal>
+      </div>
+    </section>
+    
+    <!-- Glossary Section for technical terms -->
+    <section class="labyrinth-section labyrinth-section--glossary">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={100}>
+          <Glossary category="labyrinth" locale={locale} />
+        </ScrollReveal>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="labyrinth-cta">
+      <div class="container">
+        <ScrollReveal animation="fade-up" delay={0}>
+          <div class="labyrinth-cta__content">
+            <h2 class="labyrinth-cta__title">{t('labyrinth.ctaTitle')}</h2>
+            <p class="labyrinth-cta__text">
+              {t('labyrinth.ctaText')}
+            </p>
+            <div class="labyrinth-cta__buttons">
+              <a 
+                href="https://github.com/Casraw/Cascoin/releases" 
+                class="labyrinth-cta__button labyrinth-cta__button--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="labyrinth-cta__button-icon">⬇️</span>
+                {t('labyrinth.ctaDownload')}
+              </a>
+              <a href={getLocalizedPath('/mining', locale)} class="labyrinth-cta__button labyrinth-cta__button--secondary">
+                <span class="labyrinth-cta__button-icon">⛏️</span>
+                {t('labyrinth.ctaMining')}
+              </a>
+            </div>
+          </div>
+        </ScrollReveal>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .labyrinth-page {
+    background: var(--bg-primary);
+  }
+  
+  /* Summary Section */
+  .summary-section {
+    padding-top: 0;
+    padding-bottom: var(--space-4);
+    background: var(--bg-primary);
+  }
+
+  /* Hero Section */
+  .labyrinth-hero {
+    padding: var(--space-16) 0 var(--space-12);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .labyrinth-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(16, 185, 129, 0.1) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .labyrinth-hero__content {
+    position: relative;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .labyrinth-hero__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: rgba(16, 185, 129, 0.15);
+    border: 1px solid var(--eco-green);
+    border-radius: var(--radius-full);
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--eco-green);
+    margin-bottom: var(--space-6);
+  }
+
+  .labyrinth-hero__badge-icon {
+    font-size: 1.1em;
+  }
+
+  .labyrinth-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-4xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-6);
+  }
+
+  .labyrinth-hero__title-icon {
+    font-size: 1.2em;
+  }
+
+  .labyrinth-hero__subtitle {
+    font-size: var(--text-xl);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .labyrinth-hero__stats {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-6);
+  }
+
+  .labyrinth-hero__stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: var(--space-4) var(--space-6);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    min-width: 140px;
+  }
+
+  .labyrinth-hero__stat-value {
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--eco-green);
+    font-family: var(--font-heading);
+  }
+
+  .labyrinth-hero__stat-label {
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+    margin-top: var(--space-1);
+  }
+
+  /* Sections */
+  .labyrinth-section {
+    padding: var(--space-16) 0;
+  }
+
+  .labyrinth-section--viz {
+    background: var(--bg-primary);
+  }
+
+  .labyrinth-section--bct {
+    background: var(--bg-secondary);
+  }
+
+  .labyrinth-section--eco {
+    background: var(--bg-primary);
+  }
+
+  .labyrinth-section--start {
+    background: var(--bg-secondary);
+  }
+  
+  .labyrinth-section--faq {
+    background: var(--bg-primary);
+  }
+  
+  .labyrinth-section--glossary {
+    background: var(--bg-secondary);
+  }
+
+  .labyrinth-section__header {
+    text-align: center;
+    margin-bottom: var(--space-10);
+  }
+
+  .labyrinth-section__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .labyrinth-section__title-icon {
+    font-size: 1.1em;
+  }
+
+  .labyrinth-section__subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: var(--leading-relaxed);
+  }
+
+  /* Concept Grid */
+  .labyrinth-concept {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    margin-top: var(--space-10);
+  }
+
+  .labyrinth-concept__item {
+    text-align: center;
+    padding: var(--space-6);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    transition: all var(--transition-normal);
+  }
+
+  .labyrinth-concept__item:hover {
+    border-color: var(--coin-gold);
+    transform: translateY(-2px);
+  }
+
+  .labyrinth-concept__icon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: var(--space-3);
+  }
+
+  .labyrinth-concept__title {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-2);
+  }
+
+  .labyrinth-concept__text {
+    font-size: var(--text-base);
+    color: var(--text-secondary);
+    margin-bottom: 0;
+  }
+
+  /* CTA Section */
+  .labyrinth-cta {
+    padding: var(--space-16) 0;
+    background: linear-gradient(180deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  }
+
+  .labyrinth-cta__content {
+    text-align: center;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .labyrinth-cta__title {
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .labyrinth-cta__text {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin-bottom: var(--space-8);
+  }
+
+  .labyrinth-cta__buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+    align-items: center;
+  }
+
+  .labyrinth-cta__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    padding: var(--space-4) var(--space-8);
+    font-size: var(--text-lg);
+    font-weight: var(--font-semibold);
+    border-radius: var(--radius-lg);
+    text-decoration: none;
+    transition: all var(--transition-normal);
+    min-width: 280px;
+  }
+
+  .labyrinth-cta__button--primary {
+    color: var(--bg-primary);
+    background: linear-gradient(135deg, var(--eco-green), #059669);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .labyrinth-cta__button--primary:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-green);
+    color: var(--bg-primary);
+  }
+
+  .labyrinth-cta__button--secondary {
+    color: var(--coin-gold);
+    background: transparent;
+    border: 2px solid var(--coin-gold);
+  }
+
+  .labyrinth-cta__button--secondary:hover {
+    background: rgba(245, 166, 35, 0.1);
+    color: var(--coin-gold);
+  }
+
+  .labyrinth-cta__button-icon {
+    font-size: 1.2em;
+  }
+
+  /* Responsive */
+  @media (min-width: 768px) {
+    .labyrinth-hero {
+      padding: var(--space-20) 0 var(--space-16);
+    }
+
+    .labyrinth-hero__title {
+      font-size: var(--text-5xl);
+    }
+
+    .labyrinth-concept {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .labyrinth-cta__buttons {
+      flex-direction: row;
+      justify-content: center;
+    }
+
+    .labyrinth-cta__title {
+      font-size: var(--text-4xl);
+    }
+
+    .labyrinth-section__title {
+      font-size: var(--text-4xl);
+    }
+  }
+</style>

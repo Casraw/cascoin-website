@@ -1,0 +1,170 @@
+---
+/**
+ * Tokenomics Component
+ * 
+ * Displays core Cascoin tokenomics/blockchain parameters.
+ * Data sourced from the Cascoin Core consensus parameters (chainparams.cpp,
+ * validation.cpp, amount.h).
+ */
+import { useTranslations } from '../../i18n/utils';
+import type { Locale } from '../../i18n/types';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+
+const stats = [
+  { icon: '🪙', labelKey: 'tokenomics.maxSupply', value: '84,000,000', unit: 'CAS' },
+  { icon: '⛏️', labelKey: 'tokenomics.blockReward', value: '50', unit: 'CAS' },
+  { icon: '⏱️', labelKey: 'tokenomics.blockTime', value: '2.5', unitKey: 'tokenomics.minutes' },
+  { icon: '📉', labelKey: 'tokenomics.halving', value: '840,000', unitKey: 'tokenomics.blocks' },
+  { icon: '🐭', labelKey: 'tokenomics.labyrinthReward', value: '75', unit: 'CAS' },
+  { icon: '🔨', labelKey: 'tokenomics.powReward', value: '25', unit: 'CAS' },
+  { icon: '🔄', labelKey: 'tokenomics.retarget', value: 'LWMA', unitKey: 'tokenomics.perBlock' },
+  { icon: '🚀', labelKey: 'tokenomics.launch', value: '2025', unitKey: 'tokenomics.launchDate' },
+];
+---
+
+<section class="tokenomics">
+  <div class="tokenomics__header">
+    <h2 class="tokenomics__title">{t('tokenomics.title')}</h2>
+    <p class="tokenomics__subtitle">{t('tokenomics.subtitle')}</p>
+  </div>
+
+  <div class="tokenomics__grid">
+    {stats.map(stat => (
+      <div class="tokenomics__card">
+        <span class="tokenomics__icon">{stat.icon}</span>
+        <div class="tokenomics__value">
+          {stat.value}
+          <span class="tokenomics__unit">{stat.unitKey ? t(stat.unitKey) : stat.unit}</span>
+        </div>
+        <div class="tokenomics__label">{t(stat.labelKey)}</div>
+      </div>
+    ))}
+  </div>
+
+  <div class="tokenomics__consensus">
+    <span class="tokenomics__consensus-icon">⚙️</span>
+    <div>
+      <strong class="tokenomics__consensus-title">{t('tokenomics.consensusTitle')}</strong>
+      <p class="tokenomics__consensus-text">{t('tokenomics.consensusText')}</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .tokenomics {
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .tokenomics__header {
+    text-align: center;
+    margin-bottom: var(--space-8);
+  }
+
+  .tokenomics__title {
+    font-size: var(--text-3xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-3);
+  }
+
+  .tokenomics__subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .tokenomics__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+    margin-bottom: var(--space-8);
+  }
+
+  .tokenomics__card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5) var(--space-4);
+    text-align: center;
+    transition: transform var(--transition-normal), border-color var(--transition-normal);
+  }
+
+  .tokenomics__card:hover {
+    transform: translateY(-4px);
+    border-color: var(--cheese-yellow);
+  }
+
+  .tokenomics__icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: var(--space-3);
+  }
+
+  .tokenomics__value {
+    font-family: var(--font-heading);
+    font-size: var(--text-2xl);
+    font-weight: var(--font-bold);
+    color: var(--cheese-yellow);
+    line-height: 1.1;
+    margin-bottom: var(--space-2);
+  }
+
+  .tokenomics__unit {
+    display: block;
+    font-size: var(--text-sm);
+    font-weight: var(--font-medium);
+    color: var(--text-secondary);
+    margin-top: var(--space-1);
+  }
+
+  .tokenomics__label {
+    font-size: var(--text-sm);
+    color: var(--text-secondary);
+  }
+
+  .tokenomics__consensus {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-4);
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-left: 4px solid var(--cheese-yellow);
+    border-radius: var(--radius-lg);
+    padding: var(--space-5) var(--space-6);
+  }
+
+  .tokenomics__consensus-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .tokenomics__consensus-title {
+    display: block;
+    color: var(--text-primary);
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-2);
+  }
+
+  .tokenomics__consensus-text {
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+    margin: 0;
+  }
+
+  @media (min-width: 768px) {
+    .tokenomics__grid {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .tokenomics__title {
+      font-size: var(--text-4xl);
+    }
+  }
+</style>

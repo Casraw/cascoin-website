@@ -1,0 +1,776 @@
+{
+  "tokenomics": {
+    "title": "トークノミクス",
+    "subtitle": "Cascoinブロックチェーンの主要な経済パラメータ",
+    "maxSupply": "最大供給量",
+    "blockReward": "基本ブロック報酬",
+    "blockTime": "ブロック生成時間",
+    "halving": "半減期",
+    "labyrinthReward": "迷路報酬",
+    "powReward": "PoW報酬",
+    "retarget": "難易度調整",
+    "launch": "メインネット開始",
+    "minutes": "分",
+    "blocks": "ブロック (~4年)",
+    "days": "日",
+    "perBlock": "ブロックごと（90ブロック期間）",
+    "launchDate": "4月13日",
+    "consensusTitle": "ハイブリッドコンセンサス",
+    "consensusText": "Cascoinはプルーフ・オブ・ワーク（SHA-256dとMinotaurX）とエコロジカルな迷路アルゴリズムを組み合わせています。迷路でマイニングされたブロックは75 CAS、PoWブロックは25 CASを獲得し、省エネマイニングを奨励します。プレマインなし。"
+  },
+  "meta": {
+    "title": "Cascoin - 猫、コイン、チーズ、迷路のネズミ",
+    "description": "Cascoinは、猫-チーズ-ネズミ-迷路というユニークなテーマを持つオープンソースの暗号通貨プロジェクトです。エコロジカルな迷路マイニングを発見し、コミュニティに参加しましょう。"
+  },
+  "nav": {
+    "home": "ホーム",
+    "mining": "マイニング",
+    "roadmap": "ロードマップ",
+    "labyrinth": "迷路",
+    "blog": "ブログ",
+    "impressum": "法的通知",
+    "datenschutz": "プライバシー",
+    "menuOpen": "メニューを開く",
+    "menuClose": "メニューを閉じる",
+    "homeAriaLabel": "Cascoinホーム",
+    "discordAriaLabel": "Discordコミュニティに参加"
+  },
+  "hero": {
+    "title": "Cascoin",
+    "subtitle": "猫、コイン、チーズ、迷路のネズミ",
+    "cta": "ウォレットをダウンロード",
+    "startMining": "マイニングを開始",
+    "joinDiscord": "Discordに参加",
+    "logoAlt": "Cascoinロゴ",
+    "badges": {
+      "ecological": "エコロジカル",
+      "openSource": "オープンソース",
+      "labyrinthMining": "迷路マイニング"
+    },
+    "scrollMore": "もっと見る"
+  },
+  "home": {
+    "mazeDemoTitle": "迷路のネズミ",
+    "mazeDemoSubtitle": "ネズミが迷路を進み、チーズを集める様子を見てください - 迷路マイニングと同じです！",
+    "mazeDemoCta": "迷路マイニングについて詳しく"
+  },
+  "features": {
+    "miningOptions": {
+      "title": "マイニングオプション",
+      "subtitle": "マイニングアルゴリズムを選択し、Cascoinネットワークの一員になりましょう"
+    },
+    "labyrinth": {
+      "title": "迷路マイニング",
+      "description": "より高い報酬を得られるエコロジカルなマイニング。ネズミが迷路を進み、コインを獲得します。",
+      "badge": "おすすめ",
+      "link": "詳しく見る"
+    },
+    "minotaurx": {
+      "title": "MinotaurXマイニング",
+      "description": "低消費電力のCPUフレンドリーなマイニング。初心者に最適です。",
+      "link": "マイニングを開始"
+    },
+    "sha256": {
+      "title": "SHA-256マイニング",
+      "description": "経験豊富なマイナー向けの高ハッシュパワーASICマイニング。",
+      "link": "マイニングを開始"
+    },
+    "community": {
+      "title": "コミュニティとオープンソース",
+      "subtitle": "コミュニティによって支えられる透明なプロジェクト"
+    },
+    "openSource": {
+      "title": "オープンソース",
+      "description": "Cascoinは完全にオープンソースです。すべてのコードは公開され、検証可能です。",
+      "link": "コードを見る"
+    },
+    "soloDeveloper": {
+      "title": "個人開発者プロジェクト",
+      "description": "Cascoinは一人の開発者によって運営されています。コミュニティの協力を歓迎します！",
+      "link": "貢献する"
+    },
+    "blockExplorer": {
+      "title": "ブロックエクスプローラー",
+      "description": "Casplorerでトランザクションを追跡し、ブロックチェーンを探索しましょう。",
+      "link": "エクスプローラーを開く"
+    },
+    "disclaimer": "注意：暗号通貨は変動性があり、リスクを伴います。Cascoinは価格の約束や投資アドバイスを行いません。失っても良い金額のみを投資してください。"
+  },
+  "mining": {
+    "hero": {
+      "title": "Cascoinマイニング",
+      "subtitle": "Cascoinネットワークの一員となり、コインを獲得しましょう。従来のASICマイニングから革新的でエコロジカルな迷路マイニングまで、3つのマイニングアルゴリズムから選択できます。",
+      "badges": {
+        "ecological": "エコオプション",
+        "labyrinth": "迷路マイニング",
+        "rewards": "より高い報酬"
+      }
+    },
+    "comparison": {
+      "title": "マイニングアルゴリズムの比較",
+      "subtitle": "あなたに最適なマイニングアルゴリズムを選択してください。最高の報酬と最小の環境負荷のために、迷路マイニングをお勧めします。",
+      "legend": {
+        "eco": "エコ",
+        "ecoDescription": "環境に優しいアルゴリズム",
+        "recommended": "おすすめ",
+        "recommendedDescription": "新しいマイナーに最適な選択"
+      }
+    },
+    "algorithms": {
+      "sha256": {
+        "name": "SHA-256",
+        "description": "専用ハードウェアで最大効率を実現する高ハッシュパワーASICマイニング。",
+        "pros": ["高いハッシュレートが可能", "確立されたハードウェアが利用可能", "実績のある技術"],
+        "cons": ["高い消費電力", "高価なASICハードウェアが必要", "環境に優しくない"],
+        "rewards": "25 CAS/ブロック"
+      },
+      "minotaurx": {
+        "name": "MinotaurX",
+        "description": "低消費電力のCPUフレンドリーなマイニング。初心者に最適です。",
+        "pros": ["参入障壁が低い", "低消費電力", "どのPCでもマイニング可能"],
+        "cons": ["ハッシュレートが低い", "ASICより収益性が低い"],
+        "rewards": "25 CAS/ブロック"
+      },
+      "labyrinth": {
+        "name": "迷路",
+        "description": "3倍の報酬を得られるエコロジカルなネズミマイニング。Cascoinマイニングの未来。",
+        "pros": ["ブロックあたり75 CAS（3倍！）", "非常に環境に優しい", "ユニークなコンセプト", "最低のエネルギー消費"],
+        "cons": ["より複雑なセットアップ", "BCTの理解が必要"],
+        "rewards": "75 CAS/ブロック"
+      }
+    },
+    "guides": {
+      "title": "マイニングガイド",
+      "subtitle": "各マイニングタイプのステップバイステップガイド。今日からCascoinマイニングを始めましょう！",
+      "steps": "ステップ：",
+      "downloadWallet": "ウォレットをダウンロード",
+      "miningPool": "マイニングプール",
+      "learnMore": "詳しく見る",
+      "difficulty": {
+        "easy": "簡単",
+        "medium": "中級",
+        "advanced": "上級"
+      },
+      "labyrinth": {
+        "title": "迷路マイニング",
+        "description": "迷路のネズミシステムによるエコロジカルなマイニングで、より高い報酬を獲得。",
+        "steps": [
+          "Cascoin Coreウォレットをダウンロードしてインストール",
+          "ウォレットを完全に同期させる",
+          "ウォレットで「迷路マイニング」を有効化",
+          "BCT（Bee Creation Transaction）を作成",
+          "ネズミを迷路で移動させる",
+          "成熟期間後に報酬を受け取る"
+        ]
+      },
+      "minotaurx": {
+        "title": "MinotaurX CPUマイニング",
+        "description": "どのコンピューターでも使えるCPUフレンドリーなマイニング。初心者に最適。",
+        "steps": [
+          "Cascoin Coreウォレットをダウンロードしてインストール",
+          "マイニングソフトウェア（例：cpuminer）をインストール",
+          "プールアドレスとワーカーを設定",
+          "MinotaurXアルゴリズムでマイニングを開始",
+          "ウォレットで報酬を受け取る"
+        ]
+      },
+      "sha256": {
+        "title": "SHA-256 ASICマイニング",
+        "description": "専用ASICハードウェアによる高性能マイニング。",
+        "steps": [
+          "ASICマイナー（SHA-256互換）を入手",
+          "Cascoinウォレットアドレスを作成",
+          "ASICマイナーをプールに接続",
+          "プール設定を構成",
+          "マイニングを開始してハッシュレートを監視",
+          "定期的な支払いを設定"
+        ]
+      },
+      "poolInfo": {
+        "title": "マイニングプール統計",
+        "description": "miningpoolstats.streamでSHA-256とMinotaurXの最適なマイニングプールを見つけましょう。",
+        "minotaurxPools": "MinotaurXプール",
+        "sha256Pools": "SHA-256プール"
+      }
+    },
+    "cta": {
+      "title": "マイニングの準備はできましたか？",
+      "subtitle": "Cascoinウォレットをダウンロードして、今日からマイニングを始めましょう。最高の報酬を得るには、迷路マイニングをお勧めします。",
+      "downloadWallet": "ウォレットをダウンロード",
+      "exploreLabyrinth": "迷路マイニングを探索"
+    }
+  },
+  "labyrinth": {
+    "hero": {
+      "badge": "エコロジカルマイニング",
+      "title": "迷路マイニング",
+      "subtitle": "Cascoinマイニングの未来：環境に優しく、革新的で、より高い報酬。ネズミを迷路で移動させ、チーズを集めてコイン報酬を獲得しましょう。",
+      "stats": {
+        "labyrinthReward": "迷路報酬",
+        "asicReward": "ASIC報酬",
+        "moreReward": "より多くの報酬"
+      }
+    },
+    "concept": {
+      "title": "迷路コンセプト",
+      "subtitle": "ネズミが迷路を進み、チーズ（報酬）を集める様子を見てください。各ネズミはネットワーク内のあなたのマイニング活動を表しています。",
+      "mice": {
+        "title": "ネズミ",
+        "description": "あなたのマイニングユニット。各ネズミは独立して迷路を進みます。"
+      },
+      "cheese": {
+        "title": "チーズ",
+        "description": "迷路の報酬。ネズミがチーズを見つけると、コインを受け取ります。"
+      },
+      "rewards": {
+        "title": "報酬",
+        "description": "従来のマイニングより高い報酬 - そしてより環境に優しい！"
+      }
+    },
+    "cta": {
+      "title": "迷路マイニングの準備はできましたか？",
+      "subtitle": "Cascoinで最もエコロジカルで報酬の高いマイニングアルゴリズムを今すぐ始めましょう。",
+      "downloadWallet": "ウォレットをダウンロード",
+      "allMiningOptions": "すべてのマイニングオプション"
+    }
+  },
+  "roadmap": {
+    "hero": {
+      "title": "Cascoinロードマップ",
+      "subtitle": "開発の迷路を進むネズミの旅を追いかけましょう。完了したマイルストーンからエキサイティングな将来の機能まで。",
+      "legend": {
+        "completed": "完了",
+        "inProgress": "開発中",
+        "testnet": "テストネット",
+        "planned": "計画中"
+      }
+    },
+    "cta": {
+      "title": "ネズミを助けよう！",
+      "subtitle": "Cascoinは一人の開発者によって運営されるオープンソースプロジェクトです。コミュニティの協力を歓迎します！コードをチェックして開発に貢献してください。",
+      "codeberg": "Codebergリポジトリ",
+      "github": "GitHubリリース"
+    }
+  },
+  "footer": {
+    "description": "猫-チーズ-ネズミ-迷路というユニークなテーマを持つオープンソース暗号通貨。",
+    "legal": "法的情報",
+    "community": "コミュニティ",
+    "copyright": "© {year} Cascoinプロジェクト。MITライセンスのオープンソース。",
+    "disclaimer": "暗号通貨にはリスクがあります。投資アドバイスではありません。",
+    "links": {
+      "impressum": "法的通知",
+      "datenschutz": "プライバシー",
+      "discord": "Discord",
+      "codeberg": "Codeberg",
+      "github": "GitHubリリース",
+      "explorer": "ブロックエクスプローラー",
+      "pool": "マイニングプール"
+    }
+  },
+  "cookie": {
+    "title": "Cookie設定",
+    "description": "ウェブサイトでの体験を向上させるためにCookieを使用しています。一部のCookieは基本機能に必要であり、他のCookieはウェブサイトの分析と改善に役立ちます。",
+    "acceptAll": "すべて受け入れる",
+    "acceptNecessary": "必要なもののみ",
+    "settings": "設定",
+    "savePreferences": "設定を保存",
+    "close": "閉じる",
+    "learnMore": "詳細を見る",
+    "footer": {
+      "privacy": "プライバシーポリシー",
+      "impressum": "法的通知"
+    },
+    "sections": {
+      "usage": {
+        "title": "Cookieの使用",
+        "description": "ウェブサイトの基本機能を確保し、ブラウジング体験を向上させるためにCookieを使用しています。各カテゴリを有効または無効にすることができます。"
+      },
+      "necessary": {
+        "title": "必要なCookie",
+        "description": "これらのCookieはウェブサイトの基本機能に必要であり、無効にすることはできません。個人を特定できる情報は保存されません。"
+      },
+      "analytics": {
+        "title": "分析Cookie",
+        "description": "これらのCookieは、訪問者がウェブサイトとどのように対話するかを理解するのに役立ちます。すべてのデータは匿名で収集されます。IP匿名化を使用したGoogle Analyticsを使用しています。"
+      },
+      "moreInfo": {
+        "title": "詳細情報",
+        "description": "Cookieポリシーについてご質問がある場合は、法的通知に記載されている連絡先からお問い合わせください。"
+      }
+    }
+  },
+  "impressum": {
+    "title": "法的通知",
+    "subtitle": "§ 5 TMGに基づく法的情報",
+    "openSourceProject": {
+      "title": "🐱 オープンソースプロジェクト",
+      "content": "Cascoinは一人の開発者によって運営される独立したオープンソースプロジェクトです。商業的な意図のないコミュニティプロジェクトです。すべてのソースコードは公開されており、誰でもプロジェクトに貢献できます。"
+    },
+    "contact": {
+      "title": "連絡先",
+      "description": "オープンソースプラットフォームを通じた連絡を推奨します：",
+      "codeberg": "Codebergリポジトリ（Issues & Discussions）",
+      "github": "GitHubリポジトリ"
+    },
+    "liability": {
+      "title": "免責事項",
+      "contentTitle": "コンテンツの責任",
+      "contentText": "当サイトのコンテンツは細心の注意を払って作成されています。ただし、コンテンツの正確性、完全性、適時性を保証することはできません。",
+      "linksTitle": "リンクの責任",
+      "linksText": "当サイトには第三者の外部ウェブサイトへのリンクが含まれており、そのコンテンツに対する影響力はありません。したがって、これらの外部コンテンツに対する責任を負うことはできません。"
+    },
+    "copyright": {
+      "title": "著作権",
+      "text": "サイト運営者がこれらのページで作成したコンテンツと作品は、ドイツの著作権法の対象となります。"
+    },
+    "sourceCode": {
+      "title": "ソースコードとコミュニティ",
+      "description": "オープンソースプロジェクトとして、すべてのソースコードは公開されています。コミュニティの貢献を歓迎します！"
+    },
+    "riskWarning": {
+      "title": "⚠️ リスク警告",
+      "content": "暗号通貨は非常に変動性が高く、重大なリスクを伴います。暗号通貨の取引は投資資本の完全な損失につながる可能性があります。このウェブサイトは投資アドバイスを構成するものではなく、暗号通貨の売買を推奨するものではありません。失っても良い金額のみを投資してください。"
+    }
+  },
+  "datenschutz": {
+    "title": "プライバシーポリシー",
+    "subtitle": "GDPRに基づく個人データの処理に関する情報",
+    "overview": {
+      "title": "1. プライバシーの概要",
+      "generalInfo": "一般情報",
+      "generalInfoText": "以下の情報は、このウェブサイトを訪問した際に個人データに何が起こるかの簡単な概要を提供します。",
+      "dataCollection": "このウェブサイトでのデータ収集",
+      "responsible": "このウェブサイトでのデータ収集の責任者は誰ですか？",
+      "responsibleText": "このウェブサイトでのデータ処理はウェブサイト運営者によって行われます。",
+      "howCollected": "どのようにデータを収集しますか？",
+      "howCollectedText": "あなたがデータを提供した場合に収集されます。その他のデータは、ウェブサイトを訪問した際にITシステムによって自動的に収集されます。",
+      "purpose": "データを何に使用しますか？",
+      "purposeText": "データの一部は、ウェブサイトのエラーのない提供を確保するために収集されます。"
+    },
+    "hosting": {
+      "title": "2. ホスティング",
+      "text": "このウェブサイトは自社サーバーで運営されています。データ処理はドイツ/EU内でのみ行われます。"
+    },
+    "rights": {
+      "title": "6. あなたの権利",
+      "description": "個人データに関して以下の権利があります：",
+      "access": "アクセス権",
+      "rectification": "訂正権",
+      "erasure": "消去権",
+      "restriction": "処理制限権",
+      "portability": "データポータビリティ権",
+      "objection": "異議申立権"
+    },
+    "cookieSettings": {
+      "title": "7. Cookie設定の変更",
+      "description": "以下のボタンをクリックすることで、いつでもCookie設定を変更できます：",
+      "button": "🍪 Cookie設定を開く"
+    },
+    "cryptoWarning": {
+      "title": "⚠️ 暗号通貨に関する注意",
+      "content": "このウェブサイトはオープンソースプロジェクトCascoinに関する情報を提供しています。暗号通貨は非常に変動性が高く、重大なリスクを伴います。このウェブサイトは投資アドバイスを構成するものではありません。"
+    }
+  },
+  "miningCard": {
+    "energyConsumption": "エネルギー消費",
+    "energy": {
+      "high": "高",
+      "medium": "中",
+      "low": "低"
+    },
+    "rewards": "報酬",
+    "pros": "メリット",
+    "cons": "デメリット"
+  },
+  "milestoneCard": {
+    "features": "機能"
+  },
+  "roadmapData": {
+    "miceUpdate": {
+      "title": "マウスアップデート",
+      "description": "Qt6移行、用語Bees→Mice/Cheese",
+      "features": {
+        "qt6": "Qt6 GUI",
+        "terminology": "Mice/Cheese用語",
+        "buildSystem": "ビルドシステム更新"
+      }
+    },
+    "miceNft": {
+      "title": "マウスNFTシステム",
+      "description": "迷路内のマウスのトークン化",
+      "features": {
+        "tokenization": "NFTトークン化",
+        "transactions": "CASTOK/CASXFRトランザクション"
+      }
+    },
+    "bctDatabase": {
+      "title": "BCT永続データベース",
+      "description": "SQLiteベースのデータベース永続化",
+      "features": {
+        "sqlite": "SQLite統合",
+        "startup": "高速起動",
+        "reorg": "再編成処理"
+      }
+    },
+    "cvm": {
+      "title": "Cascoin仮想マシン",
+      "description": "スマートコントラクトプラットフォーム",
+      "features": {
+        "opcodes": "40+オペコード",
+        "gas": "ガス計測",
+        "leveldb": "LevelDB状態"
+      }
+    },
+    "wot": {
+      "title": "Web-of-Trust",
+      "description": "分散型レピュテーションシステム",
+      "features": {
+        "trustGraph": "トラストグラフ",
+        "reputation": "パーソナライズドレピュテーション",
+        "dao": "DAOガバナンス"
+      }
+    },
+    "l2": {
+      "title": "Layer 2スケーリング",
+      "description": "オフチェーンスケーリングソリューション",
+      "features": {
+        "stateChannels": "ステートチャネル",
+        "transactions": "高速トランザクション"
+      }
+    },
+    "ecosystem": {
+      "title": "エコシステム",
+      "description": "SDKとdApps",
+      "features": {
+        "jsSdk": "JavaScript SDK",
+        "pythonSdk": "Python SDK",
+        "dapps": "サンプルdApps"
+      }
+    },
+    "quantum": {
+      "title": "量子耐性",
+      "description": "ポスト量子暗号",
+      "features": {
+        "postQuantum": "ポスト量子アルゴリズム",
+        "hybridSignatures": "ハイブリッド署名",
+        "migration": "移行パス"
+      }
+    }
+  },
+  "common": {
+    "learnMore": "詳しく見る",
+    "downloadWallet": "ウォレットをダウンロード",
+    "viewCode": "コードを見る",
+    "contribute": "貢献する",
+    "openExplorer": "エクスプローラーを開く",
+    "recommended": "おすすめ",
+    "eco": "エコ",
+    "new": "新着",
+    "beta": "ベータ"
+  },
+  "labyrinthViz": {
+    "entry": "入口",
+    "reward": "報酬",
+    "yourMouse": "あなたのマウス"
+  },
+  "bctExplainer": {
+    "title": "BCTはどのように機能しますか？",
+    "subtitle": "BCT（Bee Creation Transaction）は、迷路でマウスを作成するために使用するメカニズムです。マイニングマウスのライフサイクルを理解しましょう。",
+    "phases": {
+      "creation": {
+        "title": "マウスを作成",
+        "description": "BCT（Bee Creation Transaction）を通じて新しいマウスを作成します。",
+        "details": {
+          "sendTransaction": "ネットワークに特別なトランザクションを送信",
+          "registered": "あなたのマウスが迷路に登録されます",
+          "uniqueId": "各マウスには固有のIDがあります"
+        },
+        "duration": "即時"
+      },
+      "maturity": {
+        "title": "成熟フェーズ",
+        "description": "マウスはチーズを集める前に成熟する必要があります。",
+        "details": {
+          "waitTime": "アクティベーションまでの待機時間",
+          "learning": "マウスが迷路を学習",
+          "ready": "成熟後：報酬の準備完了"
+        },
+        "duration": "約24-48時間"
+      },
+      "active": {
+        "title": "アクティブフェーズ",
+        "description": "マウスが迷路をナビゲートしてチーズを集めます。",
+        "details": {
+          "autoNavigation": "迷路内の自動ナビゲーション",
+          "cheeseRewards": "チーズ発見 = コイン報酬",
+          "higherRewards": "従来のマイニングより高い報酬"
+        },
+        "duration": "可変"
+      },
+      "expiration": {
+        "title": "有効期限",
+        "description": "一定時間後、マウスは期限切れになります。",
+        "details": {
+          "inactive": "有効期限後にマウスは非アクティブになります",
+          "rewardsKept": "収集した報酬は保持されます",
+          "createNew": "マイニングを続けるために新しいマウスを作成"
+        },
+        "duration": "約30日後"
+      }
+    },
+    "infoBox": {
+      "title": "知っておくと良いこと",
+      "text": "迷路に同時に複数のマウスを持つことができます。マウスが多いほど、潜在的な報酬も多くなります。BCTデータはSQLiteデータベースに永続的に保存されます（v3.2.x以降）。"
+    },
+    "technical": {
+      "title": "技術詳細",
+      "transactionType": "トランザクションタイプ",
+      "storage": "ストレージ",
+      "storageValue": "SQLiteベースの永続化",
+      "maturityTime": "成熟時間",
+      "maturityTimeValue": "ウォレットで設定可能",
+      "expiration": "有効期限",
+      "expirationValue": "有効期限後に自動"
+    }
+  },
+  "ecoAdvantages": {
+    "title": "なぜラビリンスマイニング？",
+    "subtitle": "ラビリンスマイニングはエコロジーと収益性を組み合わせています。従来のマイニングに対する利点を発見してください。",
+    "comparison": {
+      "highEnergy": "高エネルギー消費",
+      "minimalEnergy": "最小消費"
+    },
+    "ecoSection": {
+      "badge": "エコロジー",
+      "title": "環境メリット"
+    },
+    "rewardsSection": {
+      "badge": "報酬",
+      "title": "より高い報酬"
+    },
+    "eco": {
+      "minimalEnergy": {
+        "title": "最小エネルギー消費",
+        "description": "ラビリンスマイニングはSHA-256 ASICマイニングのエネルギーのほんの一部しか必要としません。電力を消費するハードウェアは不要です。",
+        "highlight": "-90%エネルギー"
+      },
+      "environmentFriendly": {
+        "title": "環境に優しい",
+        "description": "マイニング中のCO₂フットプリントを削減。ラビリンスマイニングはCascoinエコシステムで最もグリーンなオプションです。",
+        "highlight": "グリーンマイニング"
+      },
+      "noSpecialHardware": {
+        "title": "特別なハードウェア不要",
+        "description": "高価なASICやGPUは必要ありません。通常のコンピューターで十分です。",
+        "highlight": "どんなPCでも"
+      },
+      "quietCool": {
+        "title": "静かで涼しい",
+        "description": "うるさいファンなし、熱発生なし。気づかないマイニング。",
+        "highlight": "サイレントマイニング"
+      }
+    },
+    "rewards": {
+      "higherRewards": {
+        "title": "3倍高いコイン報酬",
+        "description": "ラビリンスマイニングはブロックあたり75 CASを提供し、SHA-256マイニングは25 CASのみです（最初の半減期前）。",
+        "highlight": "75 vs 25 CAS"
+      },
+      "betterRatio": {
+        "title": "より良い報酬/コスト比",
+        "description": "電気代削減 + 3倍の報酬 = あなたの最大利益。",
+        "highlight": "最大効率"
+      },
+      "fairDistribution": {
+        "title": "公平な分配",
+        "description": "迷路システムはすべての参加者への報酬のより公平な分配を保証します。",
+        "highlight": "フェアマイニング"
+      },
+      "futureProof": {
+        "title": "将来性",
+        "description": "ラビリンスマイニングはCascoinの未来です。早期採用者が最も恩恵を受けます。",
+        "highlight": "アーリーアダプター"
+      }
+    },
+    "stats": {
+      "labyrinth": "CASラビリンス",
+      "sha256": "CAS SHA-256",
+      "moreRewards": "より多くの報酬"
+    }
+  },
+  "gettingStarted": {
+    "title": "ラビリンスマイニングを始める",
+    "subtitle": "わずか数ステップでエコロジカルマイニングへ。このガイドに従って、最初のマウスを迷路に送りましょう。",
+    "steps": {
+      "download": {
+        "title": "Cascoinウォレットをダウンロード",
+        "description": "Cascoin Coreウォレットの最新バージョンをダウンロード。Windows、macOS、Linux対応。",
+        "action": "ダウンロード"
+      },
+      "sync": {
+        "title": "ブロックチェーンを同期",
+        "description": "ウォレットを起動し、ブロックチェーンが完全に同期されるまで待ちます。初回起動時は時間がかかる場合があります。"
+      },
+      "createMouse": {
+        "title": "マウスを作成（BCT）",
+        "description": "ウォレットの「ラビリンスマイニング」に移動し、BCT（Bee Creation Transaction）を通じて最初のマウスを作成します。"
+      },
+      "maturity": {
+        "title": "成熟フェーズを待つ",
+        "description": "マウスは報酬を集める前に成熟する必要があります。成熟フェーズは約24-48時間かかります。"
+      },
+      "rewards": {
+        "title": "報酬を集める",
+        "description": "成熟後、マウスは自動的に迷路をナビゲートし、あなたのためにチーズ（コイン報酬）を集めます。"
+      },
+      "repeat": {
+        "title": "繰り返す",
+        "description": "より多くの報酬のためにより多くのマウスを作成。マウスが多いほど、潜在的な報酬も多くなります！"
+      }
+    },
+    "miceNft": {
+      "title": "マウスNFTシステム",
+      "description": "v3.1.xの新機能：マウスをNFTとしてトークン化！マウスNFTシステムでは、マイニングマウスをユニークなトークンとして作成・取引できます。NFT操作にはCASTOK/CASXFRトランザクションを使用します。",
+      "features": {
+        "uniqueTokens": "ユニークなマウストークン",
+        "tradeable": "取引可能",
+        "onChain": "オンチェーン"
+      }
+    },
+    "tips": {
+      "title": "成功するラビリンスマイニングのヒント",
+      "startSmall": "2-3匹のマウスから始めて、徐々に数を増やしましょう。",
+      "watchExpiration": "マウスの有効期限に注意してください。",
+      "backupWallet": "定期的にウォレット（wallet.dat）をバックアップしてください。",
+      "keepUpdated": "ウォレットを最新の状態に保ってください。"
+    },
+    "resources": {
+      "title": "追加リソース",
+      "documentation": "Codebergのドキュメント",
+      "explorer": "ブロックエクスプローラー",
+      "miningPool": "マイニングプール"
+    }
+  },
+  "error404": {
+    "pageTitle": "ページが見つかりません",
+    "pageDescription": "お探しのページが見つかりませんでした。ネズミが迷路で迷子になりました！",
+    "title": "ネズミが迷子になりました！",
+    "description": "お探しのページは存在しないか、移動されました。私たちのネズミは迷路で迷子になり、見つけることができません。",
+    "backHome": "ホームに戻る",
+    "toLabyrinth": "迷路マイニングへ",
+    "helpfulLinks": "または以下のページをご覧ください："
+  },
+  "geo": {
+    "faq": {
+      "home": [
+        {
+          "question": "CasCoinとは何ですか？",
+          "answer": "CasCoinは、猫・チーズ・ネズミ・迷路をテーマにしたユニークなオープンソース暗号通貨です。従来のマイニングより3倍高い報酬を得られるエコロジカルな迷路マイニングを提供しています。"
+        },
+        {
+          "question": "CasCoinはどうやって入手できますか？",
+          "answer": "CasCoinはマイニングで獲得できます。3つの方法があります：迷路マイニング（推奨、75 CAS/ブロック）、MinotaurX CPUマイニング（25 CAS/ブロック）、SHA-256 ASICマイニング（25 CAS/ブロック）。"
+        },
+        {
+          "question": "CasCoinは環境に優しいですか？",
+          "answer": "はい、特に迷路マイニングは非常に環境に優しいです。従来のASICマイニングのほんの一部のエネルギーしか必要とせず、より高い報酬を提供します。"
+        },
+        {
+          "question": "CasCoinウォレットはどこでダウンロードできますか？",
+          "answer": "Cascoin Coreウォレットは GitHubで入手できます。Windows、macOS、Linux版があります。ダウンロードリンクはホームページにあります。"
+        }
+      ],
+      "labyrinth": [
+        {
+          "question": "迷路マイニングとは何ですか？",
+          "answer": "迷路マイニングは、仮想のネズミが迷路を移動してチーズ（報酬）を集めるエコロジカルなマイニングアルゴリズムです。ブロックあたり75 CAS - 他の方法の3倍の報酬を提供します。"
+        },
+        {
+          "question": "BCT（Bee Creation Transaction）とは何ですか？",
+          "answer": "BCTは迷路内でマイニングユニット（ネズミ）を作成するためのメカニズムです。新しいネズミを登録するために特別なトランザクションをネットワークに送信します。"
+        },
+        {
+          "question": "成熟フェーズはどのくらいかかりますか？",
+          "answer": "成熟フェーズは約24〜48時間かかります。この間、ネズミは報酬を集める前に迷路を学習します。"
+        },
+        {
+          "question": "複数のネズミを同時に持つことはできますか？",
+          "answer": "はい、迷路内に複数のネズミを同時に持つことができます。ネズミが多いほど、潜在的な報酬も多くなります。BCTデータはSQLiteデータベースに永続的に保存されます。"
+        },
+        {
+          "question": "ネズミはいつ期限切れになりますか？",
+          "answer": "ネズミは約30日後に期限切れになり、非アクティブになります。それまでに集めた報酬は保持されます。いつでも新しいネズミを作成できます。"
+        }
+      ],
+      "mining": [
+        {
+          "question": "最良のマイニング方法はどれですか？",
+          "answer": "迷路マイニングはブロックあたり75 CAS（他の方法の3倍）を提供し、最も環境に優しいです。すべてのユーザーに推奨されるマイニング方法です。"
+        },
+        {
+          "question": "マイニングに特別なハードウェアは必要ですか？",
+          "answer": "迷路マイニングとMinotaurXマイニングには、通常のコンピューターで十分です。SHA-256マイニングのみ、特別なASICハードウェアが必要です。"
+        },
+        {
+          "question": "マイニングを始めるにはどうすればいいですか？",
+          "answer": "Cascoin Coreウォレットをダウンロードし、ブロックチェーンを同期して、マイニング方法を選択します。迷路マイニングの場合は、ウォレットで有効にしてBCTを作成します。"
+        },
+        {
+          "question": "CasCoinのマイニングプールはありますか？",
+          "answer": "はい、SHA-256とMinotaurXのマイニングプールがあります。現在のプール統計はminingpoolstats.streamで確認できます。"
+        }
+      ]
+    },
+    "summary": {
+      "home": "CasCoinは、ユニークな迷路マイニングを備えたエコロジカルなオープンソース暗号通貨です。ネズミが仮想迷路を移動してチーズを集め、従来のマイニングより3倍高い報酬を獲得します。",
+      "labyrinth": "迷路マイニングはCasCoinの最もエコロジカルで報酬の高いマイニングアルゴリズムです。BCTでネズミを作成し、ブロックあたり75 CAS - SHA-256やMinotaurXの3倍のチーズを集めさせましょう。",
+      "mining": "CasCoinは3つのマイニング方法を提供：迷路（75 CAS/ブロック、エコロジカルで推奨）、MinotaurX（25 CAS/ブロック、CPU対応）、SHA-256（25 CAS/ブロック、ASICベース）。",
+      "roadmap": "CasCoinロードマップは、Mice UpdateやBCT Databaseなどの完了した機能、テストネットで稼働中のCVM、Web-of-Trust、Layer 2、量子耐性、計画されているエコシステム拡張を示しています。"
+    },
+    "glossary": {
+      "terms": [
+        {
+          "term": "CasCoin",
+          "definition": "猫・チーズ・ネズミ・迷路をテーマにしたエコロジカルなマイニングアプローチを持つオープンソース暗号通貨。"
+        },
+        {
+          "term": "迷路マイニング",
+          "definition": "仮想のネズミが迷路を移動してチーズを集める、3倍高い報酬（75 CAS/ブロック）を持つエコロジカルなマイニングアルゴリズム。"
+        },
+        {
+          "term": "BCT",
+          "definition": "Bee Creation Transaction - 特別なトランザクションを通じて迷路内でマイニングユニット（ネズミ）を作成するメカニズム。"
+        },
+        {
+          "term": "成熟",
+          "definition": "報酬を集める前のネズミの迷路内での成熟フェーズ（約24〜48時間）。"
+        },
+        {
+          "term": "MinotaurX",
+          "definition": "特別なハードウェアなしで初心者に最適な、低消費電力のCPU対応マイニングアルゴリズム（25 CAS/ブロック）。"
+        },
+        {
+          "term": "SHA-256",
+          "definition": "特別なハードウェアを必要とし、消費電力が高い従来のASICマイニングアルゴリズム（25 CAS/ブロック）。"
+        },
+        {
+          "term": "CVM",
+          "definition": "Cascoin Virtual Machine - 40以上のオペコードとガス計測を備えたCasCoin用スマートコントラクトプラットフォーム。"
+        },
+        {
+          "term": "Web-of-Trust",
+          "definition": "トラストグラフ、パーソナライズされた評判、DAOガバナンスを備えたCasCoin用分散型評判システム。"
+        },
+        {
+          "term": "Mice NFT",
+          "definition": "マイニングネズミをNFTとしてトークン化し、CASTOK/CASXFRトランザクションを介した取引を可能にするシステム。"
+        },
+        {
+          "term": "有効期限",
+          "definition": "迷路内のネズミの有効期限（約30日）、その後非アクティブになり、新しいものを作成する必要があります。"
+        }
+      ]
+    }
+  }
+}

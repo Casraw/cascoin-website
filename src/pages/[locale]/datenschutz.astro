@@ -1,0 +1,234 @@
+---
+/**
+ * Localized Datenschutz Page
+ * GDPR-compliant privacy policy page
+ * Requirements: 2.1, 2.3, 5.5, 8.2
+ */
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { useTranslations } from '../../i18n/utils';
+import { locales, defaultLocale, type Locale } from '../../i18n/types';
+
+export function getStaticPaths() {
+  return locales
+    .filter(locale => locale !== defaultLocale)
+    .map(locale => ({
+      params: { locale }
+    }));
+}
+
+const { locale } = Astro.params as { locale: Locale };
+const t = useTranslations(locale);
+---
+
+<BaseLayout 
+  title={`${t('datenschutz.pageTitle')} - Cascoin`}
+  description={t('datenschutz.pageDescription')}
+  canonicalUrl={`/${locale}/datenschutz`}
+  ogImage="/logo.png"
+>
+  <main class="legal-page">
+    <!-- Hero Section -->
+    <section class="legal-hero">
+      <div class="container">
+        <div class="legal-hero__content">
+          <h1 class="legal-hero__title">
+            <span class="legal-hero__title-icon">🔒</span>
+            {t('datenschutz.title')}
+          </h1>
+          <p class="legal-hero__subtitle">
+            {t('datenschutz.subtitle')}
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="legal-content">
+      <div class="container">
+        <div class="legal-card">
+          <article class="legal-article">
+            <section class="legal-section">
+              <h2 class="legal-section__title">{t('datenschutz.overviewTitle')}</h2>
+              
+              <h3 class="legal-section__subtitle">{t('datenschutz.generalInfoTitle')}</h3>
+              <div class="legal-section__content">
+                <p>{t('datenschutz.generalInfoText')}</p>
+              </div>
+
+              <h3 class="legal-section__subtitle">{t('datenschutz.dataCollectionTitle')}</h3>
+              <div class="legal-section__content">
+                <p set:html={t('datenschutz.dataCollectionText')} />
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">{t('datenschutz.hostingTitle')}</h2>
+              <div class="legal-section__content">
+                <p>{t('datenschutz.hostingText')}</p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">{t('datenschutz.cookiesTitle')}</h2>
+              <div class="legal-section__content">
+                <p>{t('datenschutz.cookiesText')}</p>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">{t('datenschutz.rightsTitle')}</h2>
+              <div class="legal-section__content">
+                <p>{t('datenschutz.rightsText')}</p>
+                <ul class="legal-list">
+                  <li>{t('datenschutz.rightAccess')}</li>
+                  <li>{t('datenschutz.rightRectification')}</li>
+                  <li>{t('datenschutz.rightErasure')}</li>
+                  <li>{t('datenschutz.rightRestriction')}</li>
+                  <li>{t('datenschutz.rightPortability')}</li>
+                  <li>{t('datenschutz.rightObjection')}</li>
+                </ul>
+              </div>
+            </section>
+
+            <section class="legal-section">
+              <h2 class="legal-section__title">{t('datenschutz.contactTitle')}</h2>
+              <div class="legal-section__content">
+                <p>
+                  <strong>Alexander Bergmann</strong><br>
+                  Quellenstraße 7a<br>
+                  c/o Impact Hub Stuttgart<br>
+                  70376 Stuttgart<br>
+                  {t('impressum.germany')}
+                </p>
+              </div>
+            </section>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
+
+<style>
+  .legal-page {
+    background: var(--bg-primary);
+    min-height: 100vh;
+  }
+
+  /* Hero Section */
+  .legal-hero {
+    padding: var(--space-16) 0 var(--space-8);
+    background: linear-gradient(180deg, var(--bg-secondary) 0%, var(--bg-primary) 100%);
+  }
+
+  .legal-hero__content {
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .legal-hero__title {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: var(--text-4xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-hero__title-icon {
+    font-size: 1.2em;
+  }
+
+  .legal-hero__subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-secondary);
+  }
+
+  /* Content Section */
+  .legal-content {
+    padding: var(--space-8) 0 var(--space-16);
+  }
+
+  .legal-card {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-xl);
+    padding: var(--space-8);
+  }
+
+  .legal-article {
+    color: var(--text-secondary);
+    line-height: var(--leading-relaxed);
+  }
+
+  .legal-section {
+    margin-bottom: var(--space-8);
+    padding-bottom: var(--space-8);
+    border-bottom: 1px solid var(--border-color);
+  }
+
+  .legal-section:last-child {
+    margin-bottom: 0;
+    padding-bottom: 0;
+    border-bottom: none;
+  }
+
+  .legal-section__title {
+    font-size: var(--text-xl);
+    color: var(--text-primary);
+    margin-bottom: var(--space-4);
+    font-weight: var(--font-semibold);
+  }
+
+  .legal-section__subtitle {
+    font-size: var(--text-lg);
+    color: var(--text-primary);
+    margin-top: var(--space-6);
+    margin-bottom: var(--space-3);
+    font-weight: var(--font-medium);
+  }
+
+  .legal-section__content p {
+    margin-bottom: var(--space-4);
+  }
+
+  .legal-section__content p:last-child {
+    margin-bottom: 0;
+  }
+
+  .legal-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-4) 0 0 0;
+  }
+
+  .legal-list li {
+    padding: var(--space-2) 0;
+    padding-left: var(--space-6);
+    position: relative;
+  }
+
+  .legal-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--eco-green);
+  }
+
+  @media (min-width: 768px) {
+    .legal-hero {
+      padding: var(--space-20) 0 var(--space-12);
+    }
+
+    .legal-hero__title {
+      font-size: var(--text-5xl);
+    }
+
+    .legal-card {
+      padding: var(--space-12);
+    }
+  }
+</style>
