@@ -276,7 +276,7 @@
     "planned": "Geplant",
     "ctaTitle": "Hilf den Mäusen!",
     "ctaText": "Cascoin ist ein Open-Source-Projekt, das von einem einzelnen Entwickler betrieben wird. Community-Hilfe ist immer willkommen! Schau dir den Code an und trage zur Entwicklung bei.",
-    "ctaCodeberg": "Codeberg Repository",
+    "ctaRepository": "GitHub Repository",
     "ctaGithub": "GitHub Releases",
     "hero": {
       "title": "Cascoin Roadmap",
@@ -291,7 +291,7 @@
     "cta": {
       "title": "Hilf den Mäusen!",
       "subtitle": "Cascoin ist ein Open-Source-Projekt, das von einem einzelnen Entwickler betrieben wird. Community-Hilfe ist immer willkommen! Schau dir den Code an und trage zur Entwicklung bei.",
-      "codeberg": "Codeberg Repository",
+      "repository": "GitHub Repository",
       "github": "GitHub Releases"
     }
   },
@@ -305,7 +305,7 @@
       "impressum": "Impressum",
       "datenschutz": "Datenschutz",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "GitHub Releases",
       "explorer": "Block Explorer",
       "pool": "Mining Pool"
@@ -381,7 +381,7 @@
     "contact": {
       "title": "Kontakt",
       "description": "Kontakt erfolgt bevorzugt über die Open-Source-Plattformen:",
-      "codeberg": "Codeberg Repository (Issues & Discussions)",
+      "repository": "GitHub Repository (Issues & Discussions)",
       "github": "GitHub Repository"
     },
     "liability": {
@@ -738,7 +738,7 @@
     },
     "resources": {
       "title": "Weitere Ressourcen",
-      "documentation": "Dokumentation auf Codeberg",
+      "documentation": "Dokumentation auf GitHub",
       "explorer": "Block Explorer",
       "miningPool": "Mining Pool"
     }

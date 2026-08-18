@@ -248,7 +248,7 @@
     "cta": {
       "title": "쥐들을 도와주세요!",
       "subtitle": "Cascoin은 한 명의 개발자가 운영하는 오픈소스 프로젝트입니다. 커뮤니티의 도움을 환영합니다! 코드를 확인하고 개발에 기여하세요.",
-      "codeberg": "Codeberg 저장소",
+      "repository": "GitHub 저장소",
       "github": "GitHub 릴리스"
     }
   },
@@ -262,7 +262,7 @@
       "impressum": "법적 고지",
       "datenschutz": "개인정보 보호",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "GitHub 릴리스",
       "explorer": "블록 탐색기",
       "pool": "채굴 풀"
@@ -310,7 +310,7 @@
     "contact": {
       "title": "연락처",
       "description": "오픈소스 플랫폼을 통한 연락을 선호합니다:",
-      "codeberg": "Codeberg 저장소 (이슈 & 토론)",
+      "repository": "GitHub 저장소 (이슈 & 토론)",
       "github": "GitHub 저장소"
     },
     "liability": {
@@ -647,7 +647,7 @@
     },
     "resources": {
       "title": "추가 리소스",
-      "documentation": "Codeberg 문서",
+      "documentation": "GitHub 문서",
       "explorer": "블록 탐색기",
       "miningPool": "마이닝 풀"
     }

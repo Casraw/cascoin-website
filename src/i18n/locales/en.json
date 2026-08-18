@@ -276,7 +276,7 @@
     "planned": "Planned",
     "ctaTitle": "Help the Mice!",
     "ctaText": "Cascoin is an open-source project run by a single developer. Community help is always welcome! Check out the code and contribute to development.",
-    "ctaCodeberg": "Codeberg Repository",
+    "ctaRepository": "GitHub Repository",
     "ctaGithub": "GitHub Releases",
     "hero": {
       "title": "Cascoin Roadmap",
@@ -291,7 +291,7 @@
     "cta": {
       "title": "Help the Mice!",
       "subtitle": "Cascoin is an open-source project run by a single developer. Community help is always welcome! Check out the code and contribute to development.",
-      "codeberg": "Codeberg Repository",
+      "repository": "GitHub Repository",
       "github": "GitHub Releases"
     }
   },
@@ -305,7 +305,7 @@
       "impressum": "Legal Notice",
       "datenschutz": "Privacy Policy",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "GitHub Releases",
       "explorer": "Block Explorer",
       "pool": "Mining Pool"
@@ -381,7 +381,7 @@
     "contact": {
       "title": "Contact",
       "description": "Contact is preferred via open-source platforms:",
-      "codeberg": "Codeberg Repository (Issues & Discussions)",
+      "repository": "GitHub Repository (Issues & Discussions)",
       "github": "GitHub Repository"
     },
     "liability": {
@@ -738,7 +738,7 @@
     },
     "resources": {
       "title": "Additional Resources",
-      "documentation": "Documentation on Codeberg",
+      "documentation": "Documentation on GitHub",
       "explorer": "Block Explorer",
       "miningPool": "Mining Pool"
     }

@@ -248,7 +248,7 @@
     "cta": {
       "title": "Aidez les Souris !",
       "subtitle": "Cascoin est un projet open source maintenu par un seul développeur. L'aide de la communauté est toujours la bienvenue ! Consultez le code et contribuez au développement.",
-      "codeberg": "Dépôt Codeberg",
+      "repository": "Dépôt GitHub",
       "github": "Releases GitHub"
     }
   },
@@ -262,7 +262,7 @@
       "impressum": "Mentions Légales",
       "datenschutz": "Confidentialité",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "Releases GitHub",
       "explorer": "Explorateur de Blocs",
       "pool": "Pool de Minage"
@@ -310,7 +310,7 @@
     "contact": {
       "title": "Contact",
       "description": "Le contact est préféré via les plateformes open source :",
-      "codeberg": "Dépôt Codeberg (Issues et Discussions)",
+      "repository": "Dépôt GitHub (Issues et Discussions)",
       "github": "Dépôt GitHub"
     },
     "liability": {
@@ -647,7 +647,7 @@
     },
     "resources": {
       "title": "Ressources Supplémentaires",
-      "documentation": "Documentation sur Codeberg",
+      "documentation": "Documentation sur GitHub",
       "explorer": "Explorateur de Blocs",
       "miningPool": "Pool de Minage"
     }

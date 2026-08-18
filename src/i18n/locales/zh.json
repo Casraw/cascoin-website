@@ -248,7 +248,7 @@
     "cta": {
       "title": "帮助老鼠！",
       "subtitle": "Cascoin是一个由单一开发者维护的开源项目。欢迎社区帮助！查看代码并为开发做出贡献。",
-      "codeberg": "Codeberg仓库",
+      "repository": "GitHub仓库",
       "github": "GitHub发布"
     }
   },
@@ -262,7 +262,7 @@
       "impressum": "法律声明",
       "datenschutz": "隐私政策",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "GitHub发布",
       "explorer": "区块浏览器",
       "pool": "矿池"
@@ -310,7 +310,7 @@
     "contact": {
       "title": "联系方式",
       "description": "首选通过开源平台联系：",
-      "codeberg": "Codeberg仓库（问题和讨论）",
+      "repository": "GitHub仓库（问题和讨论）",
       "github": "GitHub仓库"
     },
     "liability": {
@@ -647,7 +647,7 @@
     },
     "resources": {
       "title": "其他资源",
-      "documentation": "Codeberg上的文档",
+      "documentation": "GitHub上的文档",
       "explorer": "区块浏览器",
       "miningPool": "矿池"
     }

@@ -248,7 +248,7 @@
     "cta": {
       "title": "Ajude os Ratos!",
       "subtitle": "Cascoin é um projeto de código aberto mantido por um único desenvolvedor. A ajuda da comunidade é sempre bem-vinda! Confira o código e contribua para o desenvolvimento.",
-      "codeberg": "Repositório Codeberg",
+      "repository": "Repositório GitHub",
       "github": "Releases GitHub"
     }
   },
@@ -262,7 +262,7 @@
       "impressum": "Aviso Legal",
       "datenschutz": "Privacidade",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "Releases GitHub",
       "explorer": "Explorador de Blocos",
       "pool": "Pool de Mineração"
@@ -310,7 +310,7 @@
     "contact": {
       "title": "Contato",
       "description": "O contato é preferido através de plataformas de código aberto:",
-      "codeberg": "Repositório Codeberg (Issues e Discussões)",
+      "repository": "Repositório GitHub (Issues e Discussões)",
       "github": "Repositório GitHub"
     },
     "liability": {
@@ -647,7 +647,7 @@
     },
     "resources": {
       "title": "Recursos Adicionais",
-      "documentation": "Documentação no Codeberg",
+      "documentation": "Documentação no GitHub",
       "explorer": "Explorador de Blocos",
       "miningPool": "Pool de Mineração"
     }

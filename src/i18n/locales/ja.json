@@ -248,7 +248,7 @@
     "cta": {
       "title": "ネズミを助けよう！",
       "subtitle": "Cascoinは一人の開発者によって運営されるオープンソースプロジェクトです。コミュニティの協力を歓迎します！コードをチェックして開発に貢献してください。",
-      "codeberg": "Codebergリポジトリ",
+      "repository": "GitHubリポジトリ",
       "github": "GitHubリリース"
     }
   },
@@ -262,7 +262,7 @@
       "impressum": "法的通知",
       "datenschutz": "プライバシー",
       "discord": "Discord",
-      "codeberg": "Codeberg",
+      "repository": "GitHub",
       "github": "GitHubリリース",
       "explorer": "ブロックエクスプローラー",
       "pool": "マイニングプール"
@@ -310,7 +310,7 @@
     "contact": {
       "title": "連絡先",
       "description": "オープンソースプラットフォームを通じた連絡を推奨します：",
-      "codeberg": "Codebergリポジトリ（Issues & Discussions）",
+      "repository": "GitHubリポジトリ（Issues & Discussions）",
       "github": "GitHubリポジトリ"
     },
     "liability": {
@@ -647,7 +647,7 @@
     },
     "resources": {
       "title": "追加リソース",
-      "documentation": "Codebergのドキュメント",
+      "documentation": "GitHubのドキュメント",
       "explorer": "ブロックエクスプローラー",
       "miningPool": "マイニングプール"
     }
